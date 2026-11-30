@@ -1,0 +1,202 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grammar Detective</title><style> *{box-sizing:border-box}body{margin:0;background:#101b2d;color:#eaf0fa;font:18px system-ui}main{max-width:900px;margin:auto;padding:24px}header{color:#f6c66b;letter-spacing:2px}h1{font-size:clamp(28px,5vw,45px)}button,input,textarea{font:inherit}button{background:#294361;color:white;border:1px solid #527294;border-radius:10px;padding:12px;cursor:pointer;margin:4px}button:hover{background:#3e6084}button.active{background:#a66c25}article{background:#1b2b42;border-radius:16px;padding:22px;margin:16px 0}input,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #7890a8;background:#f5f8ff;color:#142338}small{color:#b9c9de}details{background:#263d56;padding:14px;border-radius:10px;margin:12px 0}summary{cursor:pointer;color:#f6c66b}.ok{color:#8ee4b1}.bad{color:#ffb69d}.bar{height:9px;background:#32465f;border-radius:9px;overflow:hidden}.bar div{height:100%;background:#f6c66b}p{line-height:1.55}.choice{display:inline-block}.rule{border-left:4px solid #f6c66b;padding-left:15px}nav{display:flex;flex-wrap:wrap} .passage{white-space:pre-line;background:#233a51;padding:16px;border-radius:10px} mark{background:#ffe29a;color:#17283c}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #f6c66b;outline-offset:3px}button:disabled{opacity:.45;cursor:default}h2:focus{outline:none}nav button{min-width:42px}label{display:block;margin:10px 0 5px}.choice.correct{background:#276044}.choice.incorrect{border-color:#ffb69d}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{margin:0}.question input{margin-bottom:8px}.interviewCheck{display:flex;gap:10px;align-items:flex-start}.interviewCheck input{width:20px;height:20px;flex-shrink:0;margin-top:4px}.saveStatus{font-size:14px;color:#b9c9de}.question,.passage{overflow-wrap:anywhere}[hidden]{display:none!important}#resetPanel{border:1px solid #7890a8;border-radius:10px;padding:16px;margin-top:20px}#finishStatus{color:#ffb69d}input[aria-invalid=true]{border-color:#da7052}.bar div{transition:width .2s}@media(max-width:550px){main{padding:16px}article{padding:16px}.choice{display:block;width:100%;text-align:left;margin:7px 0}.actions button{max-width:100%}}@media(prefers-reduced-motion:reduce){.bar div{transition:none}}
+</style></head><body><main><header>FLUENT MIND ADVENTURES · CASE FILE 06</header><h1>The Grammar Detective</h1><p>The Case of the Missing Words</p><div class="bar" role="progressbar" aria-label="Case tasks completed" aria-valuemin="0" aria-valuemax="52" aria-valuenow="0"><div id="progress"></div></div><p id="status"></p><nav id="nav"></nav><div id="content"></div><p id="finishStatus" role="status"></p><div class="actions"><button id="previous">← Previous</button><button id="next">Next mission →</button><button id="caseReport">Case report</button><button id="reset">Reset progress</button></div><div id="resetPanel" hidden><p>Clear this lesson’s answers, interview notes and results?</p><button id="cancelReset">Keep my work</button> <button id="confirmReset">Clear this lesson</button></div><p id="saveStatus" class="saveStatus" role="status"></p></main><script>
+const Q=(p,a,h='',opts=null)=>({p,a:Array.isArray(a)?a:[a],h,opts});
+const missions=[
+['Vocabulary Warm-up',5,'Match the clues to the words. Then say two sentences of your own.',[
+Q('I take care of sick animals. Who am I?','vet','A doctor for animals.',['vet','waiter','reporter']),Q('I bring food to people in a restaurant.','waiter','A person who serves food.',['chef','vet','waiter']),Q('I write news stories.','reporter','News.',['singer','reporter','teacher']),Q('I cook food in a restaurant.','chef','Cooking.',['chef','teacher','waiter']),Q('Misty helps Oliver stay out of danger. She ...','keeps him safe','Safe = not in danger.',['looks for him','keeps him safe','tries again']),Q('I have quite a few books. What does this mean?','a fairly large number','More than just one or two.',['no books','a fairly large number','one book']),Q('I will wait ... you arrive.','until','Up to a time.',['while','until','instead of']),Q('I read ... my brother listens to music.','while','At the same time.',['until','while','instead of']),Q('I drink tea ... coffee.','instead of','One thing replaces another.',['instead of','until','while'])]],
+['The Missing S',8,'I / you / we / they → work, go, have. He / she / it → works, goes, has. With consonant + y: study → studies. Remember every verb: She sings and dances.',[
+Q('Adam ___ judo four times a week. (practice)','practices','Adam = he.'),Q('She ___ a lot of friends. (have)','has','Have changes to has.'),Q('My brother ___ English. (study)','studies','Consonant + y → ies.'),Q('She is funny and ___ how to make me laugh. (know)','knows','She is still the subject.'),Q('Fix: Misty finds doors and look for cars.','Misty finds doors and looks for cars','Both verbs need -s.'),Q('Change I to She: I go to school and play guitar.',['She goes to school and plays guitar','She goes to school and plays the guitar'],'Change both verbs.')]],
+['BE or DO?',8,'BE: She is tired → She isn’t tired → Is she tired? OTHER VERBS: She likes cats → She doesn’t like cats → Does she like cats? After does / doesn’t use the base verb.',[
+Q('___ she hungry?','Is','Hungry describes a state.',['Is','Does']),Q('___ your cat have a name?','Does','Have is the main verb.',['Is','Does']),Q('Who ___ her best friends?','are','Friends is plural.',['does','is','are']),Q('Fix: She doesn’t be a guide.',['She isn’t a guide','She is not a guide'],'Use be, not do.'),Q('Fix: She doesn’t has a dog.',['She doesn’t have a dog','She does not have a dog'],'Base verb after doesn’t.'),Q('Make negative: He is a chef.',['He isn’t a chef','He is not a chef'],'Use is not.'),Q('Make a question: She likes sushi.','Does she like sushi','Does + subject + base verb.'),Q('Make a question: They are busy.','Are they busy','Move are before they.')]],
+['Question Factory',12,'Where / When / Why / How / What + do or does + subject + base verb? With BE: Where + is/are + subject? Where = place; When = time; Why = reason; How = method; What = thing.',[
+Q('The bus stops AT THE MALL. Choose the question word.','Where','A place.',['When','Where','Why']),Q('Build: does / stop / the bus / where','Where does the bus stop','Question word → helper → subject → verb.'),Q('I eat lunch AT 14:00 EVERY DAY. Ask me.','When do you eat lunch','Use you when asking the speaker.'),Q('Dana goes to school BY BUS.','How does Dana go to school','How + does + Dana + go.'),Q('Mor likes to read FAIRY TALES.','What does Mor like to read','Remove -s after does.'),Q('Teachers give homework BECAUSE THEY WANT THE PUPILS TO STUDY.','Why do teachers give homework','Teachers = they.'),Q('The chef works IN A RESTAURANT.','Where does the chef work','Where asks about place.'),Q('Misty is AT HOME.','Where is Misty','Use be.'),Q('Oliver listens to music IN THE EVENING.','When does Oliver listen to music','When + does + subject + listen.')]],
+['The WHO Mystery',7,'If WHO replaces the subject, do not add do/does in an ordinary affirmative question. Tom feeds the cat → Who feeds the cat? If asking about the object: What does Tom feed?',[
+Q('DOCTORS AND NURSES work in hospitals.','Who works in hospitals','Who replaces the subject.'),Q('ANNA likes sushi.','Who likes sushi','Who + verb.'),Q('Anna likes SUSHI.','What does Anna like','Ask about the object.'),Q('MISTY helps Oliver.','Who helps Oliver','Who is the subject.'),Q('Misty helps OLIVER.','Who does Misty help','Who is the object.'),Q('Choose the ordinary question about the subject.','Who appears on TV every day','No helper needed.',['Who does appear on TV every day?','Who appears on TV every day?'])]],
+['Reading Investigation',10,'Read each new case file. Find the evidence. When asked for two things, give both. You can select text to highlight it using your browser.',[
+Q('Text A: Name TWO things Max does outside.','finds doors|waits at street corners','Look for his work outside.'),Q('Text A: Why should people not touch Max at work?',['He needs to concentrate','Because he needs to concentrate','Max needs to concentrate'],'Find the reason.'),Q('Text B: Name TWO things the chef puts inside rolls.','fish|cucumber','Look for ingredients.'),Q('Text B: Name TWO ways customers eat sushi.','chopsticks|fingers','Look for the two methods.'),Q('Text B: Where does Emi work?',['She works in a small restaurant','Emi works in a small restaurant','In a small restaurant'],'Answer in a full sentence if possible.')]],
+['Interview the Witness',5,'Choose a witness: a vet, a chef or a reporter. Your teacher plays the witness. Ask four questions using Where, What, When and Why. Then switch roles.',[]],
+['Final Challenge',5,'Solve the final clues without opening the rule cards. New sentences, same skills.',[
+Q('Leo ___ football and watches TV. (play)','plays'),Q('My sister ___ two cats. (have)','has'),Q('Make negative: She is a reporter.',['She isn’t a reporter','She is not a reporter']),Q('Nina goes to work BY TRAIN.','How does Nina go to work'),Q('THE VET helps sick animals.','Who helps sick animals'),Q('Read: Ben brings rice and carrots to the kitchen. What TWO things does he bring?','rice|carrots')]]];
+
+// Keep common correct wordings alongside the author's original model answers.
+missions[1][3][0].a.push('practises');
+missions[3][3][2].a.push('What time do you eat lunch');
+missions[5][3][1].a.push('Because Max needs to concentrate');
+missions[5][3][4].a.push('At a small restaurant', 'She works at a small restaurant', 'Emi works at a small restaurant');
+const pairGroups = {
+ '5-0': [
+  ['finds doors','find doors','he finds doors','Max finds doors'],
+  ['waits at street corners','wait at street corners','he waits at street corners','Max waits at street corners'],
+  ['looks for cars','look for cars','he looks for cars','Max looks for cars','looks for cars before Daniel crosses the street','he looks for cars before Daniel crosses the street']
+ ],
+ '5-2': [['fish','some fish'],['cucumber','cucumbers','some cucumber']],
+ '5-3': [['chopsticks','with chopsticks','using chopsticks'],['fingers','their fingers','with their fingers','with fingers','using their fingers']],
+ '7-5': [['rice','some rice'],['carrots','some carrots']]
+};
+const KEY = 'fm-grammar-detective-v1';
+const get = id => document.getElementById(id);
+const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function norm(value) {
+ return String(value).toLowerCase().replace(/[’‘]/g,"'")
+  .replace(/\bisn't\b/g,'is not').replace(/\baren't\b/g,'are not').replace(/\bdoesn't\b/g,'does not').replace(/\bdon't\b/g,'do not')
+  .replace(/\b(she|he|it)'s\b/g,'$1 is').replace(/\bi'm\b/g,'i am')
+  .replace(/[?.!,]/g,'').replace(/\s+/g,' ').trim();
+}
+const isPair = question => question.a[0].includes('|');
+const questions = new Map(missions.flatMap((mission,p)=>mission[3].map((q,i)=>[p+'-'+i,q])));
+function hasAnswer(question, value) {
+ if (!isPair(question)) return norm(value).length > 0;
+ const parts = value.split('|').map(norm);
+ return parts.length === 2 && parts.every(Boolean) && new Set(parts).size === 2;
+}
+function matchesAnswer(key, value) {
+ const question = questions.get(key);
+ if (!hasAnswer(question, value)) return false;
+ if (!isPair(question)) return question.a.some(answer => norm(answer) === norm(value));
+ const groups = pairGroups[key] || question.a[0].split('|').map(answer => [answer]);
+ const selected = value.split('|').map(part => groups.findIndex(group => group.some(answer => norm(answer) === norm(part))));
+ return selected.every(index => index >= 0) && new Set(selected).size === 2;
+}
+function blank() { return {current:0,view:'mission',answers:{},results:{},accepted:{},interview:{witness:'Vet',draft:'',asked:false,switched:false},finished:false}; }
+let state = blank();
+try {
+ const saved = JSON.parse(localStorage.getItem(KEY));
+ if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+  if (Number.isInteger(saved.current) && missions[saved.current]) state.current = saved.current;
+  if (saved.view === 'report') state.view = 'report';
+  for (const [key,question] of questions) {
+   const value = saved.answers?.[key];
+   if (typeof value !== 'string' || (question.opts && !question.opts.includes(value))) continue;
+   state.answers[key] = value;
+   if (saved.accepted?.[key] === true && hasAnswer(question,value)) { state.accepted[key] = true; state.results[key] = true; }
+   else if (typeof saved.results?.[key] === 'boolean') state.results[key] = matchesAnswer(key,value);
+  }
+  const interview = saved.interview;
+  if (['Vet','Chef','Reporter'].includes(interview?.witness)) state.interview.witness = interview.witness;
+  if (typeof interview?.draft === 'string') state.interview.draft = interview.draft;
+  state.interview.asked = interview?.asked === true;
+  state.interview.switched = interview?.switched === true;
+  state.finished = saved.finished === true;
+ }
+} catch (error) {
+ // The lesson can still run when storage is unavailable or contains invalid data.
+}
+let current = state.current;
+function resolved() { return [...questions.keys()].filter(key => state.results[key] === true).length; }
+function interviewReady() { return !!state.interview.draft.trim() && state.interview.asked && state.interview.switched; }
+function ready() { return resolved() === questions.size && interviewReady(); }
+function save() {
+ state.current = current;
+ if (!ready()) state.finished = false;
+ try { localStorage.setItem(KEY,JSON.stringify(state));get('saveStatus').textContent='Progress saved in this browser. You can download your case report.'; }
+ catch (error) { get('saveStatus').textContent='This browser could not save your work. Download your report before leaving.'; }
+}
+function progress() {
+ const interview = Number(!!state.interview.draft.trim()) + Number(state.interview.asked) + Number(state.interview.switched);
+ const count = resolved() + interview;
+ get('progress').style.width = count / 52 * 100 + '%';
+ document.querySelector('[role=progressbar]').setAttribute('aria-valuenow',String(count));
+ get('status').textContent = (state.view === 'report' ? 'Case report' : 'Mission '+(current+1)+' of 8 · '+missions[current][1]+' min') + ' · '+resolved()+' / 49 clues resolved · Interview '+interview+' / 3';
+ get('nav').innerHTML = missions.map((m,i)=>`<button class="${state.view==='mission'&&i===current?'active':''}" aria-current="${state.view==='mission'&&i===current?'step':'false'}" aria-label="${i+1}. ${esc(m[0])}" onclick="go(${i})">${i+1}</button>`).join('');
+ get('previous').hidden = state.view === 'report';
+ get('previous').disabled = current === 0;
+ get('caseReport').hidden = state.view === 'report';
+ get('next').textContent = state.view === 'report' ? 'Return to mission' : current === 7 ? 'Finish case ✓' : 'Next mission →';
+}
+function focusHeading() { const heading=get('content').querySelector('h2');heading.tabIndex=-1;heading.focus({preventScroll:true});window.scrollTo(0,0); }
+function go(page) { if(!Number.isInteger(page))return;current=Math.max(0,Math.min(missions.length-1,page));state.view='mission';get('finishStatus').textContent='';render();focusHeading(); }
+function modelAnswer(key,question) {
+ if (!isPair(question)) return question.a[0];
+ const groups=pairGroups[key] || question.a[0].split('|').map(answer=>[answer]);
+ return (groups.length>2?'Any two different actions. ':'')+groups.map(group=>group[0]).join(' / ');
+}
+function render() {
+ progress();
+ if (state.view === 'report') { renderReport();save();return; }
+ const [name,time,rule,list] = missions[current];
+ let html=`<h2>${esc(name)}</h2><details ${current===7?'':'open'}><summary>${current===7?'Instructions':'Detective rule card'}</summary><p class="rule">${rule}</p></details>`;
+ if(current===5)html+=`<article class="passage"><b>Case A — Max the guide dog</b>\nMax lives with Daniel, who is blind. Every morning Max helps Daniel walk to the shops. Outside, he finds doors and waits at street corners. Max looks for cars before Daniel crosses the street. People should not touch Max when he works because he needs to concentrate. At home, Max plays with a ball and sleeps on a soft bed. Daniel loves his clever dog.</article><article class="passage"><b>Case B — Emi’s restaurant</b>\nEmi works in a small restaurant. She makes sushi every day. She puts fish and cucumber inside her rolls. Some customers eat sushi with chopsticks, while others use their fingers. Emi prepares rice in the morning and serves lunch at twelve. She likes her job because she meets many interesting people.</article>`;
+ if(current===6)html+=`<article><label for="witness">Choose your witness</label><select id="witness">${['Vet','Chef','Reporter'].map(w=>`<option ${state.interview.witness===w?'selected':''}>${w}</option>`).join('')}</select><label for="interview">Write your four questions here, then ask them aloud.</label><textarea id="interview" rows="6">${esc(state.interview.draft)}</textarea><p>Switch roles and answer your teacher’s questions in complete sentences.</p><label class="interviewCheck"><input id="asked" type="checkbox" ${state.interview.asked?'checked':''}> I asked four questions using Where, What, When and Why.</label><label class="interviewCheck"><input id="switched" type="checkbox" ${state.interview.switched?'checked':''}> We switched roles and I answered the questions.</label></article>`;
+ list.forEach((question,i)=>{
+  const key=current+'-'+i,parts=(state.answers[key]||'').split('|');
+  let input;
+  if(question.opts)input=question.opts.map((option,j)=>`<button class="choice" data-option="${j}" data-question="${i}" aria-pressed="false">${esc(option)}</button>`).join('');
+  else if(isPair(question))input=`<p><small>Put one different answer in each box.</small></p><label for="a${i}">First answer</label><input id="a${i}" data-input="${i}" value="${esc(parts[0])}" autocomplete="off"><label for="b${i}">Second answer</label><input id="b${i}" data-input="${i}" value="${esc(parts[1]||'')}" autocomplete="off">`;
+  else input=`<label for="a${i}">Your answer</label><input id="a${i}" data-input="${i}" placeholder="Type your answer" value="${esc(state.answers[key]||'')}" autocomplete="off">`;
+  html+=`<article class="question" id="q${i}"><small>CLUE ${i+1}</small><p>${esc(question.p)}</p>${input}<button onclick="check(${i})">Check</button><div id="f${i}" aria-live="polite"></div>${question.h?`<details><summary>Hint</summary>${esc(question.h)}</details>`:''}<details><summary>Teacher answer</summary>${esc(modelAnswer(key,question))}<br><button onclick="accept(${i})">Accept alternative answer</button></details></article>`;
+ });
+ get('content').innerHTML=html;
+ list.forEach((_,i)=>refreshQuestion(i));
+ document.querySelectorAll('[data-input]').forEach(input=>input.addEventListener('input',()=>{
+  const i=Number(input.dataset.input),key=current+'-'+i;state.answers[key]=readAnswer(i);invalidate(key);refreshQuestion(i);progress();save();
+ }));
+ document.querySelectorAll('[data-option]').forEach(button=>button.onclick=()=>pick(current+'-'+button.dataset.question,list[Number(button.dataset.question)].opts[Number(button.dataset.option)]));
+ if(current===6){
+  get('witness').onchange=event=>{state.interview.witness=event.target.value;resetInterview();progress();save();};
+  get('interview').oninput=event=>{state.interview.draft=event.target.value;resetInterview();progress();save();};
+  ['asked','switched'].forEach(id=>get(id).onchange=event=>{state.interview[id]=event.target.checked;state.finished=false;progress();save();});
+ }
+ save();
+}
+function resetInterview() { state.interview.asked=false;state.interview.switched=false;get('asked').checked=false;get('switched').checked=false;state.finished=false; }
+function invalidate(key) { delete state.results[key];delete state.accepted[key];state.finished=false;get('finishStatus').textContent=''; }
+function readAnswer(i) { const q=missions[current][3][i];return q.opts?state.answers[current+'-'+i]||'':get('a'+i).value+(isPair(q)?'|'+get('b'+i).value:''); }
+function refreshQuestion(i,message='') {
+ const key=current+'-'+i,question=questions.get(key),result=state.results[key];
+ get('f'+i).innerHTML=message?`<span class="bad">${esc(message)}</span>`:result===true?`<span class="ok">${state.accepted[key]?'Accepted by teacher.':'✓ Evidence recovered!'}</span>`:result===false?`<span class="bad">Not quite. ${esc(question.h||'Check the sentence again.')} Your teacher can accept another correct wording.</span>`:'';
+ document.querySelectorAll(`#q${i} [data-option]`).forEach(button=>{
+  const selected=state.answers[key]===question.opts[Number(button.dataset.option)];button.setAttribute('aria-pressed',String(selected));button.classList.toggle('active',selected);button.classList.toggle('correct',selected&&result===true);button.classList.toggle('incorrect',selected&&result===false);
+ });
+ document.querySelectorAll(`#q${i} input`).forEach(input=>{if(result===false)input.setAttribute('aria-invalid','true');else input.removeAttribute('aria-invalid');});
+}
+function pick(key,value) {
+ const question=questions.get(key);if(!question?.opts?.includes(value)||!key.startsWith(current+'-'))return;
+ if(state.answers[key]===value)return;
+ state.answers[key]=value;invalidate(key);refreshQuestion(Number(key.split('-')[1]));progress();save();
+}
+function check(i) {
+ const key=current+'-'+i;if(!questions.has(key))return;
+ state.answers[key]=readAnswer(i);delete state.accepted[key];state.results[key]=matchesAnswer(key,state.answers[key]);
+ refreshQuestion(i);progress();save();
+}
+function accept(i) {
+ const key=current+'-'+i,question=questions.get(key);if(!question)return;
+ state.answers[key]=readAnswer(i);
+ if(!hasAnswer(question,state.answers[key])){refreshQuestion(i,isPair(question)?'Enter two different answers before accepting.':'Enter or choose an answer before accepting.');return;}
+ state.results[key]=true;state.accepted[key]=true;refreshQuestion(i);progress();save();
+}
+function finishCase() {
+ const missing=[];
+ if(resolved()<questions.size)missing.push('resolve the remaining clues ('+resolved()+' / '+questions.size+' completed)');
+ if(!state.interview.draft.trim())missing.push('write your interview questions in mission 7');
+ if(!state.interview.asked)missing.push('confirm your four spoken questions in mission 7');
+ if(!state.interview.switched)missing.push('switch roles and confirm your answers in mission 7');
+ if(missing.length){get('finishStatus').textContent='Before finishing, '+missing.join(', and ')+'.';return;}
+ state.finished=true;state.view='report';render();focusHeading();
+}
+function renderReport() {
+ const accepted=Object.keys(state.accepted).filter(key=>state.accepted[key]&&state.results[key]).length;
+ get('content').innerHTML='<h2>'+(state.finished&&ready()?'✓ Case solved!':'Case report')+'</h2><p>'+resolved()+' / 49 clues resolved · '+accepted+' accepted by the teacher.</p>'+missions.map((mission,p)=>{
+  if(p===6)return `<article><h3>${esc(mission[0])}</h3><p>Witness: ${esc(state.interview.witness)}</p><p>Written questions: ${state.interview.draft.trim()?'saved':'pending'} · Four questions asked: ${state.interview.asked?'confirmed':'pending'} · Roles switched: ${state.interview.switched?'confirmed':'pending'}</p></article>`;
+  const values=mission[3].map((q,i)=>state.results[p+'-'+i]);return `<article><h3>${esc(mission[0])}</h3><p>${values.filter(v=>v===true).length} / ${values.length} resolved · ${values.filter(v=>v===undefined).length} unchecked</p></article>`;
+ }).join('')+'<button onclick="downloadReport()">Download case report</button>';
+}
+function report() { state.view='report';get('finishStatus').textContent='';render();focusHeading(); }
+function downloadReport() {
+ const lines=['THE GRAMMAR DETECTIVE','Fluent Mind Adventures',resolved()+' / 49 clues resolved',''];
+ missions.forEach((mission,p)=>{
+  lines.push(mission[0]);
+  mission[3].forEach((q,i)=>{const key=p+'-'+i;lines.push(q.p,'Answer: '+(state.answers[key]||'(not answered)').replaceAll('|',' / '),'Status: '+(state.accepted[key]?'accepted by teacher':state.results[key]===true?'correct':state.results[key]===false?'try again':'unchecked'),'');});
+  if(p===6)lines.push('Witness: '+state.interview.witness,state.interview.draft||'(no written questions)','Four spoken questions: '+(state.interview.asked?'confirmed':'pending'),'Roles switched: '+(state.interview.switched?'confirmed':'pending'),'');
+ });
+ const url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='grammar_detective_case_report.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+get('previous').onclick=()=>go(current-1);
+get('next').onclick=()=>state.view==='report'?go(current):current===7?finishCase():go(current+1);
+get('caseReport').onclick=report;
+get('reset').onclick=()=>{get('resetPanel').hidden=false;get('cancelReset').focus();};
+get('cancelReset').onclick=()=>{get('resetPanel').hidden=true;get('reset').focus();};
+get('confirmReset').onclick=()=>{state=blank();current=0;get('resetPanel').hidden=true;get('finishStatus').textContent='';render();focusHeading();};
+render();
+</script></body></html>
