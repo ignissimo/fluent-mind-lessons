@@ -1,0 +1,243 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Capture the Flag — Chapter 8</title>
+<style>
+:root{--navy:#081729;--blue:#165c86;--cyan:#33c4d6;--gold:#ffd166;--red:#b73542;--paper:#f7f0dd;--ink:#172231;--green:#2f9f72}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#174c6a,var(--navy) 55%);color:#fff;font:17px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}button,select{font:inherit}.wrap{max-width:980px;margin:auto;padding:16px}.hud{position:sticky;top:0;z-index:20;background:#071729e8;backdrop-filter:blur(12px);border:1px solid #ffffff20;border-radius:18px;padding:12px 16px;display:flex;gap:14px;align-items:center;box-shadow:0 10px 30px #0007}.logo{font:900 26px Georgia;color:var(--gold)}.title{flex:1}.title b{display:block;font:800 19px Georgia}.title small{color:#b9d4df}.score{font-weight:900;background:#ffffff12;border-radius:999px;padding:7px 12px}.progress{height:7px;background:#ffffff1a;border-radius:10px;margin:10px 4px 18px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:.4s}
+.hero{position:relative;overflow:hidden;min-height:380px;border-radius:28px;background:linear-gradient(#10294b 0 59%,#173a2b 59%);border:1px solid #ffffff24;box-shadow:0 20px 50px #0007}.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:45px 45px;opacity:.45}.moon{position:absolute;right:8%;top:30px;width:65px;height:65px;border-radius:50%;background:#fff3b0;box-shadow:0 0 35px #ffe797}.creek{position:absolute;left:-10%;right:-10%;bottom:-90px;height:190px;border-radius:50%;background:linear-gradient(#2cc2d2,#104f82);transform:rotate(-4deg);box-shadow:0 -6px 18px #5cdcea}.flag{position:absolute;right:15%;bottom:105px;width:7px;height:145px;background:#d5b98a}.flag:after{content:"⚔";position:absolute;left:6px;top:4px;width:88px;height:58px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:31px;clip-path:polygon(0 0,100% 0,82% 50%,100% 100%,0 100%)}.trident{position:absolute;left:12%;bottom:65px;font:900 120px Georgia;color:#61e4ec;text-shadow:0 0 25px #4affff;opacity:.78;transform:rotate(-8deg)}.heroText{position:relative;padding:36px;max-width:600px;text-shadow:0 2px 5px #000}.hero h1{font:900 clamp(35px,7vw,62px)/.98 Georgia;margin:0 0 12px;color:#fff1c7}.hero p{font-weight:650;color:#d9edf4}.btn{border:0;border-radius:13px;padding:11px 18px;background:linear-gradient(135deg,var(--gold),#ff9f43);color:#251b10;font-weight:900;cursor:pointer;box-shadow:0 5px 0 #925423}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #925423}.btn.alt{background:#174e69;color:#fff;box-shadow:0 5px 0 #082436;border:1px solid #4f91aa}.hero .btn{position:absolute;left:36px;bottom:28px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}.step{text-align:center;padding:10px 5px;border-radius:12px;background:#ffffff0e;color:#bcd3dd;border:1px solid #ffffff16;font-weight:800;font-size:14px}.step.on{background:var(--gold);color:#1d2230}.step.done{background:#25785f;color:#fff}.panel{display:none;background:var(--paper);color:var(--ink);padding:clamp(18px,4vw,32px);border-radius:24px;margin-bottom:30px;box-shadow:0 18px 48px #0005}.panel.on{display:block;animation:up .35s ease}@keyframes up{from{opacity:0;transform:translateY(10px)}}.head{display:flex;gap:14px;align-items:center;border-bottom:2px solid #ddcfaa;padding-bottom:14px}.icon{width:58px;height:58px;border-radius:15px;background:var(--blue);display:grid;place-items:center;font-size:29px;color:#fff;flex:none}.head h2{margin:0;font:900 29px Georgia}.time{color:#65727b;font-size:14px}.card{background:#fff;border:2px solid #e2d5b4;border-radius:15px;padding:14px;margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.phrase{font-weight:900;color:#126480;font-size:18px}.def{color:#58656d}.choice{display:block;width:100%;text-align:left;border:2px solid #d9ceb3;background:#fff;color:#172231;border-radius:11px;padding:10px;margin:6px 0;cursor:pointer}.choice:hover{border-color:var(--cyan)}.choice.good{background:#dcf6ea;border-color:var(--green)}.choice.bad{background:#ffe0df;border-color:#c54d52}.feedback{min-height:24px;font-weight:800}.ok{color:#18724b}.no{color:#a43d42}.question{background:#eef8f7;border-left:6px solid var(--cyan)}.match{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;align-items:center;margin:10px 0}.match select{padding:9px;border:2px solid #d5c59c;border-radius:10px;background:#fff;max-width:100%}.timeline{display:grid;gap:8px}.event{display:grid;grid-template-columns:34px 1fr 76px;gap:8px;align-items:center;background:#fff;border:2px solid #dfd3b4;border-radius:12px;padding:8px}.event b{background:var(--blue);color:#fff;text-align:center;border-radius:8px;padding:5px}.event button{border:0;background:#e4ecef;border-radius:7px;cursor:pointer}.speaking{background:linear-gradient(135deg,#0c3a53,#146a70);color:#fff;border:0}.speaking h3{color:var(--gold)}.teacher{font-size:14px;color:#c7dfe5}.end{text-align:center}.big{font:900 60px Georgia;color:#ffcf5a}.hidden{display:none!important}.movie{background:#241d38;color:#fff;border-color:#765f99}.movie h3{color:#ffd166}.checks label{display:block;padding:8px;background:#ffffff10;border-radius:9px;margin:6px 0}.footer{text-align:center;color:#a9c7d3;font-size:13px;padding:10px}.toast{position:fixed;right:20px;bottom:20px;background:#0b2639;color:#fff;padding:10px 15px;border-radius:11px;opacity:0;transition:.25s;z-index:50}.toast.show{opacity:1}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.hero{min-height:430px}.heroText{padding:28px}.hero .btn{left:28px}.match{grid-template-columns:1fr}.event{grid-template-columns:31px 1fr 70px}}
+
+.hud{position:relative;top:auto;flex-wrap:wrap}.title{min-width:0;flex:1 1 150px}.score{white-space:nowrap}.status{font-size:14px;color:#bfd9e1}.hero{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;min-height:0;background:#102d42}.cover{margin:0}.cover img{width:100%;height:auto;display:block}.cover figcaption{font-size:11px;color:#bfd9e1;padding:6px 12px}.heroCopy{padding:24px}.heroCopy h1{font-size:clamp(30px,5vw,46px)}.hero .btn{position:static;margin-top:12px}.chapterArt{margin:18px 0}.chapterArt img{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:12px;background:#e8e2d3}.chapterArt figcaption{font-size:12px;color:#58656d;margin-top:4px}.step{cursor:pointer}.step:disabled{opacity:.45;cursor:default}.event{grid-template-columns:34px minmax(0,1fr) 76px}.event button{min-width:30px;min-height:34px}.event button:disabled{opacity:.3}.match>*{min-width:0}.match select{width:100%}.match label{font-weight:700}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #17899e;outline-offset:3px}.choice[aria-pressed=true]{box-shadow:inset 0 0 0 1px currentColor}.complete{color:#19734c;font-weight:900}.footer a{color:#ffd166}.reset{background:none;border:0;color:#b9d4df;text-decoration:underline;cursor:pointer}#resetPanel{padding:16px;border:1px solid #4f91aa;border-radius:12px;margin:14px auto;max-width:600px}[hidden]{display:none!important}.panel{overflow-wrap:anywhere}.head h2:focus{outline:none}
+@media(max-width:680px){.hero{grid-template-columns:1fr;min-height:0}.cover img{max-height:240px;object-fit:contain}.heroCopy{padding:20px}.hud{gap:10px}.head{align-items:flex-start}.head h2{font-size:26px}}
+@media(max-width:420px){.wrap{padding:12px}.icon{width:42px;height:42px;font-size:24px}.head{gap:10px}.event{grid-template-columns:28px minmax(0,1fr) 68px;padding:6px}.event button{min-width:26px}.title b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body><div class="wrap">
+<div class="hud"><div class="logo">Ψ</div><div class="title"><b>Capture the Flag</b><small>Fluent Mind Adventures · Chapter 8 · A2–B1 · about 20 minutes</small></div><div class="score">⚡ <span id="score">0</span>/20</div></div><div class="progress" role="progressbar" aria-label="Tasks completed" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="bar"></i></div><p id="taskProgress" class="status"></p>
+<section class="hero" id="hero"><figure class="cover"><img src="assets/flag.jpg" width="1440" height="960" alt="Percy and Annabeth prepare for capture the flag beside a woodland creek"><figcaption>Original illustration · Fluent Mind Adventures</figcaption></figure><div class="heroCopy"><h1>We Capture a Flag</h1><p>Train at Camp Half-Blood, restore the battle plan and discover why the water changes everything.</p><p>After reading Chapter 8 of The Lightning Thief.</p><button class="btn" onclick="start()">Join Athena’s team</button></div></section>
+<nav class="steps" id="steps" aria-label="Scenes"></nav>
+
+<section class="panel" data-n="1"><div class="head"><div class="icon">🏹</div><div><h2>Camp Training</h2><div class="time">About 5 minutes · useful phrases</div></div></div><div class="grid">
+<div class="card"><div class="phrase">settle into a routine</div><div class="def">start feeling comfortable with a regular schedule</div></div><div class="card"><div class="phrase">not be any good at something</div><div class="def">not have much skill in it</div></div><div class="card"><div class="phrase">leave someone in the dust</div><div class="def">move much faster than someone</div></div><div class="card"><div class="phrase">excel at something</div><div class="def">be extremely good at it</div></div></div><div id="quiz1"></div><button class="btn" onclick="next(1)">Enter the arena</button><p class="feedback" role="status" id="status1"></p></section>
+
+<section class="panel" data-n="2"><div class="head"><div class="icon">⚔️</div><div><h2>Sword Arena</h2><div class="time">About 4 minutes · phrases in action</div></div></div><div class="grid"><div class="card"><div class="phrase">go easy on someone</div><div class="def">treat them less strictly or less aggressively</div></div><div class="card"><div class="phrase">keep your guard up</div><div class="def">stay ready to protect yourself</div></div><div class="card"><div class="phrase">have something figured out</div><div class="def">understand it and have a plan</div></div><div class="card"><div class="phrase">set someone up</div><div class="def">put someone in a difficult situation without warning them</div></div></div><div id="quiz2"></div><div class="card question"><b>Quick speaking:</b> Luke says Percy’s success may be “beginner’s luck.” Do you agree? Give one reason.<br><button class="btn alt" id="talk2" onclick="teacher('talk2',2)">I gave my answer and a reason (+2)</button></div><button class="btn" onclick="next(2)">See the battle plan</button><p class="feedback" role="status" id="status2"></p></section>
+
+<section class="panel" data-n="3"><div class="head"><div class="icon">🚩</div><div><h2>Battle Plan</h2><div class="time">About 5 minutes · plot</div></div></div><figure class="chapterArt"><img src="assets/flag.jpg" width="1440" height="960" alt="Percy on guard beside the creek during the game" loading="lazy"><figcaption>Original illustration inspired by Chapter 8</figcaption></figure><p>Put the final events in the correct order.</p><div class="timeline" id="timeline"></div><div class="feedback" id="timefb" role="status"></div><button class="btn alt" onclick="checkTimeline()">Check the plan</button><div class="card question"><b>Strategy question:</b> Did Annabeth use Percy or trust Percy? Choose one idea and explain.</div><button class="btn" onclick="next(3)">Follow the trident</button><p class="feedback" role="status" id="status3"></p></section>
+
+<section class="panel" data-n="4"><div class="head"><div class="icon">🌊</div><div><h2>Son of the Sea</h2><div class="time">About 6 minutes · mythology and speaking</div></div></div><div class="card"><b>The Big Three:</b> Zeus received the sky, Poseidon the sea, and Hades the Underworld. Their children were considered dangerously powerful. The brothers had promised to have no more demigod children. Thalia, a daughter of Zeus, stayed behind to protect her friends. Zeus turned her into the pine tree that protects the camp.</div><figure class="chapterArt"><img src="assets/claim.jpg" width="1440" height="960" alt="A glowing green trident appears above Percy as he stands in the creek" loading="lazy"><figcaption>Original illustration inspired by Chapter 8</figcaption></figure><h3>Complete the mythology files</h3><div id="myths"></div><div class="feedback" id="mythfb" role="status"></div><button class="btn alt" onclick="checkMyths()">Check files</button><div class="card speaking"><h3>Final speaking mission</h3><p>You are Annabeth. Explain what you discovered about Percy. Use at least three ideas:</p><ul><li>Water makes him stronger.</li><li>His wounds heal in the creek.</li><li>A trident appears above him.</li><li>Poseidon claims him as his son.</li><li>This may be dangerous because Poseidon broke the oath.</li></ul><button class="btn" id="talk4" onclick="teacher('talk4',4)">I finished my explanation (+4)</button></div><button class="btn" onclick="finish()">Reveal my rank</button><p id="finishStatus" class="feedback" role="status"></p><div class="end hidden" id="end"><div class="big"><span id="final">0</span>/20</div><h3 id="rank"></h3><p class="complete">✓ Mission complete!</p><p>Percy’s identity is no longer a mystery.</p><button class="btn alt" onclick="show(1)">Review the mission</button></div>
+<div class="card movie"><h3>🎬 Optional film comparison</h3><p>After watching part of your chosen film adaptation, discuss one difference you noticed. This activity is optional.</p><div class="checks"><label><input type="checkbox"> Percy’s training is different.</label><label><input type="checkbox"> The camp or cabins look different.</label><label><input type="checkbox"> A character behaves differently.</label></div><p><b>Say:</b> “In the book…, but in the film…”</p></div></section>
+<div class="footer"><p id="saveStatus" role="status"></p>Fluent Mind Adventures · <a href="assets/SOURCES.md">Art and story sources</a> · <button class="reset" id="reset">Reset progress</button><div id="resetPanel" hidden><p>Clear this lesson’s progress and start again?</p><button class="btn alt" id="cancelReset">Keep my progress</button> <button class="btn" id="confirmReset">Reset this lesson</button></div></div></div><div class="toast" id="toast"></div>
+<script>
+const q1=[['Percy slowly becomes comfortable with camp life.','He settles into a routine.',['He sets camp up.','He settles into a routine.','He goes easy on camp.']],['The nymphs run much faster than Percy.','They leave him in the dust.',['They leave him in the dust.','They keep their guard up.','They excel him.']],['Canoeing is Percy’s best activity.','He excels at canoeing.',['He is no good at canoeing.','He excels at canoeing.','He figures canoeing out.']]];
+const q2=[['Percy hopes Luke will not fight too hard.','Maybe he’ll go easy on me.',['Maybe he’ll set me up.','Maybe he’ll go easy on me.','Maybe he’ll leave me in the dust.']],['Luke tells Percy to stay ready to defend himself.','Keep your guard up.',['Keep your guard up.','Set yourself up.','Go easy on yourself.']],['Percy realizes Annabeth used him as a distraction.','You had it all figured out.',['You settled into it.','You had it all figured out.','You excelled at it.']]];
+
+const names = ['Training', 'Arena', 'Flag', 'Sea'];
+const events = [
+ 'Clarisse and the Ares campers attack Percy.',
+ 'Percy is pushed into the creek and feels stronger.',
+ 'Luke brings the captured flag back across the creek.',
+ 'A hellhound attacks Percy.',
+ 'After the hellhound attack, Percy steps back into the creek and his wounds heal.',
+ 'The trident appears and Poseidon claims Percy.'
+];
+const timelineHints = [
+ 'Clarisse’s group attacks before Percy becomes stronger in the creek.',
+ 'Luke returns with the flag after Percy gets stronger.',
+ 'The hellhound attacks after Luke returns with the flag.',
+ 'Percy heals his wounds in the creek after the hellhound attack.',
+ 'The trident appears after his wounds heal.'
+];
+const myths = [['Zeus', 'the sky'], ['Poseidon', 'the sea'], ['Hades', 'the Underworld'], ['Thalia', 'the protective pine tree']];
+const oral = { talk2: { points: 2, label: 'I gave my answer and a reason (+2)' }, talk4: { points: 4, label: 'I finished my explanation (+4)' } };
+const quizzes = { a: q1, b: q2 };
+const KEY = 'pj8short';
+const initialOrder = [2, 0, 4, 1, 5, 3];
+const $ = id => document.getElementById(id);
+function blank() {
+ return { version: 2, n: 0, unlocked: 1, score: 0, pts: {}, done: {}, answers: {}, order: [...initialOrder], selections: myths.map(() => ''), movie: [false, false, false], finished: false };
+}
+let state = blank();
+function record(value) { return value !== null && typeof value === 'object' && !Array.isArray(value); }
+const earned = value => value === true || value === 1;
+try {
+ const saved = JSON.parse(localStorage.getItem(KEY));
+ if (record(saved)) {
+  if (Number.isInteger(saved.n) && saved.n >= 0 && saved.n <= 4) state.n = saved.n;
+  if (Number.isInteger(saved.unlocked) && saved.unlocked >= 1 && saved.unlocked <= 4) state.unlocked = saved.unlocked;
+  state.unlocked = Math.max(state.unlocked, state.n);
+  for (let n = 1; n <= 4; n++) {
+   if (earned(saved.done?.[n])) { state.done[n] = true; state.unlocked = Math.max(state.unlocked, Math.min(4, n + 1)); }
+  }
+  for (const id of Object.keys(oral)) if (earned(saved.pts?.[id])) state.pts[id] = true;
+  for (const [prefix, questions] of Object.entries(quizzes)) {
+   questions.forEach((q, i) => {
+    const id = prefix + i, answer = saved.answers?.[id];
+    if (Number.isInteger(answer) && answer >= 0 && answer < q[2].length) state.answers[id] = answer;
+    else if (saved.version !== 2 && earned(saved.pts?.[id])) state.answers[id] = q[2].indexOf(q[1]);
+   });
+  }
+  if (Array.isArray(saved.order) && saved.order.length === 6 && new Set(saved.order).size === 6 && saved.order.every(i => Number.isInteger(i) && i >= 0 && i < 6)) state.order = [...saved.order];
+  else if (saved.version !== 2 && earned(saved.pts?.timeline)) state.order = [0, 1, 2, 3, 4, 5];
+  if (earned(saved.pts?.timeline) && state.order.every((id, i) => id === i)) state.pts.timeline = true;
+  const values = myths.map(m => m[1]);
+  if (Array.isArray(saved.selections)) state.selections = myths.map((m, i) => values.includes(saved.selections[i]) ? saved.selections[i] : '');
+  else if (saved.version !== 2 && earned(saved.pts?.myth)) state.selections = [...values];
+  if (earned(saved.pts?.myth) && myths.every((m, i) => state.selections[i] === m[1])) state.pts.myth = true;
+  state.movie = state.movie.map((_, i) => saved.movie?.[i] === true);
+  state.finished = saved.finished === true || (saved.version !== 2 && earned(saved.done?.[4]));
+ }
+} catch (error) {
+ // Blocked storage and damaged saves do not prevent playing.
+}
+function quizReady(prefix) { return quizzes[prefix].every((q, i) => state.answers[prefix + i] !== undefined); }
+function ready(n) {
+ if (n === 1) return quizReady('a');
+ if (n === 2) return quizReady('b') && state.pts.talk2 === true;
+ if (n === 3) return state.pts.timeline === true;
+ return state.pts.myth === true && state.pts.talk4 === true;
+}
+function complete() { return [1, 2, 3, 4].every(ready); }
+function recalculate() {
+ let score = 0;
+ for (const [prefix, questions] of Object.entries(quizzes)) {
+  questions.forEach((q, i) => {
+   const id = prefix + i, correct = q[2][state.answers[id]] === q[1];
+   if (correct) { state.pts[id] = true; score++; }
+   else delete state.pts[id];
+  });
+ }
+ for (const [id, task] of Object.entries(oral)) if (state.pts[id]) score += task.points;
+ if (state.pts.timeline) score += 4;
+ if (state.pts.myth) score += 4;
+ state.score = score;
+ for (let n = 1; n <= 4; n++) if (state.done[n] && !ready(n)) delete state.done[n];
+ if (!complete()) { state.finished = false; delete state.done[4]; }
+}
+function ui() {
+ $('score').textContent = state.score;
+ const count = Object.keys(state.answers).length + Number(!!state.pts.timeline) + Number(!!state.pts.myth) + Object.keys(oral).filter(id => state.pts[id]).length;
+ $('bar').style.width = count / 10 * 100 + '%';
+ document.querySelector('[role=progressbar]').setAttribute('aria-valuenow', String(count));
+ $('taskProgress').textContent = count + ' / 10 tasks done';
+ $('steps').innerHTML = names.map((name, i) => `<button type="button" data-go="${i + 1}" class="step ${i + 1 === state.n ? 'on' : state.done[i + 1] ? 'done' : ''}" ${i + 1 > state.unlocked ? 'disabled' : ''} ${i + 1 === state.n ? 'aria-current="step"' : ''}>${i + 1}. ${name}</button>`).join('');
+ for (const [id, task] of Object.entries(oral)) {
+  $(id).textContent = state.pts[id] ? '✓ Completed · Undo' : task.label;
+  $(id).setAttribute('aria-pressed', String(!!state.pts[id]));
+ }
+ $('end').classList.toggle('hidden', !state.finished);
+ $('final').textContent = state.score;
+ $('rank').textContent = state.score >= 18 ? 'Rank: Child of Poseidon' : state.score >= 16 ? 'Rank: Capture-the-Flag Hero' : 'Rank: New Camper';
+}
+function save() {
+ recalculate(); ui();
+ try { localStorage.setItem(KEY, JSON.stringify(state)); $('saveStatus').textContent = 'Progress saved in this browser.'; }
+ catch (error) { $('saveStatus').textContent = 'This browser could not save your progress. Keep this page open to continue.'; }
+}
+function start() { show(state.n || 1); }
+function show(n) {
+ if (!Number.isInteger(n) || n < 1 || n > state.unlocked) return;
+ state.n = n;
+ $('hero').classList.add('hidden');
+ document.querySelectorAll('.panel').forEach(panel => panel.classList.toggle('on', Number(panel.dataset.n) === n));
+ save();
+ const heading = document.querySelector(`[data-n="${n}"] h2`); heading.tabIndex = -1; heading.focus({ preventScroll: true });
+ window.scrollTo({ top: 0, behavior: 'instant' });
+}
+function next(n) {
+ if (!ready(n)) {
+  $('status' + n).textContent = ({1:'Choose an answer for each training question first.',2:'Answer all three arena questions and confirm your spoken answer about beginner’s luck.',3:'Restore the battle plan and press Check the plan first.'})[n];
+  return;
+ }
+ $('status' + n).textContent = '';
+ state.done[n] = true; state.unlocked = Math.max(state.unlocked, Math.min(4, n + 1)); show(n + 1);
+}
+function renderQuiz(id, questions, prefix) {
+ $(id).innerHTML = questions.map((q, i) => `<div class="card" role="group" aria-labelledby="${prefix}${i}label"><b id="${prefix}${i}label">${q[0]}</b>${q[2].map((text, j) => `<button type="button" class="choice" data-quiz="${prefix}" data-i="${i}" data-j="${j}" aria-pressed="false">${text}</button>`).join('')}<div class="feedback" id="${prefix}${i}f" role="status"></div></div>`).join('');
+}
+function updateAnswers() {
+ for (const [prefix, questions] of Object.entries(quizzes)) {
+  questions.forEach((q, i) => {
+   const id = prefix + i, answer = state.answers[id], correct = q[2][answer] === q[1];
+   $(id + 'f').textContent = answer === undefined ? '' : correct ? 'Correct!' : 'Try again. Check which phrase matches the meaning.';
+   $(id + 'f').className = 'feedback ' + (correct ? 'ok' : 'no');
+   document.querySelectorAll(`[data-quiz="${prefix}"][data-i="${i}"]`).forEach(button => {
+    const selected = Number(button.dataset.j) === answer;
+    button.setAttribute('aria-pressed', String(selected)); button.classList.toggle('good', selected && correct); button.classList.toggle('bad', selected && !correct);
+   });
+  });
+ }
+}
+function teacher(id) {
+ if (!oral[id]) return;
+ if (state.pts[id]) delete state.pts[id]; else state.pts[id] = true;
+ save();
+}
+function renderTime() {
+ $('timeline').innerHTML = state.order.map((id, position) => `<div class="event" data-event="${id}"><b>${position + 1}</b><span>${events[id]}</span><div><button type="button" data-direction="-1" onclick="move(this,-1)" aria-label="Move event ${id + 1} up" ${position === 0 ? 'disabled' : ''}>▲</button><button type="button" data-direction="1" onclick="move(this,1)" aria-label="Move event ${id + 1} down" ${position === 5 ? 'disabled' : ''}>▼</button></div></div>`).join('');
+ $('timefb').textContent = state.pts.timeline ? 'Battle plan restored!' : '';
+ $('timefb').className = 'feedback ok';
+}
+function move(button, direction) {
+ const id = Number(button.closest('[data-event]').dataset.event), index = state.order.indexOf(id), target = index + direction;
+ if (target < 0 || target >= state.order.length) return;
+ [state.order[index], state.order[target]] = [state.order[target], state.order[index]];
+ delete state.pts.timeline; renderTime(); save();
+ const repeat = document.querySelector(`[data-event="${id}"] [data-direction="${direction}"]`);
+ const fallback = document.querySelector(`[data-event="${id}"] [data-direction="${-direction}"]`);
+ (repeat.disabled ? fallback : repeat).focus({ preventScroll: true });
+}
+function checkTimeline() {
+ const correct = state.order.every((id, i) => id === i);
+ if (correct) state.pts.timeline = true; else delete state.pts.timeline;
+ const misplaced = [0, 1, 2, 3, 4].find(id => state.order.indexOf(id) > state.order.indexOf(id + 1));
+ $('timefb').textContent = correct ? 'Battle plan restored!' : 'Not yet. ' + timelineHints[misplaced];
+ $('timefb').className = 'feedback ' + (correct ? 'ok' : 'no'); save();
+}
+function renderMyths() {
+ const options = ['', ...myths.map(m => m[1])];
+ $('myths').innerHTML = myths.map((m, i) => `<div class="match"><label for="m${i}">${m[0]}</label><select id="m${i}">${options.map(value => `<option value="${value}" ${state.selections[i] === value ? 'selected' : ''}>${value || 'Choose…'}</option>`).join('')}</select></div>`).join('');
+ $('mythfb').textContent = state.pts.myth ? 'All mythology files complete!' : '';
+ myths.forEach((m, i) => $('m' + i).addEventListener('change', event => {
+  state.selections[i] = event.target.value; delete state.pts.myth; $('mythfb').textContent = 'Your selection changed. Check the files again.'; $('m' + i).style.borderColor = ''; save();
+ }));
+}
+function checkMyths() {
+ let count = 0;
+ myths.forEach((m, i) => {
+  const select = $('m' + i); state.selections[i] = select.value; const correct = select.value === m[1];
+  select.style.borderColor = correct ? '#2f9f72' : '#b73542'; select.setAttribute('aria-invalid', String(!correct));
+  if (correct) count++;
+ });
+ if (count === 4) state.pts.myth = true; else delete state.pts.myth;
+ $('mythfb').textContent = count === 4 ? 'All mythology files complete!' : count + ' / 4 correct. Review the entries marked in red.';
+ $('mythfb').className = 'feedback ' + (count === 4 ? 'ok' : 'no'); save();
+}
+function finish() {
+ const missing = [];
+ if (!quizReady('a')) missing.push('answer the remaining training questions');
+ if (!quizReady('b')) missing.push('answer the remaining arena questions');
+ if (!state.pts.talk2) missing.push('confirm your spoken answer in the arena');
+ if (!state.pts.timeline) missing.push('restore and check the battle plan');
+ if (!state.pts.myth) missing.push('complete and check all four mythology files');
+ if (!state.pts.talk4) missing.push('confirm your final spoken explanation');
+ if (missing.length) { $('finishStatus').textContent = 'Before finishing, ' + missing.join(', and ') + '.'; save(); return; }
+ state.finished = true;
+ for (let n = 1; n <= 4; n++) state.done[n] = true;
+ $('finishStatus').textContent = ''; save(); $('end').scrollIntoView({ behavior: 'instant', block: 'nearest' });
+}
+document.addEventListener('click', event => {
+ const navigation = event.target.closest('[data-go]'); if (navigation) show(Number(navigation.dataset.go));
+ const button = event.target.closest('[data-quiz]');
+ if (button) { state.answers[button.dataset.quiz + button.dataset.i] = Number(button.dataset.j); updateAnswers(); save(); }
+});
+document.querySelectorAll('.checks input').forEach((input, i) => {
+ input.checked = state.movie[i]; input.addEventListener('change', () => { state.movie[i] = input.checked; save(); });
+});
+$('reset').onclick = () => { $('resetPanel').hidden = false; $('cancelReset').focus(); };
+$('cancelReset').onclick = () => { $('resetPanel').hidden = true; $('reset').focus(); };
+$('confirmReset').onclick = () => {
+ state = blank(); $('resetPanel').hidden = true; renderTime(); renderMyths(); updateAnswers();
+ document.querySelectorAll('.checks input').forEach(input => input.checked = false);
+ for (let n = 1; n <= 3; n++) $('status' + n).textContent = '';
+ $('finishStatus').textContent = ''; document.querySelectorAll('.panel').forEach(panel => panel.classList.remove('on')); $('hero').classList.remove('hidden'); save(); window.scrollTo(0, 0);
+};
+renderQuiz('quiz1', q1, 'a'); renderQuiz('quiz2', q2, 'b'); renderTime(); renderMyths(); updateAnswers();
+recalculate(); ui(); if (state.n) show(state.n); else save();
+</script></body></html>
