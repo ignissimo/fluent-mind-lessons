@@ -1,0 +1,1070 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Karni · Present Simple Practice</title><meta name="description" content="Present Simple practice with have, has, do, does, general knowledge, logic and five repeated preposition phrases."><style>:root{font-family:Arial,Verdana,sans-serif;color:#192c49;background:#f4f1e9}*{box-sizing:border-box}body{margin:0}header{background:#172d51;color:white;padding:18px 22px}header h1{font-size:25px;margin:0 0 6px}header p{margin:0;color:#e4ddc9}.wrap{max-width:980px;margin:auto;padding:18px}nav{display:flex;gap:8px;overflow:auto;padding:12px 0}nav button{white-space:nowrap}button{cursor:pointer;font-size:17px;border-radius:12px;border:2px solid #c9d1dd;padding:12px 16px;background:white;color:#172d51}button:hover{border-color:#466d9c}button.active{background:#23456d;color:white}button.correct{background:#e2f5e8;border-color:#4a9669}button.wrong{background:#fff0dc;border-color:#d59543}.panel{background:white;border-radius:18px;padding:22px;box-shadow:0 3px 14px #142b4512;margin:14px 0}.theory{background:#e9eff6;border-left:6px solid #416a9d;line-height:1.7;font-size:19px}.small{font-size:15px;color:#58667b}.question{font-size:24px;line-height:1.5;font-weight:650;margin:14px 0 20px}.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.options button{text-align:left;min-height:64px}.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.feedback{font-size:18px;line-height:1.55;padding:14px;border-radius:12px;background:#eef3f8;margin-top:14px}.hidden{display:none}.tag{font-size:15px;color:#506680}#progress{height:10px;background:#d9e0e8;border-radius:10px;overflow:hidden}#progress>div{height:100%;background:#477da0;transition:width .2s}footer{padding:24px;color:#536274;text-align:center}@media(max-width:600px){.options{grid-template-columns:1fr}.question{font-size:22px}.panel{padding:16px}}nav{flex-wrap:wrap;overflow:visible}nav button{white-space:normal}button:disabled{opacity:.55;cursor:default}button:focus-visible{outline:3px solid #416a9d;outline-offset:2px}.options{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:600px){.options{grid-template-columns:1fr}}[hidden]{display:none!important}.options button:disabled{opacity:1}</style></head><body><header><h1>Karni · Present Simple Practice</h1><p>Have / has · Do / does · Facts & logic · About 45 minutes</p></header><div class="wrap"><div class="panel"><div id="status" class="small" aria-live="polite"></div><div id="progress"><div></div></div><nav id="nav" aria-label="Lesson sections"></nav></div><main id="main"></main></div><footer>No timer · Listen aloud · You can always correct an answer · English practice for Karni preparation · Not an official test</footer><script>
+const SECTIONS = [
+  {
+    "title": "Have or has?",
+    "theory": "I / you / we / they HAVE. He / she / it HAS. After does not, use HAVE: A fish does not have legs. Does not = doesn’t; do not = don’t.",
+    "talk": "Say: A cat has… Cats have… A fish does not have…",
+    "minutes": 5,
+    "items": [
+      {
+        "q": "A cat ___ whiskers.",
+        "opts": [
+          "has",
+          "have",
+          "having"
+        ],
+        "a": 0,
+        "why": "A cat: HAS for one.",
+        "say": "A cat has whiskers."
+      },
+      {
+        "q": "Two cats ___ whiskers.",
+        "opts": [
+          "have",
+          "has",
+          "having"
+        ],
+        "a": 0,
+        "why": "Two cats: HAVE for more than one.",
+        "say": "Two cats have whiskers."
+      },
+      {
+        "q": "A spider ___ eight legs.",
+        "opts": [
+          "has",
+          "have",
+          "having"
+        ],
+        "a": 0,
+        "why": "A spider: HAS for one.",
+        "say": "A spider has eight legs."
+      },
+      {
+        "q": "Spiders ___ eight legs.",
+        "opts": [
+          "have",
+          "has",
+          "having"
+        ],
+        "a": 0,
+        "why": "Spiders: HAVE for more than one.",
+        "say": "Spiders have eight legs."
+      },
+      {
+        "q": "She ___ two notebooks.",
+        "opts": [
+          "has",
+          "have",
+          "having"
+        ],
+        "a": 0,
+        "why": "She HAS two notebooks. Use HAS with SHE.",
+        "say": "She has two notebooks."
+      },
+      {
+        "q": "They ___ two notebooks.",
+        "opts": [
+          "have",
+          "has",
+          "having"
+        ],
+        "a": 0,
+        "why": "They HAVE two notebooks. Use HAVE with THEY.",
+        "say": "They have two notebooks."
+      },
+      {
+        "q": "A fish ___ legs.",
+        "opts": [
+          "does not have",
+          "does not has",
+          "do not have"
+        ],
+        "a": 0,
+        "why": "It DOES NOT HAVE. After do or does, use HAVE.",
+        "say": "A fish does not have legs."
+      },
+      {
+        "q": "Fish ___ legs.",
+        "opts": [
+          "do not have",
+          "do not has",
+          "does not have"
+        ],
+        "a": 0,
+        "why": "They DO NOT HAVE. After do or does, use HAVE.",
+        "say": "Fish do not have legs."
+      },
+      {
+        "q": "He ___ a bus ticket.",
+        "opts": [
+          "does not have",
+          "does not has",
+          "do not have"
+        ],
+        "a": 0,
+        "why": "He DOES NOT HAVE a bus ticket. After DOES NOT, use HAVE.",
+        "say": "He does not have a bus ticket."
+      },
+      {
+        "q": "I ___ a bus ticket.",
+        "opts": [
+          "do not have",
+          "do not has",
+          "does not have"
+        ],
+        "a": 0,
+        "why": "I DO NOT HAVE a bus ticket. After DO NOT, use HAVE.",
+        "say": "I do not have a bus ticket."
+      },
+      {
+        "q": "A bird ___ six legs.",
+        "opts": [
+          "does not have",
+          "does not has",
+          "do not have"
+        ],
+        "a": 0,
+        "why": "It DOES NOT HAVE. After do or does, use HAVE.",
+        "say": "A bird does not have six legs."
+      },
+      {
+        "q": "Birds ___ six legs.",
+        "opts": [
+          "do not have",
+          "do not has",
+          "does not have"
+        ],
+        "a": 0,
+        "why": "They DO NOT HAVE. After do or does, use HAVE.",
+        "say": "Birds do not have six legs."
+      }
+    ]
+  },
+  {
+    "title": "Build a question",
+    "theory": "DO I / you / we / they have…? DOES he / she / it have…? Does takes the S: Does a spider HAVE eight legs?",
+    "talk": "Ask about one animal, then about two animals. Keep HAVE after do / does.",
+    "minutes": 6,
+    "items": [
+      {
+        "q": "___ a cat have whiskers?",
+        "opts": [
+          "Do",
+          "Does",
+          "Has"
+        ],
+        "a": 1,
+        "why": "One animal: DOES. Keep HAVE after do / does.",
+        "say": "Does a cat have whiskers?"
+      },
+      {
+        "q": "___ cats have whiskers?",
+        "opts": [
+          "Do",
+          "Does",
+          "Has"
+        ],
+        "a": 0,
+        "why": "More than one: DO. Keep HAVE after do / does.",
+        "say": "Do cats have whiskers?"
+      },
+      {
+        "q": "___ a spider have eight legs?",
+        "opts": [
+          "Do",
+          "Does",
+          "Has"
+        ],
+        "a": 1,
+        "why": "One animal: DOES. Keep HAVE after do / does.",
+        "say": "Does a spider have eight legs?"
+      },
+      {
+        "q": "___ spiders have eight legs?",
+        "opts": [
+          "Do",
+          "Does",
+          "Has"
+        ],
+        "a": 0,
+        "why": "More than one: DO. Keep HAVE after do / does.",
+        "say": "Do spiders have eight legs?"
+      },
+      {
+        "q": "___ an insect have six legs?",
+        "opts": [
+          "Do",
+          "Does",
+          "Has"
+        ],
+        "a": 1,
+        "why": "One animal: DOES. Keep HAVE after do / does.",
+        "say": "Does an insect have six legs?"
+      },
+      {
+        "q": "___ insects have six legs?",
+        "opts": [
+          "Do",
+          "Does",
+          "Has"
+        ],
+        "a": 0,
+        "why": "More than one: DO. Keep HAVE after do / does.",
+        "say": "Do insects have six legs?"
+      },
+      {
+        "q": "Does a bird ___ two legs?",
+        "opts": [
+          "have",
+          "has",
+          "haves"
+        ],
+        "a": 0,
+        "why": "DOES + HAVE.",
+        "say": "Does a bird have two legs?"
+      },
+      {
+        "q": "Do birds ___ two legs?",
+        "opts": [
+          "have",
+          "has",
+          "haves"
+        ],
+        "a": 0,
+        "why": "DO + HAVE.",
+        "say": "Do birds have two legs?"
+      },
+      {
+        "q": "Does a whale ___ air?",
+        "opts": [
+          "breathes",
+          "breathe",
+          "breathing"
+        ],
+        "a": 1,
+        "why": "DOES + BREATHE.",
+        "say": "Does a whale breathe air?"
+      },
+      {
+        "q": "Do whales ___ air?",
+        "opts": [
+          "breathes",
+          "breathe",
+          "breathing"
+        ],
+        "a": 1,
+        "why": "DO + BREATHE.",
+        "say": "Do whales breathe air?"
+      },
+      {
+        "q": "___ the Earth move around the Sun?",
+        "opts": [
+          "Do",
+          "Does",
+          "Has"
+        ],
+        "a": 1,
+        "why": "The Earth = it. DOES it move?",
+        "say": "Does the Earth move around the Sun?"
+      },
+      {
+        "q": "___ plants need water?",
+        "opts": [
+          "Do",
+          "Does",
+          "Has"
+        ],
+        "a": 0,
+        "why": "Plants = they. DO they need water?",
+        "say": "Do plants need water?"
+      }
+    ]
+  },
+  {
+    "title": "Yes, it does. No, they do not.",
+    "theory": "Does it…? Yes, it does. / No, it does not (doesn’t). Do they…? Yes, they do. / No, they do not (don’t). Read the fact, then give a true short answer.",
+    "talk": "Ask: Does it have…? Do they have…? Give a short answer, then a full sentence.",
+    "minutes": 7,
+    "items": [
+      {
+        "q": "A cat has whiskers. Does a cat have whiskers?",
+        "opts": [
+          "Yes, it does.",
+          "No, it does not.",
+          "Yes, it do."
+        ],
+        "a": 0,
+        "why": "A cat has whiskers. Use DOES with IT.",
+        "say": "A cat has whiskers. Use DOES with IT."
+      },
+      {
+        "q": "Cats have whiskers. Do cats have whiskers?",
+        "opts": [
+          "Yes, they do.",
+          "No, they do not.",
+          "Yes, they does."
+        ],
+        "a": 0,
+        "why": "Cats have whiskers. Use DO with THEY.",
+        "say": "Cats have whiskers. Use DO with THEY."
+      },
+      {
+        "q": "A fish has no legs. Does a fish have legs?",
+        "opts": [
+          "Yes, it does.",
+          "No, it does not.",
+          "Yes, it do."
+        ],
+        "a": 1,
+        "why": "A fish has no legs. Use DOES with IT.",
+        "say": "A fish has no legs. Use DOES with IT."
+      },
+      {
+        "q": "Fish have no legs. Do fish have legs?",
+        "opts": [
+          "Yes, they do.",
+          "No, they do not.",
+          "Yes, they does."
+        ],
+        "a": 1,
+        "why": "Fish have no legs. Use DO with THEY.",
+        "say": "Fish have no legs. Use DO with THEY."
+      },
+      {
+        "q": "A spider has eight legs. Does a spider have eight legs?",
+        "opts": [
+          "Yes, it does.",
+          "No, it does not.",
+          "Yes, it do."
+        ],
+        "a": 0,
+        "why": "A spider has eight legs. Use DOES with IT.",
+        "say": "A spider has eight legs. Use DOES with IT."
+      },
+      {
+        "q": "Spiders have eight legs. Do spiders have eight legs?",
+        "opts": [
+          "Yes, they do.",
+          "No, they do not.",
+          "Yes, they does."
+        ],
+        "a": 0,
+        "why": "Spiders have eight legs. Use DO with THEY.",
+        "say": "Spiders have eight legs. Use DO with THEY."
+      },
+      {
+        "q": "An insect has six legs. Does an insect have eight legs?",
+        "opts": [
+          "Yes, it does.",
+          "No, it does not.",
+          "Yes, it do."
+        ],
+        "a": 1,
+        "why": "An insect has six legs. Use DOES with IT.",
+        "say": "An insect has six legs. Use DOES with IT."
+      },
+      {
+        "q": "Insects have six legs. Do insects have eight legs?",
+        "opts": [
+          "Yes, they do.",
+          "No, they do not.",
+          "Yes, they does."
+        ],
+        "a": 1,
+        "why": "Insects have six legs. Use DO with THEY.",
+        "say": "Insects have six legs. Use DO with THEY."
+      },
+      {
+        "q": "A whale breathes air. Does a whale breathe air?",
+        "opts": [
+          "Yes, it does.",
+          "No, it does not.",
+          "Yes, it do."
+        ],
+        "a": 0,
+        "why": "A whale breathes air. Use DOES with IT.",
+        "say": "A whale breathes air. Use DOES with IT."
+      },
+      {
+        "q": "Whales breathe air. Do whales breathe air?",
+        "opts": [
+          "Yes, they do.",
+          "No, they do not.",
+          "Yes, they does."
+        ],
+        "a": 0,
+        "why": "Whales breathe air. Use DO with THEY.",
+        "say": "Whales breathe air. Use DO with THEY."
+      },
+      {
+        "q": "A penguin does not fly. Does a penguin fly?",
+        "opts": [
+          "Yes, it does.",
+          "No, it does not.",
+          "Yes, it do."
+        ],
+        "a": 1,
+        "why": "A penguin does not fly. Use DOES with IT.",
+        "say": "A penguin does not fly. Use DOES with IT."
+      },
+      {
+        "q": "Penguins do not fly. Do penguins fly?",
+        "opts": [
+          "Yes, they do.",
+          "No, they do not.",
+          "Yes, they does."
+        ],
+        "a": 1,
+        "why": "Penguins do not fly. Use DO with THEY.",
+        "say": "Penguins do not fly. Use DO with THEY."
+      }
+    ]
+  },
+  {
+    "title": "Five phrases, again and again",
+    "theory": "DEPEND ON = need someone or something. GET ON THE BUS = enter it. GET OFF THE BUS = leave it. LISTEN TO = pay attention to a sound or voice. WAIT FOR = stay until something arrives.",
+    "talk": "Say one sentence with each phrase. Change she to they, then make a question.",
+    "minutes": 6,
+    "items": [
+      {
+        "q": "Plants depend ___ water.",
+        "opts": [
+          "on",
+          "to",
+          "for"
+        ],
+        "a": 0,
+        "why": "DEPEND ON water.",
+        "phrase": "depend on",
+        "say": "Plants depend on water."
+      },
+      {
+        "q": "Does a plant depend ___ water?",
+        "opts": [
+          "for",
+          "on",
+          "to"
+        ],
+        "a": 1,
+        "why": "Does it DEPEND ON water?",
+        "phrase": "depend on",
+        "say": "Does a plant depend on water?"
+      },
+      {
+        "q": "Mia gets ___ the bus at the first stop. She enters the bus.",
+        "opts": [
+          "off",
+          "on",
+          "to"
+        ],
+        "a": 1,
+        "why": "GET ON THE BUS means enter it.",
+        "phrase": "get on the bus",
+        "say": "Mia gets on the bus at the first stop. She enters the bus."
+      },
+      {
+        "q": "Do the children get ___ the bus here? Is this where they enter it?",
+        "opts": [
+          "to",
+          "off",
+          "on"
+        ],
+        "a": 2,
+        "why": "They GET ON THE BUS here.",
+        "phrase": "get on the bus",
+        "say": "Do the children get on the bus here? Is this where they enter it?"
+      },
+      {
+        "q": "Mia gets ___ the bus at her school. She leaves the bus.",
+        "opts": [
+          "on",
+          "off",
+          "for"
+        ],
+        "a": 1,
+        "why": "GET OFF THE BUS means leave it.",
+        "phrase": "get off the bus",
+        "say": "Mia gets off the bus at her school. She leaves the bus."
+      },
+      {
+        "q": "Does Mia get ___ the bus at school? Is this where she leaves it?",
+        "opts": [
+          "to",
+          "on",
+          "off"
+        ],
+        "a": 2,
+        "why": "She GETS OFF THE BUS at school.",
+        "phrase": "get off the bus",
+        "say": "Does Mia get off the bus at school? Is this where she leaves it?"
+      },
+      {
+        "q": "Mia listens ___ her teacher during the lesson.",
+        "opts": [
+          "for",
+          "to",
+          "on"
+        ],
+        "a": 1,
+        "why": "LISTEN TO someone.",
+        "phrase": "listen to",
+        "say": "Mia listens to her teacher during the lesson."
+      },
+      {
+        "q": "Do the children listen ___ their teacher?",
+        "opts": [
+          "on",
+          "for",
+          "to"
+        ],
+        "a": 2,
+        "why": "They LISTEN TO their teacher.",
+        "phrase": "listen to",
+        "say": "Do the children listen to their teacher?"
+      },
+      {
+        "q": "Mia waits ___ the bus every morning.",
+        "opts": [
+          "on",
+          "for",
+          "to"
+        ],
+        "a": 1,
+        "why": "WAIT FOR the bus.",
+        "phrase": "wait for",
+        "say": "Mia waits for the bus every morning."
+      },
+      {
+        "q": "Does Mia wait ___ the bus here?",
+        "opts": [
+          "to",
+          "on",
+          "for"
+        ],
+        "a": 2,
+        "why": "She WAITS FOR the bus.",
+        "phrase": "wait for",
+        "say": "Does Mia wait for the bus here?"
+      }
+    ]
+  },
+  {
+    "title": "What do you know?",
+    "theory": "Use Present Simple for facts: A whale breathes air. Does it breathe air? Yes, it does. Read the question carefully and explain your answer.",
+    "talk": "Say the whole fact. Then turn it into a do / does question.",
+    "minutes": 7,
+    "items": [
+      {
+        "q": "Which animal has eight legs?",
+        "opts": [
+          "A spider",
+          "An insect",
+          "A fish"
+        ],
+        "a": 0,
+        "why": "A spider has eight legs.",
+        "say": "A spider has eight legs."
+      },
+      {
+        "q": "Which animal has six legs?",
+        "opts": [
+          "A spider",
+          "An insect",
+          "A whale"
+        ],
+        "a": 1,
+        "why": "An insect has six legs.",
+        "say": "An insect has six legs."
+      },
+      {
+        "q": "How many sides does a triangle have?",
+        "opts": [
+          "Three",
+          "Four",
+          "Five"
+        ],
+        "a": 0,
+        "why": "A triangle has three sides.",
+        "say": "A triangle has three sides."
+      },
+      {
+        "q": "How many equal sides does a square have?",
+        "opts": [
+          "Two",
+          "Three",
+          "Four"
+        ],
+        "a": 2,
+        "why": "A square has four equal sides.",
+        "say": "A square has four equal sides."
+      },
+      {
+        "q": "Does a whale breathe air?",
+        "opts": [
+          "Yes, it does.",
+          "No, it does not.",
+          "Yes, it do."
+        ],
+        "a": 0,
+        "why": "A whale has lungs and breathes air.",
+        "say": "A whale has lungs and breathes air."
+      },
+      {
+        "q": "Do penguins fly?",
+        "opts": [
+          "Yes, they do.",
+          "No, they do not.",
+          "No, they does not."
+        ],
+        "a": 1,
+        "why": "Penguins do not fly. They swim.",
+        "say": "Penguins do not fly. They swim."
+      },
+      {
+        "q": "Which object gives the Earth light and heat?",
+        "opts": [
+          "The Moon",
+          "The Sun",
+          "A compass"
+        ],
+        "a": 1,
+        "why": "The Sun gives the Earth light and heat.",
+        "say": "The Sun gives the Earth light and heat."
+      },
+      {
+        "q": "What does a thermometer measure?",
+        "opts": [
+          "Length",
+          "Temperature",
+          "Time"
+        ],
+        "a": 1,
+        "why": "A thermometer measures temperature.",
+        "say": "A thermometer measures temperature."
+      },
+      {
+        "q": "What does a ruler measure?",
+        "opts": [
+          "Length",
+          "Temperature",
+          "Sound"
+        ],
+        "a": 0,
+        "why": "A ruler measures length.",
+        "say": "A ruler measures length."
+      },
+      {
+        "q": "How many months does a year have?",
+        "opts": [
+          "Ten",
+          "Twelve",
+          "Fourteen"
+        ],
+        "a": 1,
+        "why": "A year has twelve months.",
+        "say": "A year has twelve months."
+      },
+      {
+        "q": "Does a light-year measure time?",
+        "opts": [
+          "Yes, it does.",
+          "No, it does not.",
+          "No, it do not."
+        ],
+        "a": 1,
+        "why": "A light-year measures distance.",
+        "say": "A light-year measures distance."
+      },
+      {
+        "q": "Do plants depend on water?",
+        "opts": [
+          "Yes, they do.",
+          "No, they do not.",
+          "Yes, they does."
+        ],
+        "a": 0,
+        "why": "Plants depend on water.",
+        "say": "Plants depend on water."
+      }
+    ]
+  },
+  {
+    "title": "Logic: use the facts",
+    "theory": "Use only the facts in each puzzle. ALL means every one. SOME means at least one. Sometimes the facts do not give enough information.",
+    "talk": "Explain your answer with because. Then ask one do / does question about the facts.",
+    "minutes": 5,
+    "items": [
+      {
+        "q": "All the red boxes have keys inside. This box is red. Does it have a key inside?",
+        "opts": [
+          "Yes, it does.",
+          "No, it does not.",
+          "We cannot tell."
+        ],
+        "a": 0,
+        "why": "The rule applies to every red box.",
+        "say": "The rule applies to every red box."
+      },
+      {
+        "q": "All the red boxes have keys inside. This box is blue. Does it have a key inside?",
+        "opts": [
+          "Yes, it does.",
+          "No, it does not.",
+          "We cannot tell."
+        ],
+        "a": 2,
+        "why": "The rule says nothing about blue boxes.",
+        "say": "The rule says nothing about blue boxes."
+      },
+      {
+        "q": "Every pupil in this club has a badge. Mia is a pupil in this club. Does Mia have a badge?",
+        "opts": [
+          "Yes, she does.",
+          "No, she does not.",
+          "We cannot tell."
+        ],
+        "a": 0,
+        "why": "Mia is in the club, so she has a badge.",
+        "say": "Mia is in the club, so she has a badge."
+      },
+      {
+        "q": "Some pupils have badges. Does every pupil have a badge?",
+        "opts": [
+          "The facts prove yes.",
+          "The facts prove no.",
+          "We cannot tell."
+        ],
+        "a": 2,
+        "why": "SOME means at least one. It does not tell us about every pupil.",
+        "say": "SOME means at least one. It does not tell us about every pupil."
+      },
+      {
+        "q": "Ben has more books than Mia. Mia has more books than Leo. Who has the fewest books?",
+        "opts": [
+          "Ben",
+          "Mia",
+          "Leo"
+        ],
+        "a": 2,
+        "why": "Ben has more than Mia, and Mia has more than Leo.",
+        "say": "Ben has more than Mia, and Mia has more than Leo."
+      },
+      {
+        "q": "A green ticket costs more than a blue ticket. A blue ticket costs more than a red ticket. Which ticket costs the least?",
+        "opts": [
+          "Green",
+          "Blue",
+          "Red"
+        ],
+        "a": 2,
+        "why": "Green costs more than blue. Blue costs more than red.",
+        "say": "Green costs more than blue. Blue costs more than red."
+      },
+      {
+        "q": "Only club members use this room. Mia uses this room. Is Mia a club member?",
+        "opts": [
+          "Yes, she is.",
+          "No, she is not.",
+          "We cannot tell."
+        ],
+        "a": 0,
+        "why": "Only members use the room. Mia uses it, so she is a member.",
+        "say": "Only members use the room. Mia uses it, so she is a member."
+      },
+      {
+        "q": "All the animals in this group have four legs. Do any animals in this group have six legs?",
+        "opts": [
+          "Yes, they do.",
+          "No, they do not.",
+          "We cannot tell."
+        ],
+        "a": 1,
+        "why": "Every animal in the picture has four legs, so none has six.",
+        "say": "Every animal in the picture has four legs, so none has six."
+      }
+    ]
+  },
+  {
+    "title": "A, an, the — with have and has",
+    "theory": "A / AN = one thing. Use AN before a vowel sound: an insect, an egg. Use THE for the same thing again. General plural nouns need no article: Cats have whiskers. “No article” means leave the gap empty.",
+    "talk": "Say: It has a… It has an… They have… Use something you can see.",
+    "minutes": 4,
+    "items": [
+      {
+        "q": "Choose A or AN: A bird has ___ beak.",
+        "opts": [
+          "a",
+          "an"
+        ],
+        "a": 0,
+        "why": "A beak: the first sound is a consonant.",
+        "say": "A bird has a beak."
+      },
+      {
+        "q": "Choose A or AN: A chicken lays ___ egg.",
+        "opts": [
+          "a",
+          "an"
+        ],
+        "a": 1,
+        "why": "AN egg: the first sound is a vowel.",
+        "say": "A chicken lays an egg."
+      },
+      {
+        "q": "Choose A or AN: Mia has ___ umbrella.",
+        "opts": [
+          "a",
+          "an"
+        ],
+        "a": 1,
+        "why": "AN umbrella.",
+        "say": "Mia has an umbrella."
+      },
+      {
+        "q": "Choose A or AN: Leo has ___ red bag.",
+        "opts": [
+          "a",
+          "an"
+        ],
+        "a": 0,
+        "why": "A red bag: listen to the first sound of RED.",
+        "say": "Leo has a red bag."
+      },
+      {
+        "q": "Mia has a red bag. Use THE for the same bag: ___ bag has two pockets.",
+        "opts": [
+          "A",
+          "An",
+          "The"
+        ],
+        "a": 2,
+        "why": "The bag is the same red bag.",
+        "say": "Mia has a red bag. Use THE for the same bag: The bag has two pockets."
+      },
+      {
+        "q": "Leo has an apple. Use THE for the same apple: ___ apple is green.",
+        "opts": [
+          "A",
+          "An",
+          "The"
+        ],
+        "a": 2,
+        "why": "The apple is the same apple.",
+        "say": "Leo has an apple. Use THE for the same apple: The apple is green."
+      },
+      {
+        "q": "Talk about cats in general: ___ cats have whiskers.",
+        "opts": [
+          "The",
+          "A",
+          "No article"
+        ],
+        "a": 2,
+        "why": "General plural: Cats have whiskers.",
+        "say": "General plural: Cats have whiskers."
+      },
+      {
+        "q": "Talk about plants in general: ___ plants need water.",
+        "opts": [
+          "An",
+          "The",
+          "No article"
+        ],
+        "a": 2,
+        "why": "General plural: Plants need water.",
+        "say": "General plural: Plants need water."
+      }
+    ]
+  },
+  {
+    "title": "Six final questions: this or that?",
+    "theory": "DOES it have SIX legs OR EIGHT legs? Choose one: It has eight legs. A question with OR asks you to choose; do not answer only yes.",
+    "talk": "Make two OR questions about animals or objects. Ask and answer aloud.",
+    "minutes": 5,
+    "items": [
+      {
+        "q": "Does a spider have six legs or eight legs?",
+        "opts": [
+          "It has eight legs.",
+          "It has six legs.",
+          "Yes, it does."
+        ],
+        "a": 0,
+        "why": "It HAS eight legs.",
+        "say": "It HAS eight legs."
+      },
+      {
+        "q": "Do insects have six legs or eight legs?",
+        "opts": [
+          "They have eight legs.",
+          "They have six legs.",
+          "Yes, they do."
+        ],
+        "a": 1,
+        "why": "They HAVE six legs.",
+        "say": "They HAVE six legs."
+      },
+      {
+        "q": "Does a ruler measure length or temperature?",
+        "opts": [
+          "It measures temperature.",
+          "Yes, it does.",
+          "It measures length."
+        ],
+        "a": 2,
+        "why": "A ruler measures length.",
+        "say": "A ruler measures length."
+      },
+      {
+        "q": "Does a triangle have three sides or four sides?",
+        "opts": [
+          "It has four sides.",
+          "It has three sides.",
+          "Yes, it does."
+        ],
+        "a": 1,
+        "why": "A triangle HAS three sides.",
+        "say": "A triangle HAS three sides."
+      },
+      {
+        "q": "Does a whale breathe air or water?",
+        "opts": [
+          "It breathes air.",
+          "It breathes water.",
+          "Yes, it does."
+        ],
+        "a": 0,
+        "why": "A whale breathes air.",
+        "say": "A whale breathes air."
+      },
+      {
+        "q": "Do plants depend on water or plastic?",
+        "opts": [
+          "They depend on plastic.",
+          "Yes, they do.",
+          "They depend on water."
+        ],
+        "a": 2,
+        "why": "Plants DEPEND ON water.",
+        "say": "Plants DEPEND ON water."
+      }
+    ]
+  }
+];
+const key='karni_present_simple_v1';
+const ids=SECTIONS.flatMap((s,i)=>s.items.map((_,j)=>i+'-'+j));
+let sec=0,idx=0,view='theory',saved={},attempts={},storage=true,speech=null;
+const el=id=>document.getElementById(id);
+const current=()=>SECTIONS[sec].items[idx];
+const id=()=>sec+'-'+idx;
+try{
+ const data=JSON.parse(localStorage.getItem(key)||'{}');
+ const valid=data && typeof data==='object' && !Array.isArray(data);
+ if(valid){
+  for(const k of ids)if(data[k]===true)saved[k]=true;
+  if(data.attempts && typeof data.attempts==='object')for(const k of ids){const n=data.attempts[k];const [i,j]=k.split('-').map(Number);if(Number.isInteger(n)&&n>=0&&n<SECTIONS[i].items[j].opts.length&&!saved[k])attempts[k]=n;}
+  const p=data.position;
+  if(p&&Number.isInteger(p.sec)&&Number.isInteger(p.idx)&&SECTIONS[p.sec]?.items[p.idx]&&['theory','quiz','summary'].includes(p.view)){
+   ({sec,idx,view}=p);
+  }
+ }
+}catch{}
+function persist(){
+ try{localStorage.setItem(key,JSON.stringify({...saved,position:{sec,idx,view},attempts}));storage=true}
+ catch{storage=false}
+}
+function stopSpeech(){speech=null;window.speechSynthesis?.cancel()}
+function speak(t){
+ const status=el('audio-status');
+ const unavailable=()=>{status.textContent='Audio is unavailable here. Read the text aloud together.'};
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){unavailable();return}
+ try{
+  stopSpeech();status.textContent='';
+  const u=new SpeechSynthesisUtterance(t.replace(/___/g,' blank '));
+  u.lang='en-US';u.rate=.82;u.onerror=()=>{if(speech===u)unavailable()};
+  speech=u;window.speechSynthesis.speak(u)
+ }catch{unavailable()}
+}
+const button=(action,label,disabled=false,extra='')=>`<button type="button" data-action="${action}" ${disabled?'disabled':''} ${extra}>${label}</button>`;
+function render(focus=false){
+ stopSpeech();persist();
+ const done=Object.keys(saved).length,s=SECTIONS[sec];
+ el('status').textContent=`${done} / ${ids.length} questions completed · Section ${sec+1} of ${SECTIONS.length}`;
+ const progress=el('progress');
+ progress.setAttribute('role','progressbar');progress.setAttribute('aria-label','Questions completed');
+ progress.setAttribute('aria-valuemax',ids.length);progress.setAttribute('aria-valuenow',done);
+ progress.firstElementChild.style.width=100*done/ids.length+'%';
+ el('nav').innerHTML=SECTIONS.map((s,i)=>`<button type="button" data-section="${i}" ${i===sec?'class="active" aria-current="step"':''}>${i+1}. ${s.title}</button>`).join('');
+ let panel;
+ if(view==='theory'){
+  panel=`<div class="tag">LESSON SLIDE · ${sec+1} / ${SECTIONS.length}</div>
+  <h2 tabindex="-1">${s.title}</h2><p class="small">Suggested time: ${s.minutes} minutes, including speaking. No timer.</p><div class="panel theory">${s.theory}</div>
+  <p>${s.talk}</p>
+  <div class="controls">${button('listen-rule','🔊 Listen to the rule')}${button('start',idx?'Continue practice →':'Start practice →',false,'class="active"')}${button('repeat-section','Practise this section again')}</div>`;
+ }else if(view==='summary'){
+  panel=`<h2 tabindex="-1">${done===ids.length?'Lesson complete!':'Lesson review'}</h2>
+  <p>You answered ${done} of ${ids.length} questions correctly. ${done===ids.length?'Choose any section above to review it or practise again.':'You can return to the first question you skipped or still need to correct.'}</p>
+  <div class="controls">${button('previous','← Last question')}${done<ids.length?button('unfinished','Go to first unfinished question →'):''}</div>`;
+ }else{
+  const q=current(),k=id(),finished=!!saved[k],st=attempts[k];
+  const offset=q.opts.length===2?0:(q.a-(sec+idx)%q.opts.length+q.opts.length)%q.opts.length;
+  const options=q.opts.map((_,n)=>{const i=(offset+n)%q.opts.length;
+   return `<button type="button" data-choice="${i}" class="${finished&&i===q.a?'correct':st===i?'wrong':''}" ${finished?'disabled':''}>${String.fromCharCode(65+n)}. ${q.opts[i]}</button>`;
+  }).join('');
+  panel=`<div class="tag">${s.title} · Question ${idx+1} of ${s.items.length}</div>
+  <h2 class="question" tabindex="-1">${q.q}</h2>
+  <div class="controls">${button('question','🔊 Read question &amp; answers')}${button('rule','📖 Review the rule')}</div><p>Choose the best answer.</p>
+  <div class="options">${options}</div>
+  <div id="feedback" role="status" class="${finished||st!==undefined?'feedback':''}">${finished?'✓ Correct! '+q.why+'<p><b>Say it aloud:</b> '+q.say+'</p>':st!==undefined?'Not quite. Try another answer or review the rule.':''}</div>
+  <div class="controls">${button('previous','← Previous',sec===0&&idx===0)}
+  ${button('next',idx===s.items.length-1?(sec===SECTIONS.length-1?'See result →':'Next section →'):'Next →')}
+  ${button('explanation','🔊 Listen to explanation',!finished)}
+  ${button('notebook','✏️ Optional notebook',false,'aria-expanded="false" aria-controls="notebook"')}
+  ${finished?button('retry','Try this question again'):''}</div>
+  <p id="notebook" hidden>Writing is optional. Say an example aloud, or write it in your notebook: ${s.talk}</p>`;
+ }
+ el('main').innerHTML=`<div class="panel">${panel}<p id="audio-status" role="status"></p><p class="small">${storage?'Progress saves in this browser.':'Progress cannot be saved in this browser. Keep this page open while practising.'}</p></div>`;
+ if(focus)el('main').querySelector('h2').focus();
+}
+function change(){render(true)}
+el('nav').addEventListener('click',e=>{
+ const b=e.target.closest('[data-section]');if(!b)return;
+ const next=Number(b.dataset.section);if(next!==sec){sec=next;idx=0}view='theory';change()
+});
+el('main').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.choice!==undefined){
+  if(view!=='quiz'||saved[id()])return;
+  const i=Number(b.dataset.choice);
+  if(i===current().a){saved[id()]=true;delete attempts[id()];render();el('main').querySelector('[data-action=next]').focus()}
+  else {attempts[id()]=i;persist();b.parentElement.querySelectorAll('button').forEach(o=>o.classList.toggle('wrong',o===b));const f=el('feedback');f.className='feedback';f.textContent='Not quite. Try another answer or review the rule.'}
+  return;
+ }
+ switch(b.dataset.action){
+ case 'repeat-section':for(let j=0;j<SECTIONS[sec].items.length;j++){delete saved[sec+'-'+j];delete attempts[sec+'-'+j]}idx=0;view='quiz';change();break;
+ case 'start':view='quiz';change();break;
+ case 'rule':view='theory';change();break;
+ case 'listen-rule':speak(SECTIONS[sec].theory);break;
+ case 'question':{const q=current();const options=[...el('main').querySelectorAll('[data-choice]')].map(o=>o.textContent);speak([q.q,...options].join('. '));break}
+ case 'explanation':speak(current().why);break;
+ case 'notebook':{const p=el('notebook');p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));break}
+ case 'retry':delete saved[id()];delete attempts[id()];change();break;
+ case 'previous':
+  if(view==='summary')view='quiz';
+  else if(idx>0)idx--;
+  else if(sec>0){sec--;idx=SECTIONS[sec].items.length-1}
+  change();break;
+ case 'next':
+  if(idx+1<SECTIONS[sec].items.length)idx++;
+  else if(sec+1<SECTIONS.length){sec++;idx=0;view='theory'}
+  else view='summary';
+  change();break;
+ case 'unfinished':{
+  const remaining=ids.find(k=>!saved[k]);if(remaining){[sec,idx]=remaining.split('-').map(Number);view='quiz';change()}break
+ }
+ }
+});
+render();
+</script>
+</body>
+</html>
