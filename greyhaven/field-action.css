@@ -82,3 +82,22 @@ main.adventure-mode:has(.ls-layout) .console{padding:16px 20px}
 .camera-shift .ls-battle-world{animation:ls-camera-cover .85s ease-in-out both}
 @keyframes ls-camera-cover{from{transform:translateX(var(--camera-from)) scale(1.08)}to{transform:translateX(var(--camera-to)) scale(1.08)}}
 @media(prefers-reduced-motion:reduce){.camera-shift .ls-battle-world{animation:none}}
+/* Enemies are inside the scene architecture, not standing on the street. */
+.ls-hostile.enemy-roof,.ls-hostile.enemy-window,.ls-hostile.enemy-barricade{min-height:35px;min-width:35px;overflow:visible}
+.ls-enemy-aperture{position:absolute;inset:0;display:block;overflow:hidden;pointer-events:none}
+.ls-hostile .ls-enemy-aperture>img{position:absolute;left:0;top:4%;width:100%;height:190%;object-fit:contain;object-position:top;opacity:1;transform:none;filter:drop-shadow(0 1px 2px #000)}
+.enemy-roof .ls-enemy-aperture:after,.enemy-barricade .ls-enemy-aperture:after{content:'';position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(#797e77,#50564f);border-top:3px solid #a0a295;box-shadow:0 -2px 4px #0007}
+.enemy-barricade .ls-enemy-aperture:after{height:40%;background:repeating-linear-gradient(0deg,#514b38 0,#514b38 8px,#252c21 9px,#252c21 12px);border-color:#786f56}
+.enemy-window .ls-enemy-aperture{background:#070f0ff5;border:3px solid #303c38;box-shadow:inset 0 0 8px #000,0 0 2px #111}
+.enemy-window .ls-enemy-aperture>img{left:12%;width:76%;height:180%;top:13%;filter:brightness(.67) contrast(.94);opacity:.88}
+.enemy-window .ls-enemy-aperture:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 13px #000b;border-bottom:5px solid #74776b}
+.ls-window-glass{position:absolute;inset:0;z-index:1;display:block;background:repeating-linear-gradient(90deg,transparent 0,transparent 30%,#38423ed9 31%,#38423ed9 33%),linear-gradient(133deg,#a5c9c13d 0%,#c3e6de45 35%,#20393365 36%,#bdd9cf22 75%,#c9e8e033 76%);border:1px solid #a2b9ac66;box-shadow:inset 0 0 6px #bfd6cc55}
+.glass-broken .ls-window-glass{background:linear-gradient(137deg,transparent 45%,#cee9dcaa 46%,transparent 48%),linear-gradient(42deg,transparent 53%,#c5dbcc99 54%,transparent 56%);clip-path:polygon(0 0,100% 0,100% 100%,82% 100%,89% 68%,74% 77%,83% 29%,59% 13%,38% 22%,12% 15%,18% 55%,4% 81%,21% 100%,0 100%);box-shadow:none}
+.glass-broken.just-hit .ls-window-glass{animation:ls-glass-break .35s ease-out}
+.ls-hostile.wounded:not(.neutralized) .ls-enemy-aperture>img{filter:brightness(.78) sepia(.15);transform:rotate(-4deg)}
+.ls-hostile.neutralized .ls-enemy-aperture>img{opacity:.25;transform:translateY(32%) rotate(-25deg);filter:grayscale(1)}
+.ls-hostile .ls-target{font-size:.65rem}.ls-hostile.neutralized .ls-target{transform:translate(-50%,-100%);font-size:.5rem}
+.ls-hostile .ls-enemy-fire{top:43%;left:50%;font-size:.8rem}
+@keyframes ls-glass-break{0%{opacity:1;filter:brightness(2)}45%{transform:translateY(3px);filter:brightness(1.4)}100%{transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){.glass-broken.just-hit .ls-window-glass{animation:none}}
+.enemy-roof .ls-enemy-aperture:after{display:none}

@@ -1,5 +1,9 @@
 (function(root){const data={
 title:'Lost Signal',
+encounters:[
+[{position:'roof',x:79,y:7,w:8,h:6},{position:'window',x:29,y:30,w:8,h:15},{position:'barricade',x:52,y:40,w:7,h:15}],
+[{position:'roof',x:68,y:10,w:8,h:14},{position:'window',x:28,y:37,w:12,h:19}]
+],
 order:['The North District is silent.','Go to the radio station.','Stay together.'],
 steps:[
 {id:'order',kind:'read',scene:'street',title:'No signal',message:'The North District is silent. Go to the radio station. Stay together.'},
