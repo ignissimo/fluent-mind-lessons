@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),L=require('../greyhaven/lost-signal-core.js');
 function squad(){return{hero:'hero2',weapon:'smg',extras:['flashlight','ammo'],squad:{engineer:'bolt',medic:'vale',scout:'rook'},adventure:{training:{events:Array(15).fill({}),awaitContinue:false}},lostSignal:L.fresh()};}
-function act(s,type,value,role){const r=L.act(s,type,{value,role,spoken:true});assert(r.ok,r.message);return r;}
+function act(s,type,value,role){const r=L.act(s,type,{value,role,spoken:true},()=>.99);assert(r.ok,r.message);return r;}
 function next(s){if(s.lostSignal.awaitContinue)act(s,'continue');}
 function speak(s){const d=L.current(s.lostSignal);act(s,'speak',d.command,d.role);next(s);}
 function battle(s){act(s,'cover','left');const f=s.lostSignal.fights[L.current(s.lostSignal).fight];for(let i=0;i<f.hp.length;i++)while(f.hp[i]>0){if(!s.lostSignal.ammo.mag)act(s,'reload');act(s,'shoot',i);}next(s);}
@@ -13,3 +13,7 @@ test('malformed phase, ammo, actor, shortcut and reward states are rejected',()=
 module.exports={squad,finish};
 test('a saved fight cannot contain depleted ammo without recorded shots',()=>{const s=squad();act(s,'read');speak(s);speak(s);act(s,'route','left');speak(s);speak(s);s.lostSignal.ammo.mag=0;s.lostSignal.ammo.reserve=0;assert.throws(()=>L.validate(s.lostSignal));});
 test('both starter weapons finish without taking extra ammo',()=>{for(const weapon of ['smg','rifle']){const s=squad();s.weapon=weapon;s.extras=['flashlight','smoke'];finish(s);assert(L.done(s.lostSignal));assert.doesNotThrow(()=>L.validate(s.lostSignal));}});
+
+test('hit outcomes are randomly wounded or dead and persist without changing ammo accounting',()=>{for(const [roll,outcome]of [[.1,'dead'],[.9,'wounded']]){const s=squad();act(s,'read');speak(s);speak(s);act(s,'route','left');speak(s);speak(s);act(s,'cover','left');const r=L.act(s,'shoot',{value:0},()=>roll);assert(r.ok);assert.equal(s.lostSignal.fights[0].outcomes[0],outcome);assert.equal(s.lostSignal.ammo.mag,8);assert.doesNotThrow(()=>L.validate(s.lostSignal));}});
+test('misses consume ammo and spoken resupply prevents an empty-ammo soft lock',()=>{const s=squad();act(s,'read');speak(s);speak(s);act(s,'route','left');speak(s);speak(s);act(s,'cover','left');while(s.lostSignal.ammo.mag||s.lostSignal.ammo.reserve){if(!s.lostSignal.ammo.mag)act(s,'reload');act(s,'miss');}assert(!L.act(s,'resupply',{spoken:false}).ok);act(s,'resupply');act(s,'reload');assert.equal(s.lostSignal.ammo.mag,9);assert.doesNotThrow(()=>L.validate(s.lostSignal));});
+test('published v1 fight saves migrate to outcome-aware combat without changing progress',()=>{const s=squad();act(s,'read');speak(s);speak(s);act(s,'route','left');speak(s);speak(s);act(s,'cover','left');act(s,'shoot',0);const old=JSON.parse(JSON.stringify(s.lostSignal));old.version=1;delete old.ammo.initialTotal;delete old.ammo.supplies;for(const f of old.fights){delete f.outcomes;delete f.misses;}const migrated=L.validate(old);assert.equal(migrated.version,2);assert.equal(migrated.fights[0].hp[0],2);assert.equal(migrated.ammo.mag,8);});

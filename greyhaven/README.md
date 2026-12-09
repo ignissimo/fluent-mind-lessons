@@ -2,6 +2,12 @@
 
 Current public game: https://ignissimo.github.io/fluent-mind-lessons/greyhaven/
 
+## Scene-first action update
+
+The scene now occupies more screen space with a narrow control panel and compact squad strip. Native specialist buttons keep name, role and equipment icon in one valid card; no nested word buttons. Selected scout runs past the truck to the alley; medic and engineer move to their task positions, with selected name/role/portrait and actual kit badge. Movement can be replayed without changing progress. Reduced motion places the actor at the destination immediately.
+
+Combat shows original first-person hands/weapon art, pointer-following crosshair and recoil. Enemy clicks hit; open-ground clicks miss and spend ammunition. Each hit has a30% elimination chance; other hits wound and reduce armour. Incapacitated wounded and eliminated enemies have different non-graphic reactions. Outcomes persist on reload. Lost Signal child state v2 migrates v1 progress in place. If misses exhaust all ammunition, a teacher-confirmed spoken More ammo! gives a resupply; no empty-ammo soft lock. The base rifle/SMG statistics and selected-weapon HUD remain authoritative; the POV artwork is a shared illustrative model.
+
 ## No in-game written exercises - 9 December 2026
 
 All preparation and Training are now selection/action/spoken-command flows. Equipment continues after choosing one weapon and two extras; no equipment quiz, sentence form or written confirmation. Later Training rounds use spoken commands confirmed by the teacher, with optional model/audio. Only character name and call sign are typed. Existing answer drafts/flags are retained for save compatibility but do not gate gameplay. Writing belongs in separate future PDFs; none were created in this update.

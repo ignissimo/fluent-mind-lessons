@@ -8,3 +8,6 @@ Created for GREYHAVEN on9 December2026 using OpenAI ImageGen. Original fictional
 - lost-hostile.png: transparent fictional enemy guard used for interactive encounter overlays.
 
 Selected squad portraits and gear are separate existing Greyhaven assets. Vanguard R5 reward uses the existing rifle.webp platform icon, not new standalone gun artwork. Educational pronunciation sources and license remain in CMUDICT-LICENSE.txt.
+
+- lost-friendly-runner.png: original neutral back-facing teammate running with a map; reused with the actual selected name/role/face and equipment overlays.
+- lost-pov.png: original transparent first-person gloved hands and fictional weapon foreground used for combat. No instructions or real logos are depicted.
