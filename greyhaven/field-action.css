@@ -41,7 +41,7 @@ main.adventure-mode:has(.ls-layout) .console{padding:16px 20px}
 .ls-figure-label strong,.ls-figure-label small{display:block;font-size:9px;text-align:center}.ls-figure-label small{font-size:8px;color:#d1d9bc}
 .ls-mission-agent .ls-agent-label{min-width:0;bottom:-25px}.ls-mission-agent .ls-agent-tool{z-index:1}
 .squad-running .ls-body-run,.agent-moving .ls-body-run{visibility:visible;animation:ls-body-running .85s step-end both,ls-stride .18s alternate 5}
-.squad-running .ls-body-idle,.squad-running .ls-body-cover,.agent-moving .ls-body-idle{animation:ls-body-wait .85s step-end both}
+.squad-running .ls-body-idle,.taking-cover.squad-running .ls-body-cover,.agent-moving .ls-body-idle{animation:ls-body-wait .85s step-end both}
 .agent-moving .ls-body-run{animation-duration:1.5s,.18s;animation-iteration-count:1,9}.agent-moving .ls-body-idle{animation-duration:1.5s}
 .scout-patrol .ls-body-run{animation-duration:2.8s,.18s;animation-iteration-count:1,16}.scout-patrol .ls-body-idle{animation-duration:2.8s}
 .world-crew.squad-running{animation:ls-crew-travel .85s ease-out both}
