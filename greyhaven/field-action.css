@@ -52,3 +52,4 @@ main.adventure-mode:has(.ls-layout) .console{padding:16px 20px}
 @media(prefers-reduced-motion:reduce){.world-crew.squad-running,.world-crew .ls-body,.ls-mission-agent .ls-body{animation:none}.squad-running .ls-body-run,.agent-moving .ls-body-run{visibility:hidden}.squad-running .ls-body-idle,.agent-moving .ls-body-idle{visibility:visible}.taking-cover.squad-running .ls-body-idle{visibility:hidden}.taking-cover .ls-body-cover{visibility:visible}}
 .taking-cover.squad-running .ls-body-idle{animation:none;visibility:hidden}
 .world-crew .ls-body,.ls-mission-agent .ls-body{border:0;border-radius:0;box-shadow:none}
+.world-crew.taking-cover .ls-body{height:100%;transform:none}
