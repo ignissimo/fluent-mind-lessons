@@ -1,3 +1,25 @@
+# GREYHAVEN / Lost Signal
+
+Current public game: https://ignissimo.github.io/fluent-mind-lessons/greyhaven/
+
+## Current story - 9 December 2026
+
+Training ends at the gate. Continue directly into Lost Signal, the first story chapter. No written training report or Silent Depot is required. The earlier depot implementation is archived, not part of the pupil's canonical route; its save data remains intact for compatibility.
+
+Lost Signal: enter the North District, scout the blocked road, choose the left alley, take cover and fight, cross under squad cover, call the medic, ask the engineer to open a side gate, clear the station courtyard and bring all four people to the radio station. Station repair belongs to chapter two, which is not implemented. Reward: one-time100 XP and either Vanguard R5 (a new field variant using the existing rifle platform icon) or reinforced armour.
+
+The pupil says key orders aloud. The teacher manually confirms each spoken order; speech recognition is not used. Audio/model can be shown or hidden. There are no written fields in this chapter; writing is homework. Selected hero, call sign, specialist IDs/portraits and their actual items carry forward.
+
+Click/tap enemies to fire. Choose cover first. Rifle and SMG have different damage and magazines. Reload via button or R. Short Web Audio effects can be muted separately; educational speech is offline US MP3 with word IPA. No forced reading timer or unrecoverable loss. Normal ammunition suffices even without the extra-ammo item.
+
+Profile version5 migrates versions1-4 without erasing preparation, training, answers, cast, gear or archived data. Chapter events, cover, hits, ammunition, route points, health and reward restore independently for each player. Ammo totals are checked against recorded shots. Weapon/extras remain locked during an active chapter, then become editable again after completion.
+
+Three original ImageGen backgrounds and a transparent enemy sprite are in dist/assets/lost-*. Reward rifle artwork reuses rifle.webp; no separate new gun rendering was produced. DOM overlays supply the actual selected squad and all interactive targets. Respect reduced motion, keyboard, touch, no public downloads and no Stop button.
+
+Source: dist/. Preview: python3 -m http.server 8765 --directory dist. Checks: node --test tests/*.test.cjs. Publish only the greyhaven folder/tests to the existing fluent-mind-lessons GitHub Pages repository.
+
+## Archived preparation and November implementation notes
+
 # GREYHAVEN — Build Your Squad
 
 Игра: https://ignissimo.github.io/fluent-mind-lessons/greyhaven/

@@ -1,10 +1,10 @@
 window.GreyData={
-stages:['Create your hero','Build your squad','Choose equipment','Radio desk','Radio check','Training','The Silent Depot'],
-objectives:['Choose your hero.','Choose an engineer, a medic and a scout.','Choose one weapon and two extra items.','Read your orders.','Choose a teammate to fix the radio.','Lead your team through training.','Bring back the blue supply box.'],
+stages:['Create your hero','Build your squad','Choose equipment','Radio desk','Radio check','Training','Lost Signal'],
+objectives:['Choose your hero.','Choose an engineer, a medic and a scout.','Choose one weapon and two extra items.','Read your orders.','Choose a teammate to fix the radio.','Lead your team through training.','Reach the radio station.'],
 teamIntro:['Welcome to Greyhaven. You are our new team leader.','Build your team.','Find an engineer, a medic and a scout.','Then meet your team at the gate.'],
 order:['We cannot contact the North District.','Your team will go to the relay station.','First, check the radio.'],
 heroes:[{id:'hero1',name:'Alex',label:'Steady and ready.'},{id:'hero2',name:'Morgan',label:'Calm under pressure.'},{id:'hero3',name:'Jordan',label:'Ready to lead.'}],
-items:[{id:'district_map',name:'New district map',type:'keepsake',lines:['The next point is on your map.']},
+items:[{id:'vanguard',name:'Vanguard R5',type:'reward',lines:['A new field carbine.']},{id:'armour_plus',name:'Reinforced armour',type:'reward',lines:['Extra protection for your leader.']},{id:'district_map',name:'New district map',type:'keepsake',lines:['The next point is on your map.']},
 {id:'rifle',name:'Kestrel R4',type:'light rifle',lines:['This is a light rifle.','It is good for long paths.','It has a slow fire rate.']},
 {id:'smg',name:'Morrow C2',type:'compact SMG',lines:['This is a compact SMG.','It is good for small rooms.','It has a fast fire rate.']},
 {id:'flashlight',name:'Flashlight',type:'extra',lines:['I can see in dark rooms.']},
