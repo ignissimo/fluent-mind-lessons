@@ -28,3 +28,27 @@ main.adventure-mode:has(.ls-layout) .console{padding:16px 20px}
 
 .ls-point.in-cover{background:transparent!important;border-color:#ffe7ad!important}
 .ls-mission-agent[data-role="engineer"] .ls-agent-body{scale:-1 1}.ls-mission-agent[data-role="engineer"] .ls-agent-tool{left:55%}.scout-patrol .ls-agent-body{animation:ls-stride .18s alternate infinite,ls-scout-turn 2.8s step-end both}@keyframes ls-scout-turn{0%,54%{scale:-1 1}55%,100%{scale:1 1}}@media(prefers-reduced-motion:reduce){.scout-patrol .ls-agent-body{animation:none}}
+/* Native scene figures: selection, travel and cover share the saved squad. */
+.world-crew{z-index:8;gap:8px;align-items:flex-end;pointer-events:none;transform:translate(-50%,-100%)}
+.world-crew .ls-world-person{position:relative;display:block;width:clamp(38px,4.5vw,70px);height:clamp(70px,9vw,135px);max-width:none;min-width:38px;padding:0;border:0;background:transparent!important;box-shadow:none;color:#f3ddb1;pointer-events:none;overflow:visible}
+.ls-world-person[data-lost="actor"]{pointer-events:auto;cursor:pointer}
+.ls-world-person[data-lost="actor"]:before{content:'';position:absolute;left:5%;right:5%;bottom:17px;height:13px;border:2px solid #dfc17b;border-radius:50%;background:#e5bf6533}
+.ls-world-person.active-actor:before,.ls-world-person[data-lost="actor"]:hover:before{border-color:#fff1ad;background:#f5d37288;box-shadow:0 0 12px #ffdf6a}
+.ls-world-person:focus-visible{outline:2px solid #fff1ad;outline-offset:4px}
+.world-crew .ls-body,.ls-mission-agent .ls-body{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(1px 3px 2px #0009);pointer-events:none}
+.ls-body-run,.ls-body-cover{visibility:hidden}.taking-cover .ls-body-idle{visibility:hidden}.taking-cover .ls-body-cover{visibility:visible}
+.world-crew .ls-figure-label{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);padding:2px 4px;background:#182718ed;border:1px solid #b4a274;border-radius:3px;line-height:1.1;white-space:nowrap;pointer-events:none}
+.ls-figure-label strong,.ls-figure-label small{display:block;font-size:9px;text-align:center}.ls-figure-label small{font-size:8px;color:#d1d9bc}
+.ls-mission-agent .ls-agent-label{min-width:0;bottom:-25px}.ls-mission-agent .ls-agent-tool{z-index:1}
+.squad-running .ls-body-run,.agent-moving .ls-body-run{visibility:visible;animation:ls-body-running .85s step-end both,ls-stride .18s alternate 5}
+.squad-running .ls-body-idle,.squad-running .ls-body-cover,.agent-moving .ls-body-idle{animation:ls-body-wait .85s step-end both}
+.agent-moving .ls-body-run{animation-duration:1.5s,.18s;animation-iteration-count:1,9}.agent-moving .ls-body-idle{animation-duration:1.5s}
+.scout-patrol .ls-body-run{animation-duration:2.8s,.18s;animation-iteration-count:1,16}.scout-patrol .ls-body-idle{animation-duration:2.8s}
+.world-crew.squad-running{animation:ls-crew-travel .85s ease-out both}
+.ls-scene-choice,.ls-selected-name{font-size:.8rem;color:#ead395}.ls-selected-name{padding:8px;border-left:2px solid #dfc17b;background:#35412c}
+@keyframes ls-body-running{0%,99%{visibility:visible}100%{visibility:hidden}}@keyframes ls-body-wait{0%,99%{visibility:hidden}100%{visibility:visible}}
+@keyframes ls-crew-travel{from{transform:translate(-85%,-90%)}to{transform:translate(-50%,-100%)}}
+@media(max-width:420px){.world-crew{gap:3px}.world-crew .ls-world-person{width:38px;height:75px}.ls-figure-label strong{font-size:8px}.ls-figure-label small{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.world-crew.squad-running,.world-crew .ls-body,.ls-mission-agent .ls-body{animation:none}.squad-running .ls-body-run,.agent-moving .ls-body-run{visibility:hidden}.squad-running .ls-body-idle,.agent-moving .ls-body-idle{visibility:visible}.taking-cover.squad-running .ls-body-idle{visibility:hidden}.taking-cover .ls-body-cover{visibility:visible}}
+.taking-cover.squad-running .ls-body-idle{animation:none;visibility:hidden}
+.world-crew .ls-body,.ls-mission-agent .ls-body{border:0;border-radius:0;box-shadow:none}

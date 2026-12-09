@@ -11,3 +11,5 @@ Selected squad portraits and gear are separate existing Greyhaven assets. Vangua
 
 - lost-friendly-runner.png: original neutral back-facing teammate running with a map; reused with the actual selected name/role/face and equipment overlays.
 - lost-pov.png: original transparent first-person gloved hands and fictional weapon foreground used for combat. No instructions or real logos are depicted.
+
+Scene teammate stances: lost-friendly-idle.png and lost-friendly-cover.png are original AI-generated transparent olive tactical figures, standing and crouching from behind. Shared neutral bodies identify the saved teammates by name/role; no portrait tiles are used during Lost Signal actions.
