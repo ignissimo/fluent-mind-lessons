@@ -2,6 +2,10 @@
 
 Current public game: https://ignissimo.github.io/fluent-mind-lessons/greyhaven/
 
+## No in-game written exercises - 9 December 2026
+
+All preparation and Training are now selection/action/spoken-command flows. Equipment continues after choosing one weapon and two extras; no equipment quiz, sentence form or written confirmation. Later Training rounds use spoken commands confirmed by the teacher, with optional model/audio. Only character name and call sign are typed. Existing answer drafts/flags are retained for save compatibility but do not gate gameplay. Writing belongs in separate future PDFs; none were created in this update.
+
 ## Current story - 9 December 2026
 
 Training ends at the gate. Continue directly into Lost Signal, the first story chapter. No written training report or Silent Depot is required. The earlier depot implementation is archived, not part of the pupil's canonical route; its save data remains intact for compatibility.

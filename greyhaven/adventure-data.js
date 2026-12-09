@@ -6,7 +6,7 @@ commands:[
 {id:'scout',role:'scout',command:'Scout, check the area.',blank:'Scout, check the ___.',word:'area',title:'Beyond the gates',message:'We do not know the way. Choose your scout.',reply:'The left gate is locked. The right gate is open. Go right.',item:'map'},
 {id:'move',role:null,command:'Team, move out.',blank:'Team, move ___.',word:'out',title:'Ready to go',message:'The team is ready. Give the last command.',reply:'Ready. Let us go.',item:null}
 ],
-phaseNames:['Choose the command','Complete one word','Lead your team'],
+phaseNames:['Choose the command','Say the command','Lead your team'],
 sequences:[['star','moon','sun'],['moon','sun','star'],['sun','star','moon']],
 missionSequence:['star','sun','moon'],
 missionOrder:'Our supplies are in the old depot. The main gate is locked. Find another way in. Stay together. Bring back the blue supply box.',
