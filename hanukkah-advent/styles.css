@@ -612,3 +612,74 @@ body[data-scene="broken-story"] #activity{max-width:1120px;}body[data-scene="bro
 body[data-scene="museum"] #activity{max-width:1200px;}body[data-scene="museum"] .activity-card{padding:1.5rem;}body[data-scene="museum"] #activity-title{font-size:clamp(1.7rem,4vw,2.7rem);}
 .finale-hanukkiah{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,2vw,20px);height:160px;max-width:410px;margin:2rem auto 2.5rem;padding-bottom:14px;border-bottom:8px solid #d0ab64;border-radius:0 0 35% 35%;}.finale-candle{position:relative;display:block;width:15px;height:75px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#6b9eae,#cae6df 45%,#4f8597);box-shadow:0 0 18px #f4dba722;}.finale-candle.finale-shamash{height:105px;background:linear-gradient(90deg,#b68a42,#ffe5a5 45%,#ba8b46);}.finale-candle::before{content:'';position:absolute;bottom:calc(100% + 3px);left:0;width:15px;height:26px;border-radius:65% 30% 60% 40%;background:radial-gradient(ellipse at bottom,#fffde8,#ffe180 45%,#eca23e);box-shadow:0 0 24px #ffd879aa;transform:rotate(10deg);}.finale-candle::after{content:'';position:absolute;top:100%;left:-3px;width:21px;height:12px;background:#d0ab64;border-radius:0 0 5px 5px;}#finale-dialog[open] .finale-candle::before{animation:finale-glow 1.1s ease-out both;animation-delay:var(--candle-delay);}@keyframes finale-glow{from{opacity:.1;transform:translateY(12px) scale(.15) rotate(10deg);}to{opacity:1;transform:translateY(0) scale(1) rotate(10deg);}}html[data-reduce-motion="true"] #finale-dialog .finale-candle::before{animation:none;}@media(prefers-reduced-motion:reduce){#finale-dialog .finale-candle::before{animation:none;}}
 @media(max-width:750px){.mu-workshop{grid-template-columns:1fr;}.mu-object-view{position:static;max-width:340px;margin:auto;width:100%;}.mu-gallery{grid-template-columns:1fr;}.mu-exhibit{max-width:430px;margin:auto;width:100%;}.mu-picture{max-height:340px;}body[data-scene="museum"] .activity-card{padding:.8rem;}.mu-name-preview{font-size:1.25rem;}.mu-options button{min-width:85px;}.mu-game button{white-space:normal;overflow-wrap:anywhere;}.mu-gallery{padding:.7rem;}.mu-script{padding:.8rem;}}
+
+
+/* A quiet Hanukkah evening: static edge ornaments, a single focal light. */
+body {
+  background:
+    radial-gradient(ellipse at 50% 39%, #29485d88 0, transparent 62%),
+    radial-gradient(ellipse at 50% 76%, #b58a4120 0, transparent 43%),
+    url('assets/shell/festival-border.svg') center top / max(100%, 1000px) 1000px no-repeat,
+    linear-gradient(160deg, #10283e, #19364b 55%, #10273b);
+}
+.topbar { background: #10273b70; border-bottom-color: #ddc28d26; }
+footer { background: #10273b40; border-top-color: #ddc28d1c; }
+.welcome, .hub { position: relative; }
+.welcome { padding-top: clamp(2.5rem, 7vh, 5.5rem); }
+.welcome h1, .hub h1 { text-shadow: 0 3px 24px #06172555; }
+.welcome .player-picker { background: #10283bb3; border-color: #d9be8555; box-shadow: 0 14px 50px #071b3029; }
+.hub { padding-top: 2.6rem; }
+.hub .eyebrow { letter-spacing: .23em; }
+.progress-track { background: #e6d3a51c; height: 6px; }
+.progress-track span { background: linear-gradient(90deg, #b9975a, #f4d89c); }
+.hanukkiah {
+  --branch-height: clamp(92px, 12vw, 150px);
+  --label-height: 51px;
+  position: relative;
+  padding: 2.4rem 0 0;
+  margin-top: .7rem;
+  isolation: isolate;
+}
+.hanukkiah::before {
+  content: ''; position: absolute; inset: 0 5% 15%; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 66%, #edc77a12, transparent 68%);
+}
+.candle-row { gap: 0; z-index: 1; }
+.candle { padding: .5rem 0 0; border-radius: 1.2rem 1.2rem .65rem .65rem; }
+.candle:hover { background: #f3d79e08; border-color: #f4cb7a55; }
+.wax {
+  width: clamp(20px, 3vw, 31px);
+  background: linear-gradient(90deg, #a4b9bd, #e0e5d9 42%, #a5b9ba);
+  border-radius: 7px 7px 3px 3px;
+  box-shadow: inset -3px 0 6px #30485825;
+}
+.wax::before {
+  content: ''; position: absolute; left: -5px; right: -5px; bottom: -9px; height: 11px;
+  border-radius: 2px 2px 7px 7px;
+  background: linear-gradient(90deg, #a87e44, #f1d59c 42%, #b38a4d);
+  box-shadow: 0 2px 4px #06172335;
+}
+.is-started .wax { background: linear-gradient(90deg, #71999f, #c5ded7 42%, #789ea1); }
+.is-lit .wax { background: linear-gradient(90deg, #d4bc83, #fff0c5 42%, #c9aa6c); }
+.is-lit .flame { box-shadow: 0 0 22px 5px #ffc76b29, 0 0 48px 12px #ffcb6217; }
+.candle-number { margin-top: var(--branch-height); height: 27px; line-height: 27px; font-size: 1.05rem; }
+.candle-state { margin-top: 0; height: 24px; line-height: 24px; font-size: .72rem; }
+.shamash .candle-number { font-size: .8rem; line-height: 27px; }
+.hanukkiah .stand {
+  position: absolute; bottom: var(--label-height); left: 0; right: 0;
+  height: var(--branch-height); margin: 0; border: 0; border-radius: 0;
+  background: url('assets/shell/hanukkiah-stand.svg') center / 100% 100% no-repeat;
+  pointer-events: none; z-index: 0;
+}
+.hanukkiah .stand::before, .hanukkiah .stand::after { content: none; }
+.legend { margin-top: 1.5rem; }
+.hub-note { margin-top: .9rem; }
+@media (max-width: 680px) {
+  .hub { padding-top: 2rem; }
+  .hanukkiah { --label-height: 27px; padding-top: 1.7rem; }
+  .candle-number { font-size: .9rem; }
+  .shamash .candle-number { font-size: .7rem; line-height: 27px; }
+  .wax { width: clamp(17px, 3.9vw, 25px); }
+  .wax::before { left: -3px; right: -3px; }
+  .legend { margin-top: 1.1rem; }
+}

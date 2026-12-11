@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 150" preserveAspectRatio="none" fill="none">
+ <defs><linearGradient id="brass" x1="0" y1="0" x2="0" y2="150" gradientUnits="userSpaceOnUse"><stop stop-color="#f3d79e"/><stop offset=".45" stop-color="#b68c50"/><stop offset=".75" stop-color="#dfbd7d"/><stop offset="1" stop-color="#a87d44"/></linearGradient></defs>
+ <g stroke="url(#brass)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M50 0V18Q50 106 450 106Q850 106 850 18V0"/>
+  <path d="M150 0V14Q150 82 450 82Q750 82 750 14V0"/>
+  <path d="M250 0V12Q250 58 450 58Q650 58 650 12V0"/>
+  <path d="M350 0V8Q350 34 450 34Q550 34 550 8V0"/>
+  <path d="M450 0V137M382 143Q450 123 518 143Z"/>
+ </g>
+ <path d="M386 146H514" stroke="#f2d59c" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+</svg>

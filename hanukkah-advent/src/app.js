@@ -106,7 +106,7 @@
   function renderHub() {
     const state = store.get(level);
     const count = completedCount();
-    $('#hanukkiah').innerHTML = `<div class="candle-row">${[1, 2, 3, 4].map(id => candleMarkup(id, state.candles[id - 1])).join('')}${candleMarkup(null, null, true)}${[5, 6, 7, 8].map(id => candleMarkup(id, state.candles[id - 1])).join('')}</div><div class="stand" aria-hidden="true"><span></span></div>`;
+    $('#hanukkiah').innerHTML = `<div class="candle-row">${[1, 2, 3, 4].map(id => candleMarkup(id, state.candles[id - 1])).join('')}${candleMarkup(null, null, true)}${[5, 6, 7, 8].map(id => candleMarkup(id, state.candles[id - 1])).join('')}</div><div class="stand" aria-hidden="true"></div>`;
     $('#progress-label').textContent = `${count} of 8 candles lit`;
     $('#progress-meter').setAttribute('aria-valuenow', String(count));
     $('#progress-fill').style.width = `${count * 12.5}%`;

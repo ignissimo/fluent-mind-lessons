@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" fill="none">
+  <!-- Quiet, stationary decoration kept away from the reading area. -->
+  <g stroke="#dfc28a" stroke-width="1.2" opacity=".22">
+    <path d="M42 300V92Q42 42 92 42H260M1180 42H1348Q1398 42 1398 92V300M42 700V908Q42 958 92 958H260M1180 958H1348Q1398 958 1398 908V700"/>
+    <path d="M112 109l17 30H95zM112 149l-17-30h34zM1328 109l17 30h-34zM1328 149l-17-30h34z"/>
+    <path d="M100 754l25-9 23 17-7 35-25 16-23-17zM125 745l4-19M100 754l23 17 25-9M123 771l-7 42"/>
+    <path d="M1318 820l25-9 23 17-7 35-25 16-23-17zM1343 811l4-19M1318 820l23 17 25-9M1341 837l-7 42"/>
+  </g>
+  <g fill="#dfc28a" opacity=".23"><circle cx="180" cy="200" r="2"/><circle cx="1260" cy="230" r="2"/><circle cx="165" cy="865" r="2"/><circle cx="1280" cy="710" r="2"/></g>
+</svg>
