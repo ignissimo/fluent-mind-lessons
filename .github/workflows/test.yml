@@ -11,3 +11,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Test Hanukkah Advent
+        run: npm test --prefix hanukkah-advent

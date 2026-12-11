@@ -1,0 +1,2 @@
+function finishWordThief(a){a.click(a.$('[data-wt="continue"]')?'[data-wt="continue"]':a.$('[data-wt="again"]')?'[data-wt="again"]':'[data-wt="start"]');for(let i=0;i<6;i++){a.click('[data-wt="show"]');const word=a.$('.wt-secret-word').textContent;a.click('[data-wt="hide"]');const card=a.w.HanukkahWordThiefData.cards.find(c=>c.word.en===word);a.click(`[data-wt-guess="${card.id}"]`);a.click('[data-wt="next"]');}}
+module.exports={finishWordThief};

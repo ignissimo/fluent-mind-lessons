@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122b47">
+  <meta name="description" content="Hanukkah Advent — eight activities, one glowing hanukkiah. Teacher Mode shell.">
+  <title>Hanukkah Advent · Fluent Mind</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css?v=museum-3">
+  <link rel="preload" as="image" href="assets/party/hanukkah-room.png">
+  <script defer src="src/state.js"></script>
+  <script defer src="src/players.js?v=museum-3"></script>
+  <script defer src="src/audio.js"></script>
+  <script defer src="src/party-data.js"></script>
+  <script defer src="src/monster-party.js"></script>
+  <script defer src="src/detective-a1-data.js?v=museum-3"></script>
+  <script defer src="src/detective-a1.js?v=museum-3"></script>
+  <script defer src="src/mystery-a1-data.js?v=museum-3"></script>
+  <script defer src="src/mystery-a1-engine.js?v=museum-3"></script>
+  <script defer src="src/mystery-a1.js?v=museum-3"></script>
+  <script defer src="src/jibber-a1-data.js?v=museum-3"></script>
+  <script defer src="src/jibber-a1.js?v=museum-3"></script>
+  <script defer src="src/light-a1-data.js?v=museum-3"></script>
+  <script defer src="src/light-a1.js?v=museum-3"></script>
+  <script defer src="src/word-thief-data.js?v=museum-3"></script>
+  <script defer src="src/word-thief.js?v=museum-3"></script>
+  <script defer src="src/broken-story-data.js?v=museum-3"></script>
+  <script defer src="src/broken-story.js?v=museum-3"></script>
+  <script defer src="src/museum-data.js?v=museum-3"></script>
+  <script defer src="src/museum.js?v=museum-3"></script>
+  <script defer src="src/modules.js?v=museum-3"></script>
+  <script defer src="src/help-data.js"></script>
+  <script defer src="src/help-a1-data.js"></script>
+  <script defer src="src/translation-help.js?v=museum-3"></script>
+  <script defer src="src/app.js?v=museum-3"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="Hanukkah Advent home">FLUENT MIND <span>ADVENTURES</span></a>
+    <div class="toolbar">
+      <span class="mode">Teacher Mode</span>
+      <span id="level-label" class="level-badge">A1</span>
+      <button id="translation-button" class="quiet" title="Translation help: Russian or Hebrew">RU / HE</button>
+      <button id="players-button" class="quiet">Players</button>
+      <button id="sound-button" class="quiet" aria-pressed="false">Sound: off</button>
+      <button id="settings-button" class="quiet">Settings</button>
+    </div>
+  </header>
+
+  <p id="storage-warning" class="warning" role="status" hidden>Progress cannot be saved in this browser. Keep this tab open to continue.</p>
+  <main id="main" tabindex="-1">
+    <section id="welcome" class="welcome" aria-labelledby="welcome-title">
+      <p class="eyebrow">EIGHT CANDLES · YOUR OWN ORDER</p>
+      <h1 id="welcome-title">Hanukkah<br><em>Advent</em></h1>
+      <p class="intro">Eight little adventures.<br>One hanukkiah full of light.</p>
+      <div class="player-picker">
+        <h2 id="players-title">Choose a player</h2>
+        <div id="player-list" class="player-list" aria-label="Saved players"></div>
+        <form id="player-form">
+          <label for="player-name">New player · Name</label>
+          <input id="player-name" class="jj-input" maxlength="80" required autocomplete="off">
+          <button id="start-button" class="primary" type="submit">Start</button>
+        </form>
+      </div>
+      <p class="small">Play together with your teacher.</p>
+      <p class="prototype">All eight adventures are ready. Choose any candle.</p>
+    </section>
+
+    <section id="hub" class="hub" aria-labelledby="hub-title" hidden>
+      <div class="hub-heading">
+        <p class="eyebrow">HANUKKAH ADVENT</p>
+        <h1 id="hub-title" tabindex="-1">A little more <em>light.</em></h1>
+        <p>Choose any candle. Play together. Make it glow.</p>
+      </div>
+      <div class="progress-wrap">
+        <span id="progress-label">0 of 8 candles lit</span>
+        <div id="progress-meter" class="progress-track" role="progressbar" aria-label="Candles lit" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><span id="progress-fill"></span></div>
+      </div>
+      <div id="hanukkiah" class="hanukkiah" role="group" aria-label="Eight activity candles and the shamash"></div>
+      <div class="legend" aria-label="Candle states"><span><i class="state-dot"></i>Not started</span><span><i class="state-dot started"></i>Started</span><span><i class="state-dot completed"></i>Completed</span></div>
+      <p class="hub-note">Need a hand? Choose the shamash in the middle.</p>
+      <button id="finale-button" class="secondary" hidden>See our celebration</button>
+      <p class="prototype">1 · The Monsters’ Surprise Party<br>2 · Nonsense Detective<br>3 · The Mystery Guest<br>4 · The Mischievous Light<br>5 · Jibber-Jabber<br>6 · The Word Thief<br>7 · Broken Story<br>8 · The Museum of Strange Things</p>
+    </section>
+
+    <section id="activity" class="activity" aria-labelledby="activity-title" hidden>
+      <button id="back-button" class="quiet">Back to hanukkiah</button>
+      <div class="activity-card">
+        <p class="eyebrow" id="activity-eyebrow"></p>
+        <h1 id="activity-title" tabindex="-1"></h1>
+        <div id="module-root"></div>
+      </div>
+    </section>
+  </main>
+  <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+  <footer>FLUENT MIND ADVENTURES <span>Eight candles. Many ways to shine.</span></footer>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-header"><h2 id="settings-title">Settings</h2><button class="quiet" data-close aria-label="Close settings">Close</button></div>
+    <label class="setting"><span>Sound effects</span><input id="sound-setting" type="checkbox" role="switch"></label>
+    <label class="setting"><span>Reduce motion</span><input id="motion-setting" type="checkbox" role="switch" aria-describedby="motion-note"></label>
+    <p class="small" id="motion-note">Your device’s reduced-motion setting is always respected.</p>
+    <div class="reset-area">
+      <button id="reset-request" class="danger">Reset all progress</button>
+      <div id="reset-confirm" hidden>
+        <p>Clear all eight candles for <strong id="reset-player-name"></strong>? Other players keep their progress. This cannot be undone.</p>
+        <div class="button-row"><button id="reset-cancel" class="secondary">Keep my progress</button><button id="reset-confirm-button" class="danger">Yes, reset my progress</button></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="shamash-dialog" aria-labelledby="shamash-title">
+    <div class="dialog-header"><h2 id="shamash-title">Your shamash</h2><button class="quiet" data-close aria-label="Close shamash">Close</button></div>
+    <p class="dialog-lead">A little help along the way.</p>
+    <p id="shamash-progress"></p>
+    <h3>How to play</h3>
+    <p>Choose any of the eight candles. Play with your teacher. Your teacher confirms when you finish. Then your candle lights up.</p>
+    <h3>A little reminder</h3>
+    <p>You can try again and ask for help. There are no points and no losing. A lit candle stays lit when you play again.</p>
+    <p class="small">You can leave an activity and come back later. The shamash is your helper, not another game.</p>
+    <button id="shamash-finale" class="primary" hidden>See our celebration</button>
+  </dialog>
+
+  <dialog id="finale-dialog" aria-labelledby="finale-title">
+    <p class="eyebrow">EIGHT CANDLES, ALL AGLOW</p>
+    <h2 id="finale-title">Look at your <em>light!</em></h2>
+    <p id="finale-level"></p>
+    <div class="finale-hanukkiah" role="img" aria-label="Eight lit candles and a raised shamash"><span class="finale-candle " data-finale-candle="1" style="--candle-delay:0ms"></span><span class="finale-candle " data-finale-candle="2" style="--candle-delay:120ms"></span><span class="finale-candle " data-finale-candle="3" style="--candle-delay:240ms"></span><span class="finale-candle " data-finale-candle="4" style="--candle-delay:360ms"></span><span class="finale-candle finale-shamash" data-finale-shamash style="--candle-delay:480ms"></span><span class="finale-candle " data-finale-candle="5" style="--candle-delay:600ms"></span><span class="finale-candle " data-finale-candle="6" style="--candle-delay:720ms"></span><span class="finale-candle " data-finale-candle="7" style="--candle-delay:840ms"></span><span class="finale-candle " data-finale-candle="8" style="--candle-delay:960ms"></span></div>
+    <p>You tried. You played. You did it together.</p>
+    <button class="primary" data-close>Back to my hanukkiah</button>
+  </dialog>
+
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-header"><h2 id="help-title">Translation help</h2><button id="help-close" class="quiet">Close</button></div>
+    <div class="button-row help-tabs"><button class="secondary" data-help-lang="ru" lang="ru">Русский</button><button class="secondary" data-help-lang="he" lang="he" dir="rtl">עברית</button></div>
+    <p class="small">English stays. Choose a translation to help you.</p>
+    <div id="help-content"></div>
+  </dialog>
+  <noscript><p class="warning">Please enable JavaScript to open your hanukkiah.</p></noscript>
+</body>
+</html>

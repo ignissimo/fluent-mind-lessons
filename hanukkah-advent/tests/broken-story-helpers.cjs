@@ -1,0 +1,2 @@
+function finishBrokenStory(a){a.click(a.$('[data-bs="continue"]')?'[data-bs="continue"]':a.$('[data-bs="again"]')?'[data-bs="again"]':'[data-bs="start"]');a.click('[data-bs-link="one-day"]');for(const key of ['who','where'])a.click(`[data-bs-use="${key}"]`);a.click('[data-bs="confirm"]');a.click('[data-bs-link="then"]');for(const key of ['what','problem'])a.click(`[data-bs-use="${key}"]`);a.click('[data-bs="confirm"]');a.click('[data-bs="ending"]');a.click('[data-bs-end="happy"]');a.click('[data-bs="finish"]');}
+module.exports={finishBrokenStory};

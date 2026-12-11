@@ -1,0 +1,17 @@
+const{test}=require('node:test');const assert=require('node:assert/strict');const{JSDOM}=require('jsdom');const fs=require('node:fs');const path=require('node:path');const{finishParty}=require('./party-helpers.cjs');
+function game(){const dom=new JSDOM('<div id="root"></div>',{runScripts:'outside-only'}),w=dom.window;for(const f of ['party-data','monster-party'])w.eval(fs.readFileSync(path.join(__dirname,'../src',f+'.js'),'utf8'));const root=w.document.querySelector('#root'),completions=[];const cleanup=w.HanukkahParty.mount(root,{level:'A1',onComplete:v=>completions.push(v)});const $=s=>root.querySelector(s),click=s=>{assert.ok($(s),s);$(s).click();};return{dom,w,root,$,click,completions,cleanup};}
+test('three different story actions and the student surprise unlock the reward, not before teacher confirmation',t=>{const a=game();t.after(()=>a.w.close());finishParty(a);assert.deepEqual(a.completions,[]);assert.equal(a.root.querySelectorAll('.party-finale img').length,6);a.click('[data-party-action="light"]');a.click('[data-party-action="light"]');assert.deepEqual(a.completions,[true]);});
+test('mistakes are reversible and the hidden present stays in the same place during one visit',t=>{const a=game();t.after(()=>a.w.close());a.click('[data-party-action="start"]');a.click('[data-party-visit="present"]');a.click('[data-party-feeling="happy"]');assert.ok(a.$('[data-party-feeling="sad"]'));a.click('[data-party-feeling="sad"]');a.click('[data-party-action="hall"]');a.click('[data-party-visit="present"]');assert.equal(a.$('[data-party-feeling]'),null);assert.equal(a.$('[data-party-action="confirm-story"]'),null);});
+test('fear branch supports listening and asking a chosen friend; being brave need not erase fear',t=>{const a=game();t.after(()=>a.w.close());a.click('[data-party-action="start"]');a.click('[data-party-visit="box"]');a.click('[data-party-feeling="scared"]');a.click('[data-party-action="listen"]');assert.match(a.root.textContent,/Meow/);a.click('[data-party-action="friend"]');a.click('[data-party-helper="love"]');assert.match(a.root.textContent,/Come with me/);a.click('[data-party-action="open-box"]');assert.match(a.root.textContent,/cat/);assert.ok(a.$('[data-party-action="confirm-story"]'));a.click('[data-party-action="confirm-story"]');assert.match(a.$('.party-progress').textContent,/1 of 3/);});
+test('disposed party reward actions do nothing',t=>{const a=game();t.after(()=>a.w.close());finishParty(a);const old=a.$('[data-party-action="light"]');a.cleanup();old.click();assert.deepEqual(a.completions,[]);});
+
+test('role remains private and changing the monster requires choosing a new story',t=>{const a=game();t.after(()=>a.w.close());finishParty(a,{atRole:true});a.click('[data-party-role="sad"]');assert.ok(a.$('.party-hidden'));assert.equal(a.$('[data-party-action="confirm-role"]').disabled,true);a.click('[data-party-scenario="cake"]');assert.equal(a.$('[data-party-action="confirm-role"]').disabled,false);a.click('[data-party-action="show-role"]');a.click('[data-party-role="brave"]');assert.equal(a.$('[data-party-action="confirm-role"]').disabled,true);});
+
+test('party background is active throughout the game and removed on exit',t=>{
+ const a=game();t.after(()=>a.w.close());
+ assert.equal(a.w.document.body.dataset.scene,'monster-party');
+ a.click('[data-party-action="start"]');
+ assert.equal(a.w.document.body.dataset.scene,'monster-party');
+ a.cleanup();
+ assert.equal(a.w.document.body.dataset.scene,undefined);
+});

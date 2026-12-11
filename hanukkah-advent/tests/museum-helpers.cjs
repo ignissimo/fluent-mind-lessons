@@ -1,0 +1,2 @@
+function finishMuseum(a){a.click(a.$('[data-mu="continue"]')?'[data-mu="continue"]':a.$('[data-mu="again"]')?'[data-mu="again"]':'[data-mu="start"]');for(let i=0;i<3;i++){a.click('[data-mu="random"]');a.click('[data-mu="next"]');a.click('[data-mu-prop="size:small"]');a.click('[data-mu-part="wheels"]');a.click('[data-mu="next"]');a.click('[data-mu-function]');a.click('[data-mu="next"]');a.click('[data-mu-problem]');a.click('[data-mu="next"]');a.click('[data-mu="confirm"]');}}
+module.exports={finishMuseum};

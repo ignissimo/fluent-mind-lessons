@@ -1,0 +1,2 @@
+function finishJibber(a){a.click(a.$('[data-ja="continue"]')?'[data-ja="continue"]':a.$('[data-ja="again"]')?'[data-ja="again"]':'[data-ja="start"]');for(let i=0;i<8;i++){a.click('[data-ja="faster"]');a.click('[data-ja-option]');a.click('[data-ja="said"]');a.click('[data-ja="next"]');}a.click('[data-ja-goal="ice-cream"]');a.click('[data-ja-part="eye"]');a.click('[data-ja-part="scream"]');a.click('[data-ja="created"]');}
+module.exports={finishJibber};
