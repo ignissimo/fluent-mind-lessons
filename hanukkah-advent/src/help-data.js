@@ -1,6 +1,25 @@
 (function(root){
  'use strict';
  const rows=`
+Our friends are ready. How do you feel?|Наши друзья готовы. Что ты чувствуешь?|החברים שלנו מוכנים. איך אתם מרגישים?
+More feelings!|Ещё чувства!|עוד רגשות!
+How do you feel?|Что ты чувствуешь?|איך אתם מרגישים?
+Situation|Ситуация|מצב
+My friends are here. We can play!|Мои друзья здесь. Мы можем поиграть!|החברים שלי כאן. אפשר לשחק!
+My new dreidel is broken. I cannot play.|Мой новый дрейдл сломался. Я не могу играть.|הסביבון החדש שלי נשבר. אי אפשר לשחק.
+Bang! Bang! What is that big noise?|Бум! Бум! Что это за громкий звук?|בום! בום! מה זה הרעש החזק הזה?
+I want a turn. My friend says, “No!”|Я хочу поиграть. Мой друг говорит: «Нет!»|אני רוצה תור. החבר שלי אומר: ״לא!״
+This game is new. It is hard. I can try!|Это новая игра. Она трудная. Я могу попробовать!|זה משחק חדש. הוא קשה. אפשר לנסות!
+My friend helps me. We are together.|Мой друг помогает мне. Мы вместе.|החבר שלי עוזר לי. אנחנו יחד.
+Choose a feeling. Say it.|Выбери чувство. Назови его.|בחרו רגש. אמרו אותו.
+A different feeling|Другое чувство|רגש אחר
+I feel…|Я чувствую…|אני מרגיש או מרגישה…
+I’m brave.|Я смелый / смелая.|אני אמיץ או אמיצה.
+Different feelings are OK. A word or a short phrase is enough.|Можно чувствовать по-разному. Достаточно слова или короткой фразы.|אפשר להרגיש אחרת. מילה או משפט קצר מספיקים.
+Answer shared!|Ответ прозвучал!|אמרנו תשובה!
+Next situation|Следующая ситуация|המצב הבא
+Join the party!|Присоединиться к празднику!|הצטרפו למסיבה!
+
 The Monsters’ Surprise Party|Праздник-сюрприз у монстриков|מסיבת ההפתעה של המפלצות
 A party in the Box of Wonders!|Праздник в коробке чудес!|מסיבה בקופסת הפלאים!
 Our friends are here. But the party is not ready!|Наши друзья здесь. Но к празднику ещё не всё готово!|החברים שלנו כאן. אבל המסיבה עוד לא מוכנה!

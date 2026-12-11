@@ -16,6 +16,13 @@
    {id:'stars',title:'The party lights',icon:'✦',feeling:'angry',clue:'Oh no! My paper stars are broken!',choices:['sad','angry','happy']},
   ],
   places:[{id:'chair',text:'Under the chair',icon:'🪑'},{id:'box',text:'In the box',icon:'📦'},{id:'door',text:'Behind the door',icon:'🚪'}],
-  scenarios:[{id:'present',text:'A present!',icon:'🎁'},{id:'noise',text:'A big noise!',icon:'🥁'},{id:'cake',text:'A birthday cake!',icon:'🎂'}],
+  situations:[
+   {id:'friends',icon:'🎉',clue:'My friends are here. We can play!',choices:['happy','love','scared']},
+   {id:'dreidel',icon:'🪀',clue:'My new dreidel is broken. I cannot play.',choices:['angry','sad','happy']},
+   {id:'bang',icon:'🥁',clue:'Bang! Bang! What is that big noise?',choices:['happy','scared','angry']},
+   {id:'share',icon:'🧸',clue:'I want a turn. My friend says, “No!”',choices:['sad','happy','angry']},
+   {id:'try',icon:'⭐',clue:'This game is new. It is hard. I can try!',choices:['scared','brave','happy']},
+   {id:'kind',icon:'💛',clue:'My friend helps me. We are together.',choices:['love','happy','sad']},
+  ],
  };
 })(globalThis);

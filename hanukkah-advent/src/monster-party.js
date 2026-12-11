@@ -6,15 +6,15 @@
   document.body.dataset.scene='monster-party';
   const stories=Object.fromEntries(data.visits.map(v=>[v.id,{known:false,ready:false,done:false,searched:new Set(),gift:null,listened:false,friend:false,helper:null,decoration:null}]));
   const hidingPlace=data.places[Math.floor(Math.random()*data.places.length)].id;
-  let phase='intro',visit=null,notice='',role=null,scenario=null,reveal=false,disposed=false,finished=false;
+  let phase='intro',visit=null,notice='',situationIndex=0,feeling=null,feelingConfirmed=false,disposed=false,finished=false;
   const button=(action,text,style='primary',extra='')=>`<button type="button" class="${style}" data-party-action="${action}" ${extra}>${text}</button>`;
   const monster=id=>data.monsters.find(m=>m.id===id);
-  const portrait=(id,small=false)=>{const m=monster(id);return `<figure class="party-portrait ${small?'party-small':''}"><span class="party-photo"><img src="${m.image}" alt="${m.alt}" loading="eager"></span><figcaption>${m.line}</figcaption></figure>`;};
+  const portrait=(id,small=false,line=null)=>{const m=monster(id);return `<figure class="party-portrait ${small?'party-small':''}"><span class="party-photo"><img src="${m.image}" alt="${m.alt}" loading="eager"></span><figcaption>${line||m.line}</figcaption></figure>`;};
   const count=()=>Object.values(stories).filter(s=>s.done).length;
   function render(focus=true){
    if(disposed)return;let html='';
    if(phase==='intro')html=`<p class="eyebrow">A1 · PLAY TOGETHER</p><h2 tabindex="-1">A party in the Box of Wonders!</h2><p>Our friends are here. But the party is not ready!</p><p>Find a present. Open a box. Make some lights.</p><div class="party-welcome-friends">${portrait('happy',true)}${portrait('love',true)}</div>${button('start','Let’s help!')}`;
-   if(phase==='hall')html=`<h2 tabindex="-1">Let’s get ready!</h2><p class="party-progress" role="status">${count()} of 3 jobs done</p><div class="party-hall">${data.visits.map(v=>`<button type="button" class="party-door ${stories[v.id].done?'party-done':''}" data-party-visit="${v.id}"><span class="party-prop" aria-hidden="true">${v.icon}</span><strong>${v.title}</strong><span>${stories[v.id].done?'Done! Let’s look again.':'Who needs help?'}</span></button>`).join('')}</div>${count()===3?`<p>Our friends are ready. Now make a surprise!</p>${button('surprise','My turn!')}`:'<p>Choose a door.</p>'}`;
+   if(phase==='hall')html=`<h2 tabindex="-1">Let’s get ready!</h2><p class="party-progress" role="status">${count()} of 3 jobs done</p><div class="party-hall">${data.visits.map(v=>`<button type="button" class="party-door ${stories[v.id].done?'party-done':''}" data-party-visit="${v.id}"><span class="party-prop" aria-hidden="true">${v.icon}</span><strong>${v.title}</strong><span>${stories[v.id].done?'Done! Let’s look again.':'Who needs help?'}</span></button>`).join('')}</div>${count()===3?`<p>Our friends are ready. How do you feel?</p>${button('practice','More feelings!')}`:'<p>Choose a door.</p>'}`;
    if(phase==='story'){
     const episode=data.visits.find(v=>v.id===visit),state=stories[visit];
     html=`${button('hall','Back to the party','quiet')}<h2 tabindex="-1">${episode.title}</h2>`;
@@ -38,8 +38,10 @@
     }
     if(notice)html+=`<p class="detective-hint" role="status">${notice}</p>`;
    }
-   if(phase==='role'){
-    html=`<h2 tabindex="-1">Your surprise!</h2><p>Teacher, look away. Choose a monster.</p>${role&&!reveal?`<div class="party-hidden" aria-label="Your monster is hidden">?</div>${button('show-role','Show my monster','secondary')}`:`<div class="party-cast">${data.monsters.map(m=>`<button type="button" class="party-monster ${role===m.id?'party-selected':''}" data-party-role="${m.id}">${portrait(m.id)}<span>${m.id==='love'?'I love…':m.id}</span></button>`).join('')}</div>`}${role?`<p>What’s in your story?</p><div class="party-actions">${data.scenarios.map(s=>`<button type="button" class="secondary ${scenario===s.id?'party-selected':''}" data-party-scenario="${s.id}" aria-pressed="${scenario===s.id}"><span aria-hidden="true">${s.icon}</span> ${s.text}</button>`).join('')}</div><div class="party-role-words"><p>Teacher, guess!</p><p>Are you happy? Are you sad? Are you scared?</p><p>Can you help? Do you love cats?</p><p>Yes, I am. / No, I’m not.</p><p>I’m… / I can… / I love…</p></div><div class="teacher-panel"><p class="teacher-label">TEACHER CONFIRMATION</p><p>Has the child shared a story and answered your questions? A word or a short phrase is enough.</p>${button('confirm-role','We told our story!','primary',!scenario?'disabled':'')}</div>`:''}${button('hall','Back to the party','quiet')}`;
+   if(phase==='feelings'){
+    const situation=data.situations[situationIndex];
+    const line=feeling==='own'?'I feel…':feeling==='brave'?'I’m brave.':feeling?monster(feeling).line:'';
+    html=`<h2 tabindex="-1">How do you feel?</h2><p class="party-progress"><span>Situation</span> ${situationIndex+1} / ${data.situations.length}</p><div class="party-situation"><span class="party-prop" aria-hidden="true">${situation.icon}</span><blockquote class="party-speech">${situation.clue}</blockquote></div><p>Choose a feeling. Say it.</p><div class="party-cast party-feeling-picks">${situation.choices.map(id=>`<button type="button" class="party-monster ${feeling===id?'party-selected':''}" data-party-practice-feeling="${id}" aria-label="${id==='brave'?'I’m brave.':monster(id).line}" aria-pressed="${feeling===id}">${portrait(id,true,id==='brave'?'I’m brave.':null)}</button>`).join('')}</div><button type="button" class="secondary ${feeling==='own'?'party-selected':''}" data-party-practice-feeling="own" aria-pressed="${feeling==='own'}">A different feeling</button>${feeling?`<div class="party-say" role="status"><p>Say it together.</p><p><strong>${line}</strong></p></div>`:''}<div class="teacher-panel"><p class="teacher-label">TEACHER CONFIRMATION</p><p>Different feelings are OK. A word or a short phrase is enough.</p>${button('confirm-feeling',feelingConfirmed?'Answer shared!':'We said it!','secondary',!feeling||feelingConfirmed?'disabled':'')}</div>${button('next-feeling',situationIndex===data.situations.length-1?'Join the party!':'Next situation','primary',!feelingConfirmed?'disabled':'')}${button('hall','Back to the party','quiet')}`;
    }
    if(phase==='reward')html=`<p class="eyebrow">PARTY HELPER</p><h2 tabindex="-1">The party is ready!</h2><div class="party-garland" aria-hidden="true">✦ ♡ ☾ ♡ ✦</div><div class="party-finale">${data.monsters.map(m=>portrait(m.id,true)).join('')}</div><p>We found it. We tried. We helped.</p><p>All our friends can join the party!</p>${button('light','Light the first candle')}`;
    container.innerHTML=`<div class="monster-party detective" data-party-phase="${phase}">${html}</div>`;
@@ -64,17 +66,24 @@
    if(target.dataset.partyGift&&phase==='story'&&visit==='present'&&state.ready){state.gift=target.dataset.partyGift;notice='';render();return;}
    if(target.dataset.partyHelper&&phase==='story'&&visit==='box'&&state.friend){state.helper=target.dataset.partyHelper;render();return;}
    if(target.dataset.partyDecoration&&phase==='story'&&visit==='stars'&&state.known){state.decoration=target.dataset.partyDecoration;state.ready=true;render();return;}
-   if(target.dataset.partyRole&&phase==='role'){role=target.dataset.partyRole;scenario=null;reveal=false;render();return;}
-   if(target.dataset.partyScenario&&phase==='role'&&role){scenario=target.dataset.partyScenario;render(false);container.querySelector(`[data-party-scenario="${scenario}"]`).focus();return;}
+   if(target.dataset.partyPracticeFeeling&&phase==='feelings'){
+    const chosen=target.dataset.partyPracticeFeeling;
+    if(chosen!=='own'&&!data.situations[situationIndex].choices.includes(chosen))return;
+    feeling=chosen;feelingConfirmed=false;render(false);
+    container.querySelector(`[data-party-practice-feeling="${chosen}"]`).focus();return;
+   }
    const action=target.dataset.partyAction;
    if(action==='start'&&phase==='intro')phase='hall';
-   else if(action==='hall'&&['story','role'].includes(phase)){phase='hall';notice='';}
+   else if(action==='hall'&&['story','feelings'].includes(phase)){phase='hall';notice='';}
    else if(phase==='story'&&visit==='box'&&state.known&&!state.ready){
     if(action==='listen')state.listened=true;else if(action==='friend')state.friend=true;else if(action==='open-box'){state.ready=true;notice='';}else return;
    }else if(action==='confirm-story'&&phase==='story'&&state.ready&&(visit!=='present'||state.gift)){state.done=true;phase='hall';notice='';}
-   else if(action==='surprise'&&phase==='hall'&&count()===3)phase='role';
-   else if(action==='show-role'&&phase==='role')reveal=true;
-   else if(action==='confirm-role'&&phase==='role'&&role&&scenario&&count()===3)phase='reward';
+   else if(action==='practice'&&phase==='hall'&&count()===3)phase='feelings';
+   else if(action==='confirm-feeling'&&phase==='feelings'&&feeling)feelingConfirmed=true;
+   else if(action==='next-feeling'&&phase==='feelings'&&feelingConfirmed&&count()===3){
+    if(situationIndex===data.situations.length-1)phase='reward';
+    else{situationIndex++;feeling=null;feelingConfirmed=false;}
+   }
    else if(action==='light'&&phase==='reward'){finished=true;onComplete(true);return;}
    else return;
    render();
