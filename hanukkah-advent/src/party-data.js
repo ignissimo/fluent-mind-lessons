@@ -13,7 +13,7 @@
   visits:[
    {id:'present',title:'The lost present',icon:'🎁',feeling:'sad',clue:'My present is gone. I want to cry.',choices:['happy','sad','angry']},
    {id:'box',title:'The noisy box',icon:'📦',feeling:'scared',clue:'Scratch, scratch! Something is in the box!',choices:['angry','happy','scared']},
-   {id:'stars',title:'The party lights',icon:'✦',feeling:'angry',clue:'Oh no! My paper stars are broken!',choices:['sad','angry','happy']},
+   {id:'stars',title:'The party lights',icon:'✦',feeling:'angry',clue:'Oh no! My paper stars are broken!',choices:['scared','angry','happy'],image:'assets/party/angry-stars.png',alt:'A red monster frowning and holding torn paper stars'},
   ],
   places:[{id:'chair',text:'Under the chair',icon:'🪑'},{id:'box',text:'In the box',icon:'📦'},{id:'door',text:'Behind the door',icon:'🚪'}],
   situations:[

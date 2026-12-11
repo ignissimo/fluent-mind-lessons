@@ -696,3 +696,5 @@ footer { background: #10273b40; border-top-color: #ddc28d1c; }
  .party-feeling-picks .party-portrait { padding: .2rem; border-radius: .65rem; }
  .party-feeling-picks .party-monster { padding: .1rem; }
 }
+
+.party-story-scene { display: block; width: min(100%, 460px); max-height: 330px; object-fit: contain; margin: 1.3rem auto; border-radius: 1rem; }

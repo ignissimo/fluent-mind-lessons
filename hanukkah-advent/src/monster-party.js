@@ -19,7 +19,7 @@
     const episode=data.visits.find(v=>v.id===visit),state=stories[visit];
     html=`${button('hall','Back to the party','quiet')}<h2 tabindex="-1">${episode.title}</h2>`;
     if(!state.known){
-     html+=`<div class="party-mystery-door" aria-hidden="true"><span>?</span></div><blockquote class="party-speech">${episode.clue}</blockquote><p>How does our friend feel?</p><div class="party-feelings">${episode.choices.map(id=>`<button type="button" class="secondary" data-party-feeling="${id}">${id}</button>`).join('')}</div>`;
+     html+=`${episode.image?`<img class="party-story-scene" src="${episode.image}" alt="${episode.alt}">`:'<div class="party-mystery-door" aria-hidden="true"><span>?</span></div>'}<blockquote class="party-speech">${episode.clue}</blockquote><p>How does our friend feel?</p><div class="party-feelings">${episode.choices.map(id=>`<button type="button" class="secondary" data-party-feeling="${id}">${id}</button>`).join('')}</div>`;
     }else{
      html+=`<div class="party-story-layout">${portrait(episode.feeling)}<div class="party-task">`;
      if(state.done)html+=`<h3>We did it together!</h3><p>Thank you, my friend!</p>${button('hall','Back to the party')}`;

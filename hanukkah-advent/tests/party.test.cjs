@@ -51,3 +51,12 @@ test('all new situations and speaking controls have RU and HE hints',t=>{
  const lines=[...a.w.HanukkahPartyContent.situations.map(s=>s.clue),'How do you feel?','Choose a feeling. Say it.','A different feeling','I feel…','I’m brave.','Next situation','Join the party!'];
  for(const en of lines)for(const lang of ['ru','he'])assert.ok(a.w.HanukkahHelp.translate(en,lang),`${lang}: ${en}`);
 });
+
+test('the broken stars show an angry face before the choice and never offer sad as a rejected alternative',t=>{
+ const a=game();t.after(()=>a.w.close());a.click('[data-party-action="start"]');a.click('[data-party-visit="stars"]');
+ const picture=a.$('.party-story-scene');assert.ok(picture);assert.match(picture.getAttribute('src'),/angry-stars/);
+ assert.ok(fs.existsSync(path.join(__dirname,'..',picture.getAttribute('src'))));
+ assert.equal(a.$('[data-party-feeling="sad"]'),null);
+ assert.ok(a.$('[data-party-feeling="angry"]'));assert.equal(a.$('.party-mystery-door'),null);
+ a.click('[data-party-feeling="angry"]');assert.ok(a.$('[data-party-decoration]'));
+});
