@@ -3,7 +3,7 @@
  function mount(container,{onComplete,roundStorage}){
   const d=root.HanukkahMysteryA1Data,e=root.HanukkahMysteryA1Engine,questions=new Map(d.questions.map(q=>[q.id,q])),characters=new Map(d.characters.map(c=>[c.id,c]));
   const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let state={version:1,previous:[],active:null,completed:false},view='menu',starter='student',book=false,translated=false,message=null,unknown=false,similar=null,warning=false,disposed=false,sent=false;
+  let state={version:1,previous:[],active:null,completed:false},view='menu',book=false,translated=false,message=null,unknown=false,similar=null,warning=false,disposed=false,sent=false;
   function valid(a){return a&&Array.isArray(a.ids)&&a.ids.length===2&&a.ids[0]!==a.ids[1]&&a.ids.every(id=>characters.has(id))&&[0,1].includes(a.round)&&['student','teacher'].includes(a.first)&&['student','teacher'].includes(a.turn)&&['ask','guess','reveal','reward'].includes(a.phase)&&Array.isArray(a.journal)&&a.journal.length<=d.questions.length&&new Set(a.journal.map(row=>row.id)).size===a.journal.length&&a.journal.every(row=>questions.has(row.id)&&typeof row.answer==='boolean');}
   try{const saved=roundStorage?.load();if(saved?.version===1){state={version:1,previous:Array.isArray(saved.previous)?saved.previous.filter(id=>characters.has(id)):[],completed:!!saved.completed,active:valid(saved.active)?saved.active:null};if(state.active){const a=state.active;a.draft=typeof a.draft==='string'?a.draft.slice(0,200):'';a.pending=questions.has(a.pending)&&!a.journal.some(row=>row.id===a.pending)?a.pending:null;a.guess=characters.has(a.guess)?a.guess:null;}}}catch{warning=true;}
   const lang=()=>root.HanukkahHelp?.language?.()||'ru',t=key=>d.ui[key],opposite=who=>who==='student'?'teacher':'student';
@@ -17,14 +17,14 @@
   function render(focus=false){
    if(disposed)return;const a=state.active;let html='';
    if(view==='menu'){
-    html=`<div class="mg-secret" aria-hidden="true">?</div>${text(t('intro'),'mg-intro')}${!a?`<fieldset class="mg-first"><legend>${esc(t('first').en)}${translated?hint(t('first')):''}</legend>${['student','teacher'].map(who=>`<button type="button" class="secondary" data-starter="${who}" aria-pressed="${starter===who}">${esc(t(who).en)}${translated?hint(t(who)):''}</button>`).join('')}</fieldset>`:''}${btn(a?'continue':state.completed?'again':'start')}`;
+    html=`<div class="mg-secret" aria-hidden="true">?</div>${text(t('intro'),'mg-intro')}${btn(a?'continue':state.completed?'again':'start')}`;
    }else if(a.phase==='reward'){
     html=`<div class="mg-award" aria-hidden="true">✧</div><h2 tabindex="-1">${esc(t('award').en)}</h2>${translated?hint(t('award')):''}${text(t('done'),'mg-intro')}${btn('light')}`;
    }else if(a.phase==='reveal'){
     const c=characters.get(a.ids[a.round]);
     html=`${text(roundLabel(a.round),'eyebrow')}<div class="mg-revealed">${c.image?`<img src="${esc(c.image)}" alt="${esc(c.name)}"><span class="mg-neutral" hidden aria-hidden="true">◎</span>`:'<span class="mg-neutral" aria-hidden="true">◎</span>'}<h2 tabindex="-1">${esc(c.name)}</h2></div>${text(d.tr(`Yes! It’s ${c.name}!`,`Да! Это ${c.name}!`,`כן! זה ${c.name}!`),'mg-intro')}${c.facts.map(f=>text(f,'mg-fact')).join('')}${btn(a.round===0?'round2':'reward')}`;
    }else{
-    html=`${text(roundLabel(a.round),'eyebrow')}<div class="mg-turn">${text(t(a.turn==='student'?'studentTurn':'teacherTurn'))}${btn('change')}</div><div class="mg-secret" aria-label="${esc(t('who').en)}">?</div><h2 tabindex="-1">${esc(t('who').en)}</h2>${translated?hint(t('who')):''}`;
+    html=`${text(roundLabel(a.round),'eyebrow')}<div class="mg-secret" aria-label="${esc(t('who').en)}">?</div><h2 tabindex="-1">${esc(t('who').en)}</h2>${translated?hint(t('who')):''}`;
     if(a.phase==='guess'){
      html+=`${text(t('think'),'mg-intro')}<div class="mg-guesses">${d.characters.map(c=>`<button type="button" class="secondary" data-guess="${c.id}" aria-pressed="${a.guess===c.id}">${esc(c.name)}</button>`).join('')}</div>${a.guess?text(d.tr(`I think it is ${characters.get(a.guess).name}.`,`Я думаю, это ${characters.get(a.guess).name}.`,`אני חושב/ת שזה ${characters.get(a.guess).name}.`),'mg-spoken'):''}${btn('check',null,!a.guess)}${btn('back')}`;
     }else{
@@ -42,20 +42,18 @@
    container.querySelectorAll('.mg-revealed img').forEach(img=>img.addEventListener('error',()=>{img.hidden=true;img.nextElementSibling.hidden=false;},{once:true}));
    if(focus){const el=container.querySelector('.mg-oral .mg-spoken,.mg-book h3,h2');if(el){el.tabIndex=-1;el.focus({preventScroll:true});}}
   }
-  function begin(){state.active={ids:e.choose(state.previous),round:0,first:starter,turn:starter,phase:'ask',journal:[],draft:'',pending:null,guess:null};view='game';save();}
+  function begin(){state.active={ids:e.choose(state.previous),round:0,first:'student',turn:'student',phase:'ask',journal:[],draft:'',pending:null,guess:null};view='game';save();}
   function select(q){const a=state.active;unknown=false;similar=null;book=false;if(a.journal.some(row=>row.id===q.id)){a.pending=null;message=t('duplicate');}else{a.draft=q.en;a.pending=q.id;message=null;}save();render(true);}
   function prepare(){const a=state.active,q=e.parse(a.draft);a.pending=null;message=null;if(q)select(q);else{unknown=true;similar=e.suggest(a.draft,a.journal.map(row=>row.id))[0]||null;save();render();}}
   function action(event){
    if(disposed||sent)return;const b=event.target.closest('button');if(!b||!container.contains(b)||b.disabled||b.type==='submit')return;
    message=null;const key=b.dataset.mg,a=state.active;
    if(key==='translate'){translated=!translated;render();container.querySelector('[data-mg="translate"]').focus();return;}
-   if(b.dataset.starter&&view==='menu'){starter=b.dataset.starter;render();container.querySelector(`[data-starter="${starter}"]`).focus();return;}
    if(['start','again'].includes(key)&&view==='menu'&&!a){begin();render(true);return;}
    if(key==='continue'&&a){view='game';render(true);return;}
    if(view!=='game'||!a)return;
    if(b.dataset.question&&a.phase==='ask'){const q=questions.get(b.dataset.question);if(q)select(q);return;}
-   if(key==='change'&&['ask','guess'].includes(a.phase))a.turn=opposite(a.turn);
-   else if(key==='ask'&&a.phase==='ask'&&a.pending){const q=questions.get(a.pending);if(a.journal.some(row=>row.id===q.id)){message=t('duplicate');a.pending=null;}else{a.journal.push({id:q.id,answer:characters.get(a.ids[a.round]).properties[q.property],player:a.turn});a.turn=opposite(a.turn);a.pending=null;a.draft='';unknown=false;}}
+   if(key==='ask'&&a.phase==='ask'&&a.pending){const q=questions.get(a.pending);if(a.journal.some(row=>row.id===q.id)){message=t('duplicate');a.pending=null;}else{a.journal.push({id:q.id,answer:characters.get(a.ids[a.round]).properties[q.property],player:a.turn});a.turn=opposite(a.turn);a.pending=null;a.draft='';unknown=false;}}
    else if(key==='edit'&&a.phase==='ask'){a.pending=null;}
    else if(['book','openBook'].includes(key)&&a.phase==='ask'){book=true;unknown=false;}
    else if(key==='closeBook'){book=false;}
