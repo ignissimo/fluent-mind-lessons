@@ -4,7 +4,22 @@ function finish(a){a.click(a.root.querySelector('[data-nd="continue"]')?'[data-n
 module.exports={game,finish};
 test('bank has 15/15 short translated cards and each repair changes one element',()=>{const a=game();try{const d=a.w.HanukkahDetectiveA1Data;assert.equal(d.cards.length,30);for(const type of ['normal','silly'])assert.equal(d.cards.filter(c=>c.type===type).length,15);for(const c of d.cards){assert.ok(c.sentence.ru&&c.sentence.he);assert.ok(c.sentence.en.split(' ').length<=7);if(c.type==='silly'){assert.equal(c.correction.options.filter(o=>o.correct).length,1);assert.equal(c.correction.options.length,3);}}}finally{a.w.close();}});
 test('balanced persisted round resumes exact card and phase, retry has no penalty, next round avoids previous ten',()=>{const a=game();try{a.click('[data-nd="start"]');const ids=[...a.saved.active.ids];assert.equal(new Set(ids).size,10);assert.equal(ids.filter(id=>id.startsWith('normal')).length,5);a.remount();a.click('[data-nd="continue"]');assert.deepEqual([...a.saved.active.ids],ids);const c=a.w.HanukkahDetectiveA1Data.cards.find(c=>c.id===ids[0]);a.click(`[data-nd="${c.type==='normal'?'silly':'ok'}"]`);assert.equal(a.saved.active.index,0);a.remount();finish(a);assert.equal(a.root.querySelector('[data-nd="light"]')!==null,true);assert.equal(a.done.length,0);a.click('[data-nd="light"]');assert.deepEqual(a.done,[true]);a.remount();a.click('[data-nd="again"]');assert.ok(a.saved.active.ids.every(id=>!ids.includes(id)));}finally{a.w.close();}});
-test('translation is hidden, one language at a time, Hebrew alone is RTL',()=>{const a=game();try{a.click('[data-nd="start"]');assert.equal(a.root.querySelector('.nd-translation'),null);a.click('[data-nd="translate"]');assert.equal(a.root.querySelector('.nd-translation').lang,'ru');a.w.HanukkahHelp={language:()=> 'he'};a.w.document.dispatchEvent(new a.w.Event('help-language-change'));assert.equal(a.root.querySelector('.nd-translation').dir,'rtl');assert.equal(a.root.querySelector('.nd-sentence').dir,'ltr');}finally{a.w.close();}});
+test('Translate and inline translations are absent from the introduction and every game stage',()=>{
+ const a=game();try{
+  const check=()=>{assert.equal(a.root.querySelector('[data-nd="translate"]'),null);assert.equal(a.root.querySelector('.nd-translation'),null);};
+  check();a.click('[data-nd="start"]');
+  for(let i=0;i<10;i++){
+   check();assert.equal(a.root.querySelector('.nd-sentence').dir,'ltr');
+   const c=a.w.HanukkahDetectiveA1Data.cards.find(c=>c.id===a.saved.active.ids[i]);
+   a.click(`[data-nd="${c.type==='normal'?'ok':'silly'}"]`);check();
+   if(c.type==='silly'){a.click(`[data-choice="${c.correction.options.findIndex(o=>o.correct)}"]`);check();a.click('[data-nd="read"]');}
+   check();a.click('[data-nd="next"]');
+  }
+  check();for(let i=0;i<3;i++)a.click(`[data-word-group="${i}"][data-word="0"]`);
+  a.click('[data-nd="like"]');check();a.click('[data-nd="created"]');check();
+  a.w.document.dispatchEvent(new a.w.Event('help-language-change'));check();
+ }finally{a.w.close();}
+});
 test('mid-round card index, correction and oral gate survive remount',()=>{
  const a=game();try{a.click('[data-nd="start"]');
  while(a.w.HanukkahDetectiveA1Data.cards.find(c=>c.id===a.saved.active.ids[a.saved.active.index]).type==='normal'){a.click('[data-nd="ok"]');a.click('[data-nd="next"]');}
