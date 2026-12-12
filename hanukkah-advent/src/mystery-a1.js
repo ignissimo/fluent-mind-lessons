@@ -3,12 +3,13 @@
  function mount(container,{onComplete,roundStorage}){
   const d=root.HanukkahMysteryA1Data,e=root.HanukkahMysteryA1Engine,questions=new Map(d.questions.map(q=>[q.id,q])),characters=new Map(d.characters.map(c=>[c.id,c]));
   const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let state={version:1,previous:[],active:null,completed:false},view='menu',book=false,translated=false,message=null,unknown=false,similar=null,warning=false,disposed=false,sent=false;
+  let state={version:1,previous:[],active:null,completed:false},view='menu',book=false,message=null,unknown=false,similar=null,warning=false,disposed=false,sent=false;
   function valid(a){return a&&Array.isArray(a.ids)&&a.ids.length===2&&a.ids[0]!==a.ids[1]&&a.ids.every(id=>characters.has(id))&&[0,1].includes(a.round)&&['student','teacher'].includes(a.first)&&['student','teacher'].includes(a.turn)&&['ask','guess','reveal','reward'].includes(a.phase)&&Array.isArray(a.journal)&&a.journal.length<=d.questions.length&&new Set(a.journal.map(row=>row.id)).size===a.journal.length&&a.journal.every(row=>questions.has(row.id)&&typeof row.answer==='boolean');}
   try{const saved=roundStorage?.load();if(saved?.version===1){state={version:1,previous:Array.isArray(saved.previous)?saved.previous.filter(id=>characters.has(id)):[],completed:!!saved.completed,active:valid(saved.active)?saved.active:null};if(state.active){const a=state.active;a.draft=typeof a.draft==='string'?a.draft.slice(0,200):'';a.pending=questions.has(a.pending)&&!a.journal.some(row=>row.id===a.pending)?a.pending:null;a.guess=characters.has(a.guess)?a.guess:null;}}}catch{warning=true;}
   const lang=()=>root.HanukkahHelp?.language?.()||'ru',t=key=>d.ui[key],opposite=who=>who==='student'?'teacher':'student';
   function save(){try{if(roundStorage?.save(JSON.parse(JSON.stringify(state)))===false)warning=true;}catch{warning=true;}}
-  const hint=value=>`<span class="mg-translation" lang="${lang()}" dir="${lang()==='he'?'rtl':'ltr'}">${esc(value[lang()])}</span>`;
+  const translated=false;
+  const hint=()=>'';
   const text=(value,cls='')=>`<p class="${cls}" lang="en" dir="ltr">${esc(value.en)}</p>${translated?hint(value):''}`;
   const btn=(action,key=action,disabled=false)=>`<button type="button" class="${['start','continue','again','ask','check','round2','reward','light'].includes(action)?'primary':'secondary'}" data-mg="${action}" ${disabled?'disabled':''}>${esc(t(key||action).en)}${translated&&action!=='translate'?hint(t(key||action)):''}</button>`;
   const qbutton=(q,used=false)=>`<button type="button" class="secondary mg-question" data-question="${q.id}" ${used?'disabled':''}><span lang="en" dir="ltr">${esc(q.en)}</span>${used?`<small> · ${esc(t('asked').en)}</small>`:''}${translated?hint(q):''}</button>`;
@@ -38,7 +39,7 @@
     }
     html+=journal(a);
    }
-   container.innerHTML=`<div class="mg-game"><div class="mg-tools">${btn('translate',translated?'hide':'translate')}</div>${html}${message?`<div role="status">${text(message,'mg-message')}</div>`:''}${warning?text(t('save'),'warning'):''}</div>`;
+   container.innerHTML=`<div class="mg-game">${html}${message?`<div role="status">${text(message,'mg-message')}</div>`:''}${warning?text(t('save'),'warning'):''}</div>`;
    container.querySelectorAll('.mg-revealed img').forEach(img=>img.addEventListener('error',()=>{img.hidden=true;img.nextElementSibling.hidden=false;},{once:true}));
    if(focus){const el=container.querySelector('.mg-oral .mg-spoken,.mg-book h3,h2');if(el){el.tabIndex=-1;el.focus({preventScroll:true});}}
   }
@@ -48,7 +49,6 @@
   function action(event){
    if(disposed||sent)return;const b=event.target.closest('button');if(!b||!container.contains(b)||b.disabled||b.type==='submit')return;
    message=null;const key=b.dataset.mg,a=state.active;
-   if(key==='translate'){translated=!translated;render();container.querySelector('[data-mg="translate"]').focus();return;}
    if(['start','again'].includes(key)&&view==='menu'&&!a){begin();render(true);return;}
    if(key==='continue'&&a){view='game';render(true);return;}
    if(view!=='game'||!a)return;

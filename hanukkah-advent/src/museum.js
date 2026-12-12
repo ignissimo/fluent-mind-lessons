@@ -4,14 +4,15 @@
   const d=root.HanukkahMuseumData,objects=new Map(d.objects.map(o=>[o.id,o])),functions=new Map(d.functions.map(f=>[f.id,f])),problems=new Map(d.problems.map(p=>[p.id,p])),partById=new Map(d.parts.map(p=>[p.id,p])),allNames=d.prefixes.flatMap(p=>d.suffixes.map(s=>p[0].toUpperCase()+p.slice(1)+s));
   const oldScene=document.body.dataset.scene;document.body.dataset.scene='museum';
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let state={version:1,previous:[],active:null,lastExhibition:null,completed:false},view='menu',translated=false,disposed=false,sent=false,warning=false;
+  let state={version:1,previous:[],active:null,lastExhibition:null,completed:false},view='menu',disposed=false,sent=false,warning=false;
   function validItem(item){return item&&objects.has(item.object)&&typeof item.name==='string'&&item.name.length<=32&&typeof item.custom==='string'&&item.custom.length<=32&&(!item.start||d.prefixes.includes(item.start))&&(!item.end||d.suffixes.includes(item.end))&&item.props&&typeof item.props==='object'&&!Array.isArray(item.props)&&Object.entries(d.properties).every(([key,values])=>!item.props[key]||values.some(p=>p.id===item.props[key]))&&(!item.part||partById.has(item.part))&&Number.isInteger(item.count)&&item.count>=1&&item.count<=4&&Array.isArray(item.functions)&&new Set(item.functions).size===item.functions.length&&item.functions.length<=2&&item.functions.every(id=>functions.has(id))&&(!item.problem||problems.has(item.problem))&&Array.isArray(item.functionPool)&&item.functionPool.length===6&&new Set(item.functionPool).size===6&&item.functionPool.every(id=>functions.has(id))&&Array.isArray(item.problemPool)&&item.problemPool.length===3&&new Set(item.problemPool).size===3&&item.problemPool.every(id=>problems.has(id))&&Array.isArray(item.suggestions)&&item.suggestions.length===3&&item.suggestions.every(n=>allNames.includes(n));}
   const ready=item=>!!item.name.trim()&&!!item.props.size&&!!item.part&&item.functions.length>=1&&item.functions.length<=2&&!!item.problem;
   const validItems=items=>Array.isArray(items)&&items.length===3&&items.every(validItem)&&new Set(items.map(i=>i.object)).size===3;
   function validActive(a){return a&&Array.isArray(a.ids)&&a.ids.length===3&&new Set(a.ids).size===3&&a.ids.every(id=>objects.has(id))&&Number.isInteger(a.index)&&a.index>=0&&a.index<3&&['name','properties','functions','problem','presentation','gallery'].includes(a.phase)&&validItems(a.items)&&a.items.every((item,i)=>item.object===a.ids[i]);}
   try{const saved=roundStorage?.load();if(saved?.version===1){state={version:1,previous:Array.isArray(saved.previous)?saved.previous.filter(id=>objects.has(id)):[],active:validActive(saved.active)?saved.active:null,lastExhibition:validItems(saved.lastExhibition)&&saved.lastExhibition.every(i=>i.confirmed&&ready(i))?saved.lastExhibition:null,completed:!!saved.completed};if(state.active?.phase==='gallery'&&!state.active.items.every(i=>i.confirmed&&ready(i)))state.active.phase='name';}}catch{warning=true;}
   const lang=()=>root.HanukkahHelp?.language?.()||'ru',t=key=>d.ui[key];
-  const hint=v=>`<span class="mu-translation" lang="${lang()}" dir="${lang()==='he'?'rtl':'ltr'}">${esc(v[lang()])}</span>`;
+  const translated=false;
+  const hint=()=>'';
   const text=(v,cls='')=>`<p class="${cls}" lang="en" dir="ltr">${esc(v.en)}</p>${translated?hint(v):''}`;
   const btn=(action,key=action,disabled=false)=>`<button type="button" class="${['start','continue','again','next','confirm','light'].includes(action)?'primary':'secondary'}" data-mu="${action}" ${disabled?'disabled':''}>${esc(t(key).en)}${translated&&action!=='translate'?hint(t(key)):''}</button>`;
   const picture=id=>{const o=objects.get(id);return `<div class="mu-picture" role="img" aria-label="Strange invention" style="background-position:${o.sprite%4*100/3}% ${Math.floor(o.sprite/4)*50}%"></div>`;};
@@ -39,7 +40,7 @@
     else if(a.phase==='presentation')html+=`${heading('present')}${text(t('say'))}${script(item)}${btn('confirm','confirm',!ready(item))}`;
     html+=`${a.phase!=='presentation'?btn('next','next',!canNext(a)):''}${a.phase!=='name'?btn('back'):''}</div></div>`;
    }
-   container.innerHTML=`<div class="mu-game"><div class="mu-tools">${btn('translate',translated?'hide':'translate')}</div>${html}${warning?text(t('save'),'warning'):''}</div>`;
+   container.innerHTML=`<div class="mu-game">${html}${warning?text(t('save'),'warning'):''}</div>`;
    if(focus){const node=container.querySelector('.mu-editor h2,h2');if(node){node.tabIndex=-1;node.focus({preventScroll:true});}}
   }
   function shuffleStable(fallback,order){return Array.isArray(order)&&order.length===fallback.length&&new Set(order).size===fallback.length&&order.every(v=>fallback.includes(v))?order:fallback;}
@@ -48,7 +49,6 @@
   const stages=['name','properties','functions','problem','presentation'];
   function action(event){
    if(disposed||sent)return;const b=event.target.closest('button');if(!b||!container.contains(b)||b.disabled)return;const key=b.dataset.mu,a=state.active;
-   if(key==='translate'){translated=!translated;render();container.querySelector('[data-mu="translate"]').focus();return;}
    if(key==='last'&&view==='menu'&&state.lastExhibition){view='archive';render(true);return;}
    if(key==='menu'&&view==='archive'){view='menu';render(true);return;}
    if(view==='menu'){if(['start','again'].includes(key)&&!a)begin();else if(key==='continue'&&a)view='game';else return;render(true);return;}

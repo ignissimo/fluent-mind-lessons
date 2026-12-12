@@ -2,12 +2,13 @@
  'use strict';const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
  function mount(container,{onComplete,roundStorage}){
   const previousScene=document.body.dataset.scene;document.body.dataset.scene='light-a1';
-  const d=root.HanukkahLightA1Data;let state={version:1,previous:[],active:null,completed:false},view='menu',translated=false,peek=false,message=null,disposed=false,sent=false,timer=null,warning=false;
+  const d=root.HanukkahLightA1Data;let state={version:1,previous:[],active:null,completed:false},view='menu',peek=false,message=null,disposed=false,sent=false,timer=null,warning=false;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function valid(a){return a&&Number.isInteger(a.room)&&a.room>=0&&a.room<3&&['before','after','room-done','reward'].includes(a.phase)&&Array.isArray(a.sets)&&a.sets.length===3&&a.sets.every((ids,i)=>Array.isArray(ids)&&ids.length===d.rooms[i].count&&new Set(ids).size===ids.length&&ids.every(id=>d.rooms[i].objects.some(o=>o.id===id)))&&Array.isArray(a.found)&&new Set(a.found).size===a.found.length&&a.found.every(id=>a.sets[a.room].includes(id));}
   try{const saved=roundStorage?.load();if(saved?.version===1){state={version:1,previous:Array.isArray(saved.previous)?saved.previous:[],completed:!!saved.completed,active:valid(saved.active)?saved.active:null};if(state.active&&!state.active.sets[state.active.room].includes(state.active.pending))state.active.pending=null;}}catch{warning=true;}
   const lang=()=>root.HanukkahHelp?.language?.()||'ru',t=key=>d.ui[key];
-  const hint=v=>`<span class="ml-translation" lang="${lang()}" dir="${lang()==='he'?'rtl':'ltr'}">${esc(v[lang()])}</span>`;
+  const translated=false;
+  const hint=()=>'';
   const text=(v,cls='')=>`<p class="${cls}" lang="en" dir="ltr">${esc(v.en)}</p>${translated?hint(v):''}`;
   const btn=(action,key=action)=>`<button type="button" class="${['start','continue','again','ready','next','confirm','light'].includes(action)?'primary':'secondary'}" data-ml="${action}">${esc(t(key).en)}${translated&&action!=='translate'?hint(t(key)):''}</button>`;
   function save(){try{if(roundStorage?.save(JSON.parse(JSON.stringify(state)))===false)warning=true;}catch{warning=true;}}
@@ -35,13 +36,12 @@
      if(a.pending&&!peek){const o=room.objects.find(o=>o.id===a.pending);html+=`<section class="teacher-panel ml-description" aria-label="Describe the change">${text(t('say'))}${o.lines.map(v=>text(v,'ml-sentence')).join('')}${btn('confirm')}${btn('cancel')}</section>`;}
     }
    }
-   container.innerHTML=`<div class="ml-game"><div class="ml-tools">${btn('translate',translated?'hide':'translate')}</div>${html}${message?`<div role="status">${text(message,'ml-message')}</div>`:''}${warning?text(t('save'),'warning'):''}</div>`;
+   container.innerHTML=`<div class="ml-game">${html}${message?`<div role="status">${text(message,'ml-message')}</div>`:''}${warning?text(t('save'),'warning'):''}</div>`;
    if(focus){const node=container.querySelector('.ml-description .ml-sentence')||container.querySelector('h2');if(node){node.tabIndex=-1;node.focus({preventScroll:true});}if(a?.pending)container.querySelector('.ml-description')?.scrollIntoView?.({block:'nearest',behavior:'instant'});}
   }
   function begin(){state.active={room:0,phase:'before',sets:d.rooms.map((room,i)=>{const old=Array.isArray(state.previous[i])?state.previous[i]:[];return shuffle(room.objects.filter(o=>!old.includes(o.id))).concat(shuffle(room.objects.filter(o=>old.includes(o.id)))).slice(0,room.count).map(o=>o.id);}),found:[],pending:null};view='game';save();}
   function click(event){
    if(disposed||sent)return;const b=event.target.closest('button');if(!b||!container.contains(b)||b.disabled)return;const key=b.dataset.ml,a=state.active;message=null;
-   if(key==='translate'){translated=!translated;render();container.querySelector('[data-ml="translate"]').focus();return;}
    if(view==='menu'){
     if(['start','again'].includes(key)&&!a)begin();else if(key==='continue'&&a)view='game';else return;render(true);return;
    }

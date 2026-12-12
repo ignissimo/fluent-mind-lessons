@@ -18,21 +18,18 @@
   <script defer src="src/detective-a1.js?v=nd-no-builder-1"></script>
   <script defer src="src/mystery-a1-data.js?v=museum-3"></script>
   <script defer src="src/mystery-a1-engine.js?v=museum-3"></script>
-  <script defer src="src/mystery-a1.js?v=mg-no-roles-1"></script>
+  <script defer src="src/mystery-a1.js?v=english-only-1"></script>
   <script defer src="src/jibber-a1-data.js?v=museum-3"></script>
-  <script defer src="src/jibber-a1.js?v=museum-3"></script>
+  <script defer src="src/jibber-a1.js?v=english-only-1"></script>
   <script defer src="src/light-a1-data.js?v=museum-3"></script>
-  <script defer src="src/light-a1.js?v=museum-3"></script>
+  <script defer src="src/light-a1.js?v=english-only-1"></script>
   <script defer src="src/word-thief-data.js?v=museum-3"></script>
-  <script defer src="src/word-thief.js?v=museum-3"></script>
+  <script defer src="src/word-thief.js?v=english-only-1"></script>
   <script defer src="src/broken-story-data.js?v=museum-3"></script>
-  <script defer src="src/broken-story.js?v=museum-3"></script>
+  <script defer src="src/broken-story.js?v=english-only-1"></script>
   <script defer src="src/museum-data.js?v=museum-3"></script>
-  <script defer src="src/museum.js?v=museum-3"></script>
+  <script defer src="src/museum.js?v=english-only-1"></script>
   <script defer src="src/modules.js?v=museum-3"></script>
-  <script defer src="src/help-data.js?v=party-pool-1"></script>
-  <script defer src="src/help-a1-data.js"></script>
-  <script defer src="src/translation-help.js?v=nd-preview-five-1"></script>
   <script defer src="src/app.js?v=quiet-festival-1"></script>
 </head>
 <body>
@@ -41,7 +38,6 @@
     <div class="toolbar">
       <span class="mode">Teacher Mode</span>
       <span id="level-label" class="level-badge">A1</span>
-      <button id="translation-button" class="quiet" title="Translation help: Russian or Hebrew">RU / HE</button>
       <button id="players-button" class="quiet">Players</button>
       <button id="sound-button" class="quiet" aria-pressed="false">Sound: off</button>
       <button id="settings-button" class="quiet">Settings</button>
@@ -130,12 +126,6 @@
     <button class="primary" data-close>Back to my hanukkiah</button>
   </dialog>
 
-  <dialog id="help-dialog" aria-labelledby="help-title">
-    <div class="dialog-header"><h2 id="help-title">Translation help</h2><button id="help-close" class="quiet">Close</button></div>
-    <div class="button-row help-tabs"><button class="secondary" data-help-lang="ru" lang="ru">Русский</button><button class="secondary" data-help-lang="he" lang="he" dir="rtl">עברית</button></div>
-    <p class="small">English stays. Choose a translation to help you.</p>
-    <div id="help-content"></div>
-  </dialog>
   <noscript><p class="warning">Please enable JavaScript to open your hanukkiah.</p></noscript>
 </body>
 </html>

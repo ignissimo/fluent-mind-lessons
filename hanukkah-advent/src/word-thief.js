@@ -3,12 +3,13 @@
  function mount(container,{onComplete,roundStorage}){
   const d=root.HanukkahWordThiefData,byId=new Map(d.cards.map(c=>[c.id,c]));
   const previousScene=document.body.dataset.scene;document.body.dataset.scene='word-thief';
-  let state={version:1,mode:'relaxed',previous:[],active:null,completed:false},view='menu',translated=false,message=null,warning=false,disposed=false,sent=false,secretTimer=null,quickTimer=null,deadline=null;
+  let state={version:1,mode:'relaxed',previous:[],active:null,completed:false},view='menu',message=null,warning=false,disposed=false,sent=false,secretTimer=null,quickTimer=null,deadline=null;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function valid(a){return a&&Array.isArray(a.ids)&&a.ids.length===6&&new Set(a.ids).size===6&&a.ids.every(id=>byId.has(id))&&Number.isInteger(a.index)&&a.index>=0&&a.index<6&&['setup','secret','explain','saved','reward'].includes(a.phase)&&['relaxed','quick'].includes(a.mode)&&Number.isFinite(a.remaining)&&a.remaining>=0&&a.remaining<=d.quickDuration&&Array.isArray(a.decks)&&a.decks.length===6&&a.decks.every((deck,i)=>Array.isArray(deck)&&deck.length===6&&new Set(deck).size===6&&deck.includes(a.ids[i])&&deck.every(id=>byId.has(id)));}
   try{const saved=roundStorage?.load();if(saved?.version===1){state={version:1,mode:['relaxed','quick'].includes(saved.mode)?saved.mode:'relaxed',previous:Array.isArray(saved.previous)?saved.previous.filter(id=>byId.has(id)):[],completed:!!saved.completed,active:valid(saved.active)?saved.active:null};if(state.active?.phase==='secret')state.active.phase='setup';}}catch{warning=true;}
   const lang=()=>root.HanukkahHelp?.language?.()||'ru',t=key=>d.ui[key],student=a=>a.index%2===0;
-  const hint=v=>`<span class="wt-translation" lang="${lang()}" dir="${lang()==='he'?'rtl':'ltr'}">${esc(v[lang()])}</span>`;
+  const translated=false;
+  const hint=()=>'';
   const text=(v,cls='')=>`<p class="${cls}" lang="en" dir="ltr">${esc(v.en)}</p>${translated?hint(v):''}`;
   const btn=(action,key=action)=>`<button type="button" class="${['start','continue','again','show','hide','next','light'].includes(action)?'primary':'secondary'}" data-wt="${action}">${esc(t(key).en)}${translated&&action!=='translate'?hint(t(key)):''}</button>`;
   const picture=c=>`<span class="wt-picture" role="img" aria-label="${esc(c.word.en)}" style="background-position:${(c.sprite%6)*20}% ${Math.floor(c.sprite/6)*25}%"></span>`;
@@ -34,7 +35,7 @@
      html+=`${text(t(a.phase==='setup'?(student(a)?'closeTeacher':'closeStudent'):(student(a)?'openTeacher':'openStudent')),'wt-eyes')}${a.phase==='setup'?btn('show'):text(t('explain'))}${a.phase==='explain'&&a.mode==='quick'?`<div class="wt-clock" role="timer" aria-live="off">${clock()}</div>`:''}${message?`<div role="status">${text(message,'wt-message')}</div>`:''}<div class="wt-deck">${a.decks[a.index].map(id=>{const card=byId.get(id);return `<button type="button" class="wt-choice" data-wt-guess="${id}" aria-label="${esc(card.word.en)}" ${a.phase!=='explain'?'disabled':''}>${picture(card)}<span lang="en" dir="ltr">${esc(card.word.en)}</span>${translated?hint(card.word):''}</button>`;}).join('')}</div>${a.phase==='explain'?`${btn('peek')}${supports()}`:''}${savedBook(a)}`;
     }
    }
-   container.innerHTML=`<div class="wt-game"><div class="wt-tools">${btn('translate',translated?'hideTranslation':'translate')}</div>${html}${warning?text(t('save'),'warning'):''}</div>`;
+   container.innerHTML=`<div class="wt-game">${html}${warning?text(t('save'),'warning'):''}</div>`;
    if(focus){const node=container.querySelector('.wt-eyes,.wt-secret-word,h2');if(node){node.tabIndex=-1;node.focus({preventScroll:true});if(a?.phase==='secret')container.querySelector('.wt-secret')?.scrollIntoView?.({block:'nearest',behavior:'instant'});}}
    ensureQuick();
   }
@@ -43,7 +44,6 @@
   function armSecret(){stopSecret();secretTimer=root.setTimeout(hideSecret,d.secretDuration);}
   function action(event){
    if(disposed||sent)return;const b=event.target.closest('button');if(!b||!container.contains(b)||b.disabled)return;const key=b.dataset.wt,a=state.active;message=null;
-   if(key==='translate'){translated=!translated;render();container.querySelector('[data-wt="translate"]').focus();return;}
    if(view==='menu'){
     if(b.dataset.wtMode&&!a){state.mode=b.dataset.wtMode;save();render();container.querySelector(`[data-wt-mode="${state.mode}"]`).focus();return;}
     if(['start','again'].includes(key)&&!a)begin();else if(key==='continue'&&a){view='game';save();}else return;render(true);return;
