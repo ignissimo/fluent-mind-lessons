@@ -1,7 +1,11 @@
 (function(root){
  'use strict';
- function mount(container,{onComplete}){
+ function mount(container,{onComplete,roundStorage}){
   const data=root.HanukkahPartyContent;
+  const shuffle=items=>{const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+  let previousSituations=[];
+  try{const saved=roundStorage?.load();if(saved?.version===1&&Array.isArray(saved.previousSituations))previousSituations=[...new Set(saved.previousSituations.filter(id=>data.situations.some(s=>s.id===id)))].slice(0,6);}catch{}
+  const situationDeck=shuffle(data.situations.filter(s=>!previousSituations.includes(s.id))).slice(0,6);
   const previousScene=document.body.dataset.scene;
   document.body.dataset.scene='monster-party';
   const stories=Object.fromEntries(data.visits.map(v=>[v.id,{known:false,ready:false,done:false,searched:new Set(),gift:null,listened:false,friend:false,helper:null,decoration:null}]));
@@ -39,9 +43,9 @@
     if(notice)html+=`<p class="detective-hint" role="status">${notice}</p>`;
    }
    if(phase==='feelings'){
-    const situation=data.situations[situationIndex];
+    const situation=situationDeck[situationIndex];
     const line=feeling==='own'?'I feel…':feeling==='brave'?'I’m brave.':feeling?monster(feeling).line:'';
-    html=`<h2 tabindex="-1">How do you feel?</h2><p class="party-progress"><span>Situation</span> ${situationIndex+1} / ${data.situations.length}</p><div class="party-situation"><span class="party-prop" aria-hidden="true">${situation.icon}</span><blockquote class="party-speech">${situation.clue}</blockquote></div><p>Choose a feeling. Say it.</p><div class="party-cast party-feeling-picks">${situation.choices.map(id=>`<button type="button" class="party-monster ${feeling===id?'party-selected':''}" data-party-practice-feeling="${id}" aria-label="${id==='brave'?'I’m brave.':monster(id).line}" aria-pressed="${feeling===id}">${portrait(id,true,id==='brave'?'I’m brave.':null)}</button>`).join('')}</div><button type="button" class="secondary ${feeling==='own'?'party-selected':''}" data-party-practice-feeling="own" aria-pressed="${feeling==='own'}">A different feeling</button>${feeling?`<div class="party-say" role="status"><p>Say it together.</p><p><strong>${line}</strong></p></div>`:''}<div class="teacher-panel"><p class="teacher-label">TEACHER CONFIRMATION</p><p>Different feelings are OK. A word or a short phrase is enough.</p>${button('confirm-feeling',feelingConfirmed?'Answer shared!':'We said it!','secondary',!feeling||feelingConfirmed?'disabled':'')}</div>${button('next-feeling',situationIndex===data.situations.length-1?'Join the party!':'Next situation','primary',!feelingConfirmed?'disabled':'')}${button('hall','Back to the party','quiet')}`;
+    html=`<h2 tabindex="-1">How do you feel?</h2><p class="party-progress"><span>Situation</span> ${situationIndex+1} / ${situationDeck.length}</p><div class="party-situation"><img class="party-situation-image" src="${situation.image}" alt="${situation.alt}"><blockquote class="party-speech">${situation.clue}</blockquote></div><p>Choose a feeling. Say it.</p><div class="party-cast party-feeling-picks">${situation.choices.map(id=>`<button type="button" class="party-monster ${feeling===id?'party-selected':''}" data-party-practice-feeling="${id}" aria-label="${id==='brave'?'I’m brave.':monster(id).line}" aria-pressed="${feeling===id}">${portrait(id,true,id==='brave'?'I’m brave.':null)}</button>`).join('')}</div><button type="button" class="secondary ${feeling==='own'?'party-selected':''}" data-party-practice-feeling="own" aria-pressed="${feeling==='own'}">A different feeling</button>${feeling?`<div class="party-say" role="status"><p>Say it together.</p><p><strong>${line}</strong></p></div>`:''}<div class="teacher-panel"><p class="teacher-label">TEACHER CONFIRMATION</p><p>Different feelings are OK. A word or a short phrase is enough.</p>${button('confirm-feeling',feelingConfirmed?'Answer shared!':'We said it!','secondary',!feeling||feelingConfirmed?'disabled':'')}</div>${button('next-feeling',situationIndex===situationDeck.length-1?'Join the party!':'Next situation','primary',!feelingConfirmed?'disabled':'')}${button('hall','Back to the party','quiet')}`;
    }
    if(phase==='reward')html=`<p class="eyebrow">PARTY HELPER</p><h2 tabindex="-1">The party is ready!</h2><div class="party-garland" aria-hidden="true">✦ ♡ ☾ ♡ ✦</div><div class="party-finale">${data.monsters.map(m=>portrait(m.id,true)).join('')}</div><p>We found it. We tried. We helped.</p><p>All our friends can join the party!</p>${button('light','Light the first candle')}`;
    container.innerHTML=`<div class="monster-party detective" data-party-phase="${phase}">${html}</div>`;
@@ -68,7 +72,7 @@
    if(target.dataset.partyDecoration&&phase==='story'&&visit==='stars'&&state.known){state.decoration=target.dataset.partyDecoration;state.ready=true;render();return;}
    if(target.dataset.partyPracticeFeeling&&phase==='feelings'){
     const chosen=target.dataset.partyPracticeFeeling;
-    if(chosen!=='own'&&!data.situations[situationIndex].choices.includes(chosen))return;
+    if(chosen!=='own'&&!situationDeck[situationIndex].choices.includes(chosen))return;
     feeling=chosen;feelingConfirmed=false;render(false);
     container.querySelector(`[data-party-practice-feeling="${chosen}"]`).focus();return;
    }
@@ -81,10 +85,10 @@
    else if(action==='practice'&&phase==='hall'&&count()===3)phase='feelings';
    else if(action==='confirm-feeling'&&phase==='feelings'&&feeling)feelingConfirmed=true;
    else if(action==='next-feeling'&&phase==='feelings'&&feelingConfirmed&&count()===3){
-    if(situationIndex===data.situations.length-1)phase='reward';
+    if(situationIndex===situationDeck.length-1)phase='reward';
     else{situationIndex++;feeling=null;feelingConfirmed=false;}
    }
-   else if(action==='light'&&phase==='reward'){finished=true;onComplete(true);return;}
+   else if(action==='light'&&phase==='reward'){finished=true;try{roundStorage?.save({version:1,previousSituations:situationDeck.map(s=>s.id)});}catch{}onComplete(true);return;}
    else return;
    render();
   }

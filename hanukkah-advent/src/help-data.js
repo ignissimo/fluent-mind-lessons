@@ -1,6 +1,13 @@
 (function(root){
  'use strict';
  const rows=`
+I get a present. It is for me!|Мне дарят подарок. Это для меня!|קיבלתי מתנה. היא בשבילי!
+My friend is away. I miss my friend.|Мой друг далеко. Я скучаю по нему.|החבר שלי רחוק. אני מתגעגע או מתגעגעת אליו.
+My tower falls down. Oh no!|Моя башня падает. О нет!|המגדל שלי נופל. אוי לא!
+The room is dark. I hear a noise.|В комнате темно. Я слышу шум.|החדר חשוך. אני שומע או שומעת רעש.
+I say hello to a new friend. I can try!|Я здороваюсь с новым другом. Я могу попробовать!|אני אומר או אומרת שלום לחבר חדש. אפשר לנסות!
+My family is here. I love them!|Моя семья здесь. Я их люблю!|המשפחה שלי כאן. אני אוהב או אוהבת אותם!
+
 Our friends are ready. How do you feel?|Наши друзья готовы. Что ты чувствуешь?|החברים שלנו מוכנים. איך אתם מרגישים?
 More feelings!|Ещё чувства!|עוד רגשות!
 How do you feel?|Что ты чувствуешь?|איך אתם מרגישים?

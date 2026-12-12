@@ -1,0 +1,53 @@
+{
+  "tool": "built-in image_gen",
+  "assets": [
+    {
+      "id": "sad-present",
+      "prompt": "Use case: illustration-story. New scene for a young child's A1 English game, matching the supplied original blue furry monster as identity and style reference. Same round blue furry creature, full body, visibly SAD: drooping eyebrows and shoulders, downturned mouth, two clear gentle tears, looking at its empty open hands because its present has gone missing. One loose golden gift ribbon on the floor beside its feet helps suggest the lost present. NO gift box is visible, no other characters. Large readable facial expression, gentle and safe, polished soft 3D children's storybook illustration. Quiet uncluttered landscape 3:2 composition, generous margins, transparent background. No room background, no text, no letters, no question marks, no speech bubbles. Emotion must be unmistakably sadness, not anger or fear. This picture appears before a feeling-choice question.",
+      "reference": "sad.png",
+      "original": "/Users/annydulich/.codex/generated_images/01a20d6d-5b32-7122-9813-e33ca6c337cf/exec-52ad3297-e182-4338-a4e1-5fec16ba661a.png"
+    },
+    {
+      "id": "scared-box",
+      "prompt": "Use case: illustration-story. New scene for a young child's A1 English game, matching the supplied original purple furry monster as identity and style reference. Same fluffy lilac-purple creature, full body, visibly SCARED: wide worried eyes, raised eyebrows, small open mouth, hands close to cheeks, leaning slightly away from a closed medium cardboard box beside it. A tiny corner of the closed lid is trembling, conveyed by two subtle drawn motion strokes, no letters. Do not reveal a cat or anything inside the box. Facial expression must be clearly fear rather than sadness, anger or happiness. Gentle safe playful suspense, not horror. Large legible face and simple box, polished soft 3D children's storybook illustration. Quiet uncluttered landscape 3:2 composition, generous margins, transparent background. No room background, no other characters, no text, no letters, no question marks, no speech bubbles. This picture appears before a feeling-choice question.",
+      "reference": "scared.png",
+      "original": "/Users/annydulich/.codex/generated_images/01a20d6d-5b32-7122-9813-e33ca6c337cf/exec-9d9f12af-cad5-491a-83b7-4c707419798d.png"
+    },
+    {
+      "id": "feelings-friends",
+      "prompt": "Use case: illustration-story. Original picture for a young child's A1 English Hanukkah party game. Use supplied original monster as identity/style reference. Polished soft 3D storybook, full body and large legible expressive face, quiet uncluttered landscape 3:2 composition with generous margins and transparent background. No room, no text, no letters, no logos, no speech bubbles, no frightening or violent content. The cheerful yellow furry monster welcomes two small friendly guests, a pink and a blue furry monster. They smile and wave to each other. One small blue-gold party garland above them. Clearly happy to see friends; only three characters, no other props.",
+      "reference": "happy.png",
+      "original": "/Users/annydulich/.codex/generated_images/01a20d6d-5b32-7122-9813-e33ca6c337cf/exec-b8c3c068-0aa1-48f5-81de-e6751f7924ea.png"
+    },
+    {
+      "id": "feelings-dreidel",
+      "prompt": "Use case: illustration-story. Original picture for a young child's A1 English Hanukkah party game. Use supplied original monster as identity/style reference. Polished soft 3D storybook, full body and large legible expressive face, quiet uncluttered landscape 3:2 composition with generous margins and transparent background. No room, no text, no letters, no logos, no speech bubbles, no frightening or violent content. The blue furry monster looks down sadly at a small blue wooden dreidel toy broken into two obvious pieces on the floor. Gentle tears, drooping shoulders, sad frown. One simple broken toy, no other characters or objects. The top is visibly a dreidel, with a square body, pointed bottom and snapped short handle. No letters on the toy.",
+      "reference": "sad.png",
+      "original": "/Users/annydulich/.codex/generated_images/01a20d6d-5b32-7122-9813-e33ca6c337cf/exec-a4c3b6fe-5e79-489e-a283-69fc8b3c5838.png"
+    },
+    {
+      "id": "feelings-noise",
+      "prompt": "Use case: illustration-story. Original picture for a young child's A1 English Hanukkah party game. Use supplied original monster as identity/style reference. Polished soft 3D storybook, full body and large legible expressive face, quiet uncluttered landscape 3:2 composition with generous margins and transparent background. No room, no text, no letters, no logos, no speech bubbles, no frightening or violent content. The lilac-purple furry monster reacts with wide scared eyes, raised shoulders and hands by cheeks to a small toy drum beside it. Two sticks are bouncing over the drum and two simple non-letter motion strokes indicate a loud bang. No human, no other characters. Clearly startled/scared, gentle playful mood.",
+      "reference": "scared.png",
+      "original": "/Users/annydulich/.codex/generated_images/01a20d6d-5b32-7122-9813-e33ca6c337cf/exec-a8b22e09-3d38-4652-814f-dacfd8c6cdbd.png"
+    },
+    {
+      "id": "feelings-share",
+      "prompt": "Use case: illustration-story. Original picture for a young child's A1 English Hanukkah party game. Use supplied original monster as identity/style reference. Polished soft 3D storybook, full body and large legible expressive face, quiet uncluttered landscape 3:2 composition with generous margins and transparent background. No room, no text, no letters, no logos, no speech bubbles, no frightening or violent content. The red-orange furry monster looks frustrated and angry, lowered eyebrows, firm frown, arms folded, because a small blue furry friend is holding a teddy bear close and turning away rather than sharing. Both safe and gentle, no aggression. Only two monsters and one teddy bear. The red monster is dominant, largest and nearest the viewer.",
+      "reference": "angry.png",
+      "original": "/Users/annydulich/.codex/generated_images/01a20d6d-5b32-7122-9813-e33ca6c337cf/exec-a7b26eca-93c3-4ede-ad46-3a917fc687e7.png"
+    },
+    {
+      "id": "feelings-try",
+      "prompt": "Use case: illustration-story. Original picture for a young child's A1 English Hanukkah party game. Use supplied original monster as identity/style reference. Polished soft 3D storybook, full body and large legible expressive face, quiet uncluttered landscape 3:2 composition with generous margins and transparent background. No room, no text, no letters, no logos, no speech bubbles, no frightening or violent content. The coral-red furry monster tries a new simple game: carefully balancing the last wooden block on a small three-block tower. Determined confident encouraging smile, relaxed lifted eyebrows, brave and willing to try, definitely not angry. One hand reaches to place the block, the other steadies the tower. Only one character and simple blocks.",
+      "reference": "brave.png",
+      "original": "/Users/annydulich/.codex/generated_images/01a20d6d-5b32-7122-9813-e33ca6c337cf/exec-a00375ff-191d-4705-9e7b-2abfd0fedf71.png"
+    },
+    {
+      "id": "feelings-kind",
+      "prompt": "Use case: illustration-story. Original picture for a young child's A1 English Hanukkah party game. Use supplied original monster as identity/style reference. Polished soft 3D storybook, full body and large legible expressive face, quiet uncluttered landscape 3:2 composition with generous margins and transparent background. No room, no text, no letters, no logos, no speech bubbles, no frightening or violent content. The pink furry monster smiles affectionately while a small yellow furry friend helps it tie a blue ribbon around a simple present. Warm kindness, pink character dominant with loving heart-shaped hands near the gift and its helper. Only two monsters and one blue-and-gold present, no extra objects.",
+      "reference": "love.png",
+      "original": "/Users/annydulich/.codex/generated_images/01a20d6d-5b32-7122-9813-e33ca6c337cf/exec-7dc5e809-304c-452f-a0d4-55492210254d.png"
+    }
+  ]
+}
