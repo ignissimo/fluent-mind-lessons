@@ -178,7 +178,7 @@ test('detective round survives page reload, stays separate by player and reset c
  const b=app({['fluentmind:hanukkah-advent:player:v1:'+first]:record});t.after(()=>b.w.close());b.click('#start-button');b.click('[data-candle="2"]');b.click('[data-nd="continue"]');assert.equal(b.$('.nd-sentence').textContent,sentence);
  a.click('#players-button');a.$('#player-name').value='Second';a.click('#start-button');a.click('[data-candle="2"]');assert.ok(a.$('[data-nd="start"]'));assert.equal(a.$('[data-nd="continue"]'),null);
  a.click('#settings-button');a.click('#reset-request');a.click('#reset-confirm-button');
- assert.equal(JSON.parse(a.w.localStorage.getItem('fluentmind:hanukkah-advent:player:v1:'+first)).rounds['candle-2-a1'].active.ids.length,10);
+ assert.equal(JSON.parse(a.w.localStorage.getItem('fluentmind:hanukkah-advent:player:v1:'+first)).rounds['candle-2-a1'].active.ids.length,5);
  a.click('#players-button');a.click(`[data-player-id="${first}"]`);a.click('#settings-button');a.click('#reset-request');a.click('#reset-confirm-button');a.click('[data-candle="2"]');assert.ok(a.$('[data-nd="start"]'));
 });
 

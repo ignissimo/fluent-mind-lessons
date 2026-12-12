@@ -4,7 +4,7 @@
  const entries=new Map((root.HanukkahHelpData||[]).map(([en,ru,he])=>[normalize(en).toLowerCase(),{en,ru,he}]));
  function translate(text,lang){
   const key=normalize(text);const direct=entries.get(key.toLowerCase());if(direct)return direct[lang];
-  const caseMatch=key.match(/^Case (\d+) of 10$/);if(caseMatch)return lang==='he'?`מקרה ${caseMatch[1]} מתוך 10`:`Дело ${caseMatch[1]} из 10`;
+  const caseMatch=key.match(/^Case (\d+) of (\d+)$/);if(caseMatch)return lang==='he'?`מקרה ${caseMatch[1]} מתוך ${caseMatch[2]}`:`Дело ${caseMatch[1]} из ${caseMatch[2]}`;
   let match=key.match(/^(\d+) of (\d+) (jobs done|candles lit|changes described)$/);
   if(match)return lang==='he'?`${{ 'jobs done':'משימות שהושלמו','candles lit':'נרות דולקים','changes described':'שינויים שתוארו'}[match[3]]}: ${match[1]} מתוך ${match[2]}`:`${{'jobs done':'Готово дел','candles lit':'Зажжено свечей','changes described':'Описано изменений'}[match[3]]}: ${match[1]} из ${match[2]}`;
   match=key.match(/^A (blue|yellow|pink) present\. It's for you!$/);

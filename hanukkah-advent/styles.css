@@ -703,10 +703,24 @@ footer { background: #10273b40; border-top-color: #ddc28d1c; }
 
 /* Literal picture support for every normal, silly and repaired case. */
 .nd-case-art {
- width: min(100%, 360px); aspect-ratio: 10 / 9; margin: 1.2rem auto;
+ width: min(100%, 360px); aspect-ratio: var(--nd-ratio, 10 / 9); margin: 1.2rem auto;
  border: 1px solid #dfc28a55; border-radius: 1rem;
  background-color: #fff9ed; background-image: var(--nd-sheet);
- background-size: 300% 500%; background-position: var(--nd-x) var(--nd-y);
+ background-size: var(--nd-size, 300% 500%); background-position: var(--nd-x) var(--nd-y);
  background-repeat: no-repeat;
 }
 @media (max-width: 600px) { .nd-case-art { max-width: 300px; } }
+
+.nd-options [aria-pressed="true"] { border-color: var(--gold); background: #f4cb7a16; }
+
+.nd-case-frame {
+ display: grid; place-items: center; width: min(100%, 360px); aspect-ratio: 10 / 9;
+ margin: 1.2rem auto; overflow: hidden; background: #fff9ed;
+ border: 1px solid #dfc28a55; border-radius: 1rem;
+}
+.nd-case-frame .nd-case-art {
+ margin: 0; border: 0; border-radius: 0; width: 100%; max-width: none;
+ box-shadow: inset 0 10px #fff9ed, inset 0 -10px #fff9ed;
+}
+@media (max-width: 600px) { .nd-case-frame { max-width: 300px; } }
+.nd-case-frame .nd-case-art { clip-path: inset(12px 0); }
