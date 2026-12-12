@@ -7,7 +7,5 @@ function finishDetectiveA1(a){
   if(q('[data-choice]')){a.click('[data-choice="0"]');a.click('[data-nd="confirm-choice"]');a.click('[data-nd="read"]');}
   a.click('[data-nd="next"]');
  }
- for(let i=0;i<3;i++)a.click(`[data-word-group="${i}"][data-word="0"]`);
- a.click('[data-nd="like"]');a.click('[data-nd="created"]');
 }
 module.exports={finishDetectiveA1};

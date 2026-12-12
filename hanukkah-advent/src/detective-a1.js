@@ -31,9 +31,6 @@
     html=`<img class="nd-art" src="assets/detective/detective.png" alt="">${text(t('intro'),'nd-instruction')}<div class="button-row">${a?button('continue'):state.completed?button('again'):button('start')}</div>`;
    }else if(a.stage==='reward'){
     html=`<img class="nd-art" src="assets/detective/nonsense.png" alt=""><h3>${esc(t('reward').en)}</h3>${text(t('done'),'nd-instruction')}${button('light')}`;
-   }else if(a.stage==='create'){
-    const selected=a.words.every(n=>n!==null),sentence=selected?d.words.map((group,i)=>group[a.words[i]].en).join(' '):'';
-    html=`<h3>${esc(t('creative').en)}</h3>${text(t('make'),'nd-instruction')}<div class="nd-word-groups">${d.words.map((group,i)=>`<fieldset><legend>${esc(t(['who','verb','what'][i]).en)}</legend>${group.map((word,j)=>`<button type="button" class="secondary" data-word-group="${i}" data-word="${j}" aria-pressed="${a.words[i]===j}"><span lang="en" dir="ltr">${esc(word.en)}</span></button>`).join('')}</fieldset>`).join('')}</div>${selected?`<p class="nd-sentence" lang="en" dir="ltr">${esc(sentence[0].toUpperCase()+sentence.slice(1)+'.')}</p>`:''}<div class="button-row">${button('new')}${button('like',null,!selected)}</div>${a.liked?`<div class="teacher-panel">${text(t('teacher'))}${button('created')}</div>`:''}`;
    }else{
     const c=byId.get(a.ids[a.index]),corrected=['read','ready'].includes(a.stage)&&c.type==='silly';
     const preview=a.stage==='fix'&&Number.isInteger(a.previewChoice)?c.correction.options[a.previewChoice]:null;
@@ -64,12 +61,7 @@
     }else if(action==='confirm-choice'&&a.stage==='fix'&&Number.isInteger(a.previewChoice)){
      if(c.correction.options[a.previewChoice]?.correct)a.stage='read';else feedback='stillSilly';
     }else if(action==='read'&&a.stage==='read')a.stage='ready';
-    else if(action==='next'&&a.stage==='ready'){a.index++;a.stage=a.index===5?'create':'classify';a.previewChoice=null;}
-    else if(target.dataset.wordGroup!==undefined&&a.stage==='create'){
-     const group=Number(target.dataset.wordGroup),word=Number(target.dataset.word);if(d.words[group]?.[word]){a.words[group]=word;a.liked=false;}
-    }else if(action==='new'&&a.stage==='create'){a.words=[null,null,null];a.liked=false;}
-    else if(action==='like'&&a.stage==='create'&&a.words.every(n=>n!==null))a.liked=true;
-    else if(action==='created'&&a.stage==='create'&&a.liked)a.stage='reward';
+    else if(action==='next'&&a.stage==='ready'){a.index++;a.stage=a.index===5?'reward':'classify';a.previewChoice=null;}
     else if(action==='light'&&a.stage==='reward'){
      state.previous=[...a.ids];state.history=state.history.filter(id=>!a.ids.includes(id)).concat(a.ids);state.active=null;state.completed=true;save();sent=true;onComplete(true);return;
     }
@@ -81,6 +73,7 @@
    if(nextFocus){if(!nextFocus.matches('button'))nextFocus.tabIndex=-1;nextFocus.focus({preventScroll:true});}
    if(action==='next')container.querySelector('.nd-sentence,h3')?.scrollIntoView?.({block:'nearest',behavior:'instant'});
   }
+  if(state.active?.stage==='create')state.active.stage='reward';
   if(state.active&&!([0,1,2].includes(state.active.previewChoice)))state.active.previewChoice=null;
   // Old records may lack option order. Recover it without changing the case set.
   if(state.active){state.active.orders=state.active.orders||{};for(const c of d.cards.filter(c=>c.type==='silly')){const order=state.active.orders[c.id];if(!Array.isArray(order)||order.length!==3||new Set(order).size!==3||order.some(n=>![0,1,2].includes(n)))state.active.orders[c.id]=shuffle([0,1,2]);}}
