@@ -8,3 +8,13 @@ No photographs or external reference images were used. Originals remain in Codex
 
 Exact prompts: [generation-prompts.json](generation-prompts.json).
 Case image/audio fields remain optional/null; no empty slots are rendered.
+
+## Illustrated cases — 12 December 2026
+
+Three original sprite atlases generated with built-in image_gen. Each atlas contains 15 scenes in a 3-column × 5-row grid, read left-to-right/top-to-bottom. No external images or user photos were used. No image manipulation or bitmap slicing is needed: CSS displays the matching cell.
+
+- [normal-cases.png](normal-cases.png): literal illustrations for all 15 normal sentences, in data order.
+- [silly-cases.png](silly-cases.png): literal playful illustrations for all 15 absurd sentences, including the boy drinking a chair, soup with a shoe, a cat driving a bus and a teacher eating a board.
+- [corrected-cases.png](corrected-cases.png): all 15 corresponding corrected sentences, in the same order. Displayed only after the child chooses the correction.
+
+All atlases are 1024×1536, so each displayed cell uses aspect ratio10:9. [Exact prompts, scene order and retained original generated paths](case-prompts.json). Original files remain in Codex generated_images. Earlier note that case images were null describes the initial implementation; every current case now has an image.

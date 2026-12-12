@@ -20,6 +20,11 @@
   function save(){try{if(roundStorage?.save(JSON.parse(JSON.stringify(state)))===false)warning=true;}catch{warning=true;}}
   const button=(action,key,disabled=false)=>`<button type="button" class="${['start','continue','again','next','light','created'].includes(action)?'primary':'secondary'}" data-nd="${action}" ${disabled?'disabled':''}>${esc(t(key||action).en)}</button>`;
   const text=(value,cls='')=>`<p class="${cls}" lang="en" dir="ltr">${esc(value.en)}</p>`;
+  function caseArt(card,corrected){
+   const image=corrected?card.correctedImage:card.image;
+   const caption=corrected?card.correction.correctSentence.en:card.sentence.en;
+   return `<div class="nd-case-art" role="img" aria-label="${esc(caption)}" data-nd-art="${card.id}" data-nd-art-state="${corrected?'corrected':'original'}" style="--nd-x:${image.index%3*50}%;--nd-y:${Math.floor(image.index/3)*25}%;--nd-sheet:url('${esc(image.src)}')"></div>`;
+  }
   function render(){
    if(disposed)return;
    let html='';const a=state.active;
@@ -33,7 +38,7 @@
    }else{
     const c=byId.get(a.ids[a.index]),corrected=['read','ready'].includes(a.stage)&&c.type==='silly';
     const progress=d.tr(`Case ${a.index+1} of 10`,`Дело ${a.index+1} из 10`,`מקרה ${a.index+1} מתוך 10`);
-    html=`${text(progress,'eyebrow')}${c.image?`<img class="nd-art" src="${esc(c.image)}" alt="">`:''}${c.audio?`<audio controls src="${esc(c.audio)}"></audio>`:''}${text(corrected?c.correction.correctSentence:c.sentence,'nd-sentence')}`;
+    html=`${text(progress,'eyebrow')}${caseArt(c,corrected)}${c.audio?`<audio controls src="${esc(c.audio)}"></audio>`:''}${text(corrected?c.correction.correctSentence:c.sentence,'nd-sentence')}`;
     if(a.stage==='classify')html+=`<div class="nd-answers">${button('ok')}${button('silly')}</div>`;
     if(a.stage==='fix'){
      html+=`${text(t('fix'),'nd-instruction')}<p class="nd-replace" lang="en" dir="ltr"><mark>${esc(c.correction.replace)}</mark> → …</p><div class="nd-options">${a.orders[c.id].map(j=>`<button type="button" class="secondary" data-choice="${j}"><span lang="en" dir="ltr">${esc(c.correction.options[j].en)}</span></button>`).join('')}</div>`;

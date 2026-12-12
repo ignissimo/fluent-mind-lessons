@@ -1,0 +1,76 @@
+{
+  "tool": "built-in image_gen",
+  "layout": {
+    "columns": 3,
+    "rows": 5,
+    "order": "row-major"
+  },
+  "atlases": [
+    {
+      "id": "normal-cases",
+      "scenes": [
+        "A fish swimming in water.",
+        "A child sleeping in a bed.",
+        "A bird with both wings spread.",
+        "A girl reading an open book.",
+        "Two children with shoes correctly on their feet, shoes clearly visible.",
+        "A boy drinking water from a clear glass.",
+        "A cat in side view showing its long tail.",
+        "A dog eating food from a bowl.",
+        "Two children sitting on chairs.",
+        "A teacher writing simple non-letter marks on a classroom board with chalk.",
+        "A child washing hands under running water at a sink.",
+        "A girl wearing a hat on her head.",
+        "A large recognizable red apple beside a small bowl of fruit.",
+        "A child eating soup from a bowl with a SPOON clearly visible.",
+        "A bus with its round wheels clearly visible."
+      ],
+      "prompt": "Use case: illustration-story. Create ONE original sprite atlas for a child's A1 English sentence game. PORTRAIT canvas. EXACTLY 15 equal cells in a perfectly regular grid: 3 columns by 5 rows. Row-major order, left to right then top to bottom. Every cell is a separate simple self-contained illustration. Uniform plain warm ivory backgrounds, absolutely no grid lines, no panels, NO TEXT, no captions, no numbers, no labels, no watermarks. Soft clear storybook cartoon art with clean outlines, friendly children aged 7-10, diverse skin tones, consistent style, muted teal/blue/gold accents. Each scene should be immediately understandable by a beginner. Centre all actors and key objects within their own cell with at least 12% empty padding on every edge; nothing crosses cell boundaries. No decorations or scenery unrelated to the described action. The exact subject/object/action in each cell is essential; never silently replace an absurd object with a normal one. \nCell 1 (row 1, column 1): A fish swimming in water.\nCell 2 (row 1, column 2): A child sleeping in a bed.\nCell 3 (row 1, column 3): A bird with both wings spread.\nCell 4 (row 2, column 1): A girl reading an open book.\nCell 5 (row 2, column 2): Two children with shoes correctly on their feet, shoes clearly visible.\nCell 6 (row 2, column 3): A boy drinking water from a clear glass.\nCell 7 (row 3, column 1): A cat in side view showing its long tail.\nCell 8 (row 3, column 2): A dog eating food from a bowl.\nCell 9 (row 3, column 3): Two children sitting on chairs.\nCell 10 (row 4, column 1): A teacher writing simple non-letter marks on a classroom board with chalk.\nCell 11 (row 4, column 2): A child washing hands under running water at a sink.\nCell 12 (row 4, column 3): A girl wearing a hat on her head.\nCell 13 (row 5, column 1): A large recognizable red apple beside a small bowl of fruit.\nCell 14 (row 5, column 2): A child eating soup from a bowl with a SPOON clearly visible.\nCell 15 (row 5, column 3): A bus with its round wheels clearly visible.",
+      "original": "/Users/annydulich/.codex/generated_images/01a20d6d-5b32-7122-9813-e33ca6c337cf/exec-c3da34a7-8937-4c48-ada6-4b4072598dd4.png"
+    },
+    {
+      "id": "silly-cases",
+      "scenes": [
+        "A CAT sitting at the driver's steering wheel and driving a bus. The cat is clearly the driver, no human driver.",
+        "A BANANA standing upright with cartoon eyes and a talking mouth, two simple curved sound marks. No human.",
+        "A boy lifting a small entire CHAIR towards his open mouth as if DRINKING it. Clearly a four-legged chair with seat and back, no cup.",
+        "A girl trying to EAT loose WATER with a fork from a puddle on a plate, no food. Splashes make it obviously water, no glass held to lips.",
+        "A dog studying an open BONE as if READING a book: it holds a large bone like a book, wears reading glasses and looks at it. No real book.",
+        "Two children wearing HATS ON THEIR FEET instead of shoes. Heads bare; both feet have recognizable hats with brims.",
+        "A FISH perched on the seat RIDING A BICYCLE, fins reaching the handlebars. No human rider.",
+        "A child scooping soup with an actual SHOE held over a soup bowl, instead of a spoon. A clearly recognizable shoe as utensil.",
+        "A boy WRITING WITH A BANANA on a sheet of paper, holding the banana like a pencil. No pencil. Only abstract marks, no letters.",
+        "A SHOE with a cartoon singing mouth, two small music notes, no human singer.",
+        "Two children lifting small BOOKS to their mouths as if DRINKING them. No cups, no straws.",
+        "A BUS with large cartoon EARS attached to its sides. Ears must be very clear, wheels can remain.",
+        "A child rubbing a slice of CAKE onto their HANDS as if washing them at a dry sink. Visible cake icing, no running water.",
+        "A BANANA with animal ears, furry tail and four animal legs, visually a banana-animal creature.",
+        "A teacher trying to take a comical bite of a small classroom BOARD, mouth at the edge, board has a harmless cartoon bite mark. No chalk, no food. Playful impossibility, safe cartoon."
+      ],
+      "prompt": "Use case: illustration-story. Create ONE original sprite atlas for a child's A1 English sentence game. PORTRAIT canvas. EXACTLY 15 equal cells in a perfectly regular grid: 3 columns by 5 rows. Row-major order, left to right then top to bottom. Every cell is a separate simple self-contained illustration. Uniform plain warm ivory backgrounds, absolutely no grid lines, no panels, NO TEXT, no captions, no numbers, no labels, no watermarks. Soft clear storybook cartoon art with clean outlines, friendly children aged 7-10, diverse skin tones, consistent style, muted teal/blue/gold accents. Each scene should be immediately understandable by a beginner. Centre all actors and key objects within their own cell with at least 12% empty padding on every edge; nothing crosses cell boundaries. No decorations or scenery unrelated to the described action. The exact subject/object/action in each cell is essential; never silently replace an absurd object with a normal one. \nCell 1 (row 1, column 1): A CAT sitting at the driver's steering wheel and driving a bus. The cat is clearly the driver, no human driver.\nCell 2 (row 1, column 2): A BANANA standing upright with cartoon eyes and a talking mouth, two simple curved sound marks. No human.\nCell 3 (row 1, column 3): A boy lifting a small entire CHAIR towards his open mouth as if DRINKING it. Clearly a four-legged chair with seat and back, no cup.\nCell 4 (row 2, column 1): A girl trying to EAT loose WATER with a fork from a puddle on a plate, no food. Splashes make it obviously water, no glass held to lips.\nCell 5 (row 2, column 2): A dog studying an open BONE as if READING a book: it holds a large bone like a book, wears reading glasses and looks at it. No real book.\nCell 6 (row 2, column 3): Two children wearing HATS ON THEIR FEET instead of shoes. Heads bare; both feet have recognizable hats with brims.\nCell 7 (row 3, column 1): A FISH perched on the seat RIDING A BICYCLE, fins reaching the handlebars. No human rider.\nCell 8 (row 3, column 2): A child scooping soup with an actual SHOE held over a soup bowl, instead of a spoon. A clearly recognizable shoe as utensil.\nCell 9 (row 3, column 3): A boy WRITING WITH A BANANA on a sheet of paper, holding the banana like a pencil. No pencil. Only abstract marks, no letters.\nCell 10 (row 4, column 1): A SHOE with a cartoon singing mouth, two small music notes, no human singer.\nCell 11 (row 4, column 2): Two children lifting small BOOKS to their mouths as if DRINKING them. No cups, no straws.\nCell 12 (row 4, column 3): A BUS with large cartoon EARS attached to its sides. Ears must be very clear, wheels can remain.\nCell 13 (row 5, column 1): A child rubbing a slice of CAKE onto their HANDS as if washing them at a dry sink. Visible cake icing, no running water.\nCell 14 (row 5, column 2): A BANANA with animal ears, furry tail and four animal legs, visually a banana-animal creature.\nCell 15 (row 5, column 3): A teacher trying to take a comical bite of a small classroom BOARD, mouth at the edge, board has a harmless cartoon bite mark. No chalk, no food. Playful impossibility, safe cartoon.",
+      "original": "/Users/annydulich/.codex/generated_images/01a20d6d-5b32-7122-9813-e33ca6c337cf/exec-e3d9c53b-219b-4e38-a9ed-7405b20bfbb9.png"
+    },
+    {
+      "id": "corrected-cases",
+      "scenes": [
+        "A human bus DRIVER driving a bus, hands on steering wheel, no cat driver.",
+        "A human TEACHER talking to a child, clear mouth and small non-letter sound curves, no banana.",
+        "A boy DRINKING MILK from a clear glass with white milk, no chair near mouth.",
+        "A girl DRINKING WATER from a clear glass, no fork, no food.",
+        "A dog EATING A BONE held between its front paws, no book or reading glasses.",
+        "Two children wearing SHOES ON THEIR FEET, no hats on feet.",
+        "A BOY RIDING A BICYCLE, no fish.",
+        "A child eating SOUP WITH A SPOON, no shoe utensil.",
+        "A boy WRITING WITH A PENCIL on paper, no banana, no legible text.",
+        "A GIRL SINGING, open smiling mouth and two small music notes, no shoe singer.",
+        "Two children READING BOOKS held well below their mouths, no drinking.",
+        "A BUS WITH WHEELS, side view, no ears.",
+        "A child WASHING HANDS WITH WATER from a running tap, no cake.",
+        "A large recognizable BANANA beside a small bowl of other FRUIT, no animal features.",
+        "A TEACHER CLEANING A CLASSROOM BOARD with an eraser, no mouth contact and no writing action."
+      ],
+      "prompt": "Use case: illustration-story. Create ONE original sprite atlas for a child's A1 English sentence game. PORTRAIT canvas. EXACTLY 15 equal cells in a perfectly regular grid: 3 columns by 5 rows. Row-major order, left to right then top to bottom. Every cell is a separate simple self-contained illustration. Uniform plain warm ivory backgrounds, absolutely no grid lines, no panels, NO TEXT, no captions, no numbers, no labels, no watermarks. Soft clear storybook cartoon art with clean outlines, friendly children aged 7-10, diverse skin tones, consistent style, muted teal/blue/gold accents. Each scene should be immediately understandable by a beginner. Centre all actors and key objects within their own cell with at least 12% empty padding on every edge; nothing crosses cell boundaries. No decorations or scenery unrelated to the described action. The exact subject/object/action in each cell is essential; never silently replace an absurd object with a normal one. \nCell 1 (row 1, column 1): A human bus DRIVER driving a bus, hands on steering wheel, no cat driver.\nCell 2 (row 1, column 2): A human TEACHER talking to a child, clear mouth and small non-letter sound curves, no banana.\nCell 3 (row 1, column 3): A boy DRINKING MILK from a clear glass with white milk, no chair near mouth.\nCell 4 (row 2, column 1): A girl DRINKING WATER from a clear glass, no fork, no food.\nCell 5 (row 2, column 2): A dog EATING A BONE held between its front paws, no book or reading glasses.\nCell 6 (row 2, column 3): Two children wearing SHOES ON THEIR FEET, no hats on feet.\nCell 7 (row 3, column 1): A BOY RIDING A BICYCLE, no fish.\nCell 8 (row 3, column 2): A child eating SOUP WITH A SPOON, no shoe utensil.\nCell 9 (row 3, column 3): A boy WRITING WITH A PENCIL on paper, no banana, no legible text.\nCell 10 (row 4, column 1): A GIRL SINGING, open smiling mouth and two small music notes, no shoe singer.\nCell 11 (row 4, column 2): Two children READING BOOKS held well below their mouths, no drinking.\nCell 12 (row 4, column 3): A BUS WITH WHEELS, side view, no ears.\nCell 13 (row 5, column 1): A child WASHING HANDS WITH WATER from a running tap, no cake.\nCell 14 (row 5, column 2): A large recognizable BANANA beside a small bowl of other FRUIT, no animal features.\nCell 15 (row 5, column 3): A TEACHER CLEANING A CLASSROOM BOARD with an eraser, no mouth contact and no writing action.",
+      "original": "/Users/annydulich/.codex/generated_images/01a20d6d-5b32-7122-9813-e33ca6c337cf/exec-6b62d308-5462-458b-9142-6d7842f888ed.png"
+    }
+  ]
+}

@@ -32,3 +32,33 @@ test('creative choices and reward persist until Light, then replay opens a new r
  assert.equal(a.saved.active.stage,'reward');assert.deepEqual([...a.saved.active.words],[0,0,0]);assert.equal(a.saved.active.liked,true);
  }finally{a.w.close();}
 });
+
+test('every normal, silly and corrected sentence has a separate real illustrated scene',()=>{
+ const a=game();try{
+  const d=a.w.HanukkahDetectiveA1Data;
+  const scenes=d.cards.flatMap(c=>[c.image,...(c.correctedImage?[c.correctedImage]:[])]);
+  assert.equal(new Set(scenes.map(img=>`${img?.src}:${img?.index}`)).size,45);
+  for(const c of d.cards){
+   assert.ok(c.image,c.id);assert.ok(fs.existsSync(`${__dirname}/../${c.image.src}`),c.id);
+   assert.ok(Number.isInteger(c.image.index)&&c.image.index>=0&&c.image.index<15);
+   if(c.type==='silly'){
+    assert.ok(c.correctedImage,c.id);assert.ok(fs.existsSync(`${__dirname}/../${c.correctedImage.src}`));
+    assert.notEqual(c.image.src,c.correctedImage.src);
+   }
+  }
+  a.click('[data-nd="start"]');
+  for(let i=0;i<10;i++){
+   const c=d.cards.find(c=>c.id===a.saved.active.ids[i]),art=a.root.querySelector('.nd-case-art');
+   assert.ok(art,c.id);assert.equal(art.getAttribute('aria-label'),c.sentence.en);assert.equal(art.dataset.ndArtState,'original');
+   a.click(`[data-nd="${c.type==='normal'?'ok':'silly'}"]`);
+   if(c.type==='silly'){
+    assert.equal(a.root.querySelector('.nd-case-art').dataset.ndArtState,'original','keep the absurd picture during Fix it');
+    a.click(`[data-choice="${c.correction.options.findIndex(o=>o.correct)}"]`);
+    const fixed=a.root.querySelector('.nd-case-art');assert.equal(fixed.dataset.ndArtState,'corrected');
+    assert.equal(fixed.getAttribute('aria-label'),c.correction.correctSentence.en);
+    assert.match(fixed.getAttribute('style'),/corrected-cases/);a.click('[data-nd="read"]');
+   }
+   a.click('[data-nd="next"]');
+  }
+ }finally{a.w.close();}
+});

@@ -36,7 +36,8 @@
  [tr('A banana is an animal.','Банан — это животное.','בננה היא חיה.'),'an animal',[tr('a fruit','фрукт','פרי'),tr('a car','машина','מכונית'),tr('a house','дом','בית')],tr('A banana is a fruit.','Банан — это фрукт.','בננה היא פרי.')],
  [tr('The teacher eats the board.','Учитель ест доску.','המורה אוכל את הלוח.'),'eats',[tr('cleans','чистит','מנקה'),tr('drinks','пьёт','שותה'),tr('wears','носит','לובש')],tr('The teacher cleans the board.','Учитель чистит доску.','המורה מנקה את הלוח.')]
  ];
- const cards=normal.map((v,i)=>({id:`normal-${i+1}`,type:'normal',sentence:tr(...v),image:null,audio:null})).concat(silly.map(([sentence,replace,options,correctSentence],i)=>({id:`silly-${i+1}`,type:'silly',sentence,correction:{replace,options:options.map((o,j)=>({...o,correct:j===0})),correctSentence},image:null,audio:null})));
+ const art=(sheet,index)=>({src:`assets/detective/${sheet}-cases.png`,index});
+ const cards=normal.map((v,i)=>({id:`normal-${i+1}`,type:'normal',sentence:tr(...v),image:art('normal',i),audio:null})).concat(silly.map(([sentence,replace,options,correctSentence],i)=>({id:`silly-${i+1}`,type:'silly',sentence,correction:{replace,options:options.map((o,j)=>({...o,correct:j===0})),correctSentence},image:art('silly',i),correctedImage:art('corrected',i),audio:null})));
  const ui={
  title:tr('Nonsense Detective','Детектив нелепиц','בלש השטויות'),intro:tr('Read the sentence. Is it OK or silly?','Прочитай предложение. Оно нормальное или нелепое?','קראו את המשפט. הוא הגיוני או מצחיק?'),
  start:tr('Start','Начать','התחילו'),continue:tr('Continue','Продолжить','המשיכו'),again:tr('Play again','Играть снова','שחקו שוב'),translate:tr('Translate','Перевести','תרגום'),hide:tr('Hide translation','Скрыть перевод','הסתרת תרגום'),

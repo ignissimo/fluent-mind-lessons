@@ -700,3 +700,13 @@ footer { background: #10273b40; border-top-color: #ddc28d1c; }
 .party-story-scene { display: block; width: min(100%, 460px); max-height: 330px; object-fit: contain; margin: 1.3rem auto; border-radius: 1rem; }
 
 .party-situation-image { display: block; width: 100%; height: clamp(150px, 30vw, 260px); object-fit: contain; margin: .5rem auto 1rem; }
+
+/* Literal picture support for every normal, silly and repaired case. */
+.nd-case-art {
+ width: min(100%, 360px); aspect-ratio: 10 / 9; margin: 1.2rem auto;
+ border: 1px solid #dfc28a55; border-radius: 1rem;
+ background-color: #fff9ed; background-image: var(--nd-sheet);
+ background-size: 300% 500%; background-position: var(--nd-x) var(--nd-y);
+ background-repeat: no-repeat;
+}
+@media (max-width: 600px) { .nd-case-art { max-width: 300px; } }
