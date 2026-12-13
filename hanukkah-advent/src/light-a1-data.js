@@ -52,7 +52,7 @@
  prop('ball','Ball',state(57,94,5,.7),state(57,94,5,1.3),'The ball was small.','Now it is big.'),
  prop('bear','Teddy bear',state(84,64,4,.8),state(84,64,4,.8,0,false),'There was a teddy bear on the chair.','Now it is not there.'),
  prop('hat','Hat',state(59,58,9,.8),state(24,29,9,.8),'The hat was on the bench.','Now it is on the shelf.'),
- prop('book','Book',state(30,58,1,.85),state(30,58,1,.85,150),'The book was red.','Now it is blue.'),
+ prop('book','Book',state(30,58,1,.85),state(30,58,1,.85,220),'The book was red.','Now it is blue.'),
  prop('cat','Cat',state(76,94,2,1.1),state(76,94,3,1.1),'The cat was sleeping.','Now the cat is eating.'),
  prop('gift','Present',state(40,94,7,.8,0,false),state(40,94,7,.8),'There was no present on the rug.','Now there is a present.'),
  prop('star','Star',state(13,29,8,.65),state(13,29,8,.65,180),'The star was yellow.','Now it is blue.'),
