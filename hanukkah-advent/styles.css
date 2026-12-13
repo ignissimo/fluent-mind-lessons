@@ -474,7 +474,7 @@ body[data-scene="monster-party"] #back-button { background: #10283de8; border-co
 .ml-intro{font-size:1.3rem;line-height:1.6;}
 .ml-label{display:inline-block;background:#f4dba7;color:#122b47;border-radius:2rem;padding:.2rem 1.2rem;font-weight:700;}
 .ml-label p{margin:.2rem;}.ml-label .ml-translation{color:#122b47;}
-.ml-scene{position:relative;aspect-ratio:3/2;width:100%;border:2px solid #e1bd77;border-radius:1rem;overflow:hidden;margin:1rem 0 1.5rem;background:#3b2941;isolation:isolate;}
+.ml-scene{position:relative;aspect-ratio:3/2;width:min(100%,720px, max(360px, calc((100svh - 470px) * 1.5)));border:2px solid #e1bd77;border-radius:1rem;overflow:hidden;margin:.75rem auto;background:#3b2941;isolation:isolate;}
 .ml-room{display:block;width:100%;height:100%;object-fit:fill;}
 .ml-objects{position:absolute;inset:0;}
 .ml-scene button.ml-object{position:absolute;width:12%;min-width:36px;height:auto;aspect-ratio:1;min-height:36px;transform:translate(-50%,-100%);padding:0;background:none;border:0;box-shadow:none;border-radius:.6rem;color:#163650;overflow:visible;cursor:pointer;touch-action:manipulation;}
@@ -724,3 +724,10 @@ footer { background: #10273b40; border-top-color: #ddc28d1c; }
 }
 @media (max-width: 600px) { .nd-case-frame { max-width: 300px; } }
 .nd-case-frame .nd-case-art { clip-path: inset(12px 0); }
+
+/* Keep the whole room and its controls together on a laptop screen. */
+body[data-scene="light-a1"] #activity:has(.ml-scene){padding-top:.5rem;padding-bottom:.5rem;}
+body[data-scene="light-a1"] .activity-card:has(.ml-scene){margin-top:.4rem;padding:.75rem;}
+body[data-scene="light-a1"] .activity-card:has(.ml-scene) #activity-title{font-size:1.7rem;margin:.25rem 0 .5rem;}
+.ml-game:has(.ml-scene)>h2{font-size:1.5rem;margin:.25rem 0;}
+.ml-game:has(.ml-scene)>p,.activity-card:has(.ml-scene)>.eyebrow{margin:.4rem 0;}
