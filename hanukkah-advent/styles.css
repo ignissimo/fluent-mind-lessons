@@ -474,7 +474,7 @@ body[data-scene="monster-party"] #back-button { background: #10283de8; border-co
 .ml-intro{font-size:1.3rem;line-height:1.6;}
 .ml-label{display:inline-block;background:#f4dba7;color:#122b47;border-radius:2rem;padding:.2rem 1.2rem;font-weight:700;}
 .ml-label p{margin:.2rem;}.ml-label .ml-translation{color:#122b47;}
-.ml-scene{position:relative;aspect-ratio:3/2;width:min(100%,720px, max(360px, calc((100svh - 470px) * 1.5)));border:2px solid #e1bd77;border-radius:1rem;overflow:hidden;margin:.75rem auto;background:#3b2941;isolation:isolate;}
+.ml-scene{position:relative;aspect-ratio:3/2;width:min(100%,900px, max(480px, calc((100svh - 315px) * 1.5)));border:2px solid #e1bd77;border-radius:1rem;overflow:hidden;margin:.75rem auto;background:#3b2941;isolation:isolate;}
 .ml-room{display:block;width:100%;height:100%;object-fit:fill;}
 .ml-objects{position:absolute;inset:0;}
 .ml-scene button.ml-object{position:absolute;width:12%;min-width:36px;height:auto;aspect-ratio:1;min-height:36px;transform:translate(-50%,-100%);padding:0;background:none;border:0;box-shadow:none;border-radius:.6rem;color:#163650;overflow:visible;cursor:pointer;touch-action:manipulation;}
@@ -731,3 +731,20 @@ body[data-scene="light-a1"] .activity-card:has(.ml-scene){margin-top:.4rem;paddi
 body[data-scene="light-a1"] .activity-card:has(.ml-scene) #activity-title{font-size:1.7rem;margin:.25rem 0 .5rem;}
 .ml-game:has(.ml-scene)>h2{font-size:1.5rem;margin:.25rem 0;}
 .ml-game:has(.ml-scene)>p,.activity-card:has(.ml-scene)>.eyebrow{margin:.4rem 0;}
+
+/* Give the room the space previously occupied by repeated stacked headings. */
+body[data-scene="light-a1"] .activity-card:has(.ml-scene)>#activity-title,
+body[data-scene="light-a1"] .activity-card:has(.ml-scene)>.eyebrow{display:none;}
+.ml-game:has(.ml-scene){display:grid;grid-template-columns:1fr auto;align-items:center;gap:.35rem .75rem;}
+.ml-game:has(.ml-scene)>*{grid-column:1/-1;}
+.ml-game:has(.ml-scene)>h2{grid-column:1;grid-row:1;text-align:left;}
+.ml-game:has(.ml-scene)>.eyebrow{grid-column:2;grid-row:1;}
+.ml-game:has(.ml-scene)>.ml-label{grid-column:2;grid-row:2;font-size:.9rem;padding:.1rem .75rem;}
+.ml-game:has(.ml-scene)>p:not(.eyebrow):not(.ml-count){grid-column:1;grid-row:2;text-align:left;font-size:1rem;}
+.ml-game:has(.ml-scene)>button{justify-self:center;}
+.ml-game:has(.ml-scene)>.ml-count{margin:0;}
+.ml-game:has(.ml-scene)>.ml-scene{margin:.25rem auto;}
+
+.ml-game:has(.ml-scene)>.ml-scene{grid-row:3;}
+.ml-game:has(.ml-scene)>.ml-count{grid-column:1;grid-row:4;text-align:left;}
+.ml-game:has(.ml-scene)>[data-ml="peek"]{grid-column:2;grid-row:4;}
