@@ -1,6 +1,6 @@
 window.GreyData={
-stages:['Create your hero','Build your squad','Choose equipment','Radio desk','Radio check','Training','Lost Signal'],
-objectives:['Choose your hero.','Choose an engineer, a medic and a scout.','Choose one weapon and two extra items.','Read your orders.','Choose a teammate to fix the radio.','Lead your team through training.','Reach the radio station.'],
+stages:['Create your hero','Build your squad','Choose equipment','Radio desk','Radio check','Training','Lost Signal','Backup Power'],
+objectives:['Choose your hero.','Choose an engineer, a medic and a scout.','Choose one weapon and two extra items.','Read your orders.','Choose a teammate to fix the radio.','Lead your team through training.','Reach the radio station.','Find backup power and restore the transmitter.'],
 teamIntro:['Welcome to Greyhaven. You are our new team leader.','Build your team.','Find an engineer, a medic and a scout.','Then meet your team at the gate.'],
 order:['We cannot contact the North District.','Your team will go to the relay station.','First, check the radio.'],
 heroes:[{id:'hero1',name:'Alex',label:'Steady and ready.'},{id:'hero2',name:'Morgan',label:'Calm under pressure.'},{id:'hero3',name:'Jordan',label:'Ready to lead.'}],
