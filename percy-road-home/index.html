@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173c3d">
+  <meta name="description" content="A book-based English road trip through Chapter 2 of The Lightning Thief. Pack your thoughts, notice roadside clues and find your own words.">
+  <title>The Road Home · Percy Jackson Chapter 2</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="assets/chapter-two.png">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the journey</a>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="The Road Home home"><span class="brand-mark" aria-hidden="true">Φ</span><span>FLUENT MIND<span class="brand-sub">ADVENTURES / PERCY JACKSON</span></span></a>
+      <div class="header-actions"><button id="open-phrases" class="quiet">Travel phrases</button><button id="reset" class="quiet">Start again</button></div>
+    </header>
+    <div class="progress-row"><span id="progress-text">0 of 18 steps</span><progress id="progress" max="18" value="0" aria-label="Journey progress"></progress><span class="chapter-tag">CHAPTER 02</span></div>
+    <p id="save-status" role="status" class="save-status">Progress saves on this browser.</p>
+    <section id="reset-panel" class="notice" hidden aria-label="Restart confirmation"><h2>Start this journey again?</h2><p>This clears this chapter’s answers and journal on this browser. Download your journal first if you want to keep it.</p><div class="actions"><button id="confirm-reset" class="danger">Clear this chapter</button><button id="cancel-reset" class="quiet">Keep my journey</button></div></section>
+    <section id="phrases-panel" class="pocket" hidden aria-label="Travel phrase pocket"><div class="section-head"><h2>Your travel phrases</h2><button id="close-phrases" class="quiet">Close pocket</button></div><p>Useful words from the chapter. Try them on your own journey — real or imagined.</p><div id="phrase-list" class="phrase-grid"></div></section>
+    <main id="main">
+      <section id="welcome" class="welcome">
+        <div class="welcome-art atlas coach" role="img" aria-label="Grover offers Percy a card on a coach travelling towards Manhattan"></div>
+        <div class="welcome-copy"><p class="eyebrow">THE LIGHTNING THIEF / CHAPTER 02</p><h1>The Road<br>Home</h1><p class="lead">Three strange stops.<br>One promise.<br>No ordinary ride.</p><p>You have read <em>Three Old Ladies Knit the Socks of Death</em>. Now pack your thoughts, follow the road and decide what you would do.</p><div class="case-stamp">KEEP YOUR TICKET</div><button class="primary" id="start">Start my journey <span aria-hidden="true">→</span></button><p class="small">Speak your answers. Writing is always extra.<br>No timer. You can pause and return.</p></div>
+      </section>
+      <nav id="case-nav" class="case-nav route-nav" hidden aria-label="Journey stages"></nav>
+      <section id="scene" hidden aria-label="Current journey stage"></section>
+      <section id="ending" class="ending" hidden>
+        <p class="eyebrow">CHAPTER 02 / YOUR TRAVEL TICKET</p><div class="ticket-end"><span>YANCY ACADEMY → MANHATTAN</span><span>CHAPTER COMPLETE · MYSTERY OPEN</span></div><div class="seal" aria-hidden="true">✓</div><h1>You have a plan.<br>And a promise.</h1><p class="lead">The bus is moving.<br>The questions are still with you.</p><p>You followed the clues, used new phrases and decided what you would ask. Percy has promised that Grover can walk him home. That walk is still ahead.</p><div class="takeaway"><h2>One phrase for the next journey</h2><p>Open your travel phrases. Use one to tell a small travel story or make a plan with a friend.</p><button id="ending-pocket" class="quiet">Open my travel phrases</button></div><div class="actions"><button class="primary" id="review">Look back at my journey</button><button class="quiet" id="download-end">Download my travel journal</button></div><p class="small">This is the end of Chapter 2. You do not need answers from the next chapter.</p>
+      </section>
+      <footer id="scene-footer" class="scene-footer" hidden><button id="back" class="quiet">← Previous stop</button><span id="gate-note" role="status"></span><button id="next" class="primary">Next stop →</button></footer>
+    </main>
+    <footer class="site-footer">FLUENT MIND ADVENTURES <span>Notice. Imagine. Keep moving.</span><span class="small">An unofficial learning activity inspired by Chapter 2 of Rick Riordan’s The Lightning Thief.</span></footer>
+  </div>
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
