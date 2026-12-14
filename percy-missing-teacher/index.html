@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#132f35">
+  <meta name="description" content="An English reading adventure for Chapter 1 of The Lightning Thief. Follow the clues, borrow useful phrases and tell your own side of the story.">
+  <title>The Missing Teacher · Percy Jackson Chapter 1</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="assets/chapter-one.png">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the case</a>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="The Missing Teacher home"><span class="brand-mark" aria-hidden="true">Φ</span><span>FLUENT MIND<span class="brand-sub">ADVENTURES / PERCY JACKSON</span></span></a>
+      <div class="header-actions"><button id="open-phrases" class="quiet">Phrase pocket</button><button id="reset" class="quiet">Start again</button></div>
+    </header>
+    <div class="progress-row"><span id="progress-text">0 of 17 steps</span><progress id="progress" max="17" value="0" aria-label="Investigation progress"></progress><span class="chapter-tag">CHAPTER 01</span></div>
+    <p id="save-status" role="status" class="save-status">Progress saves on this browser.</p>
+    <section id="reset-panel" class="notice" hidden aria-label="Restart confirmation"><h2>Start this case again?</h2><p>This clears this chapter’s answers and notebook on this browser. Download your notebook first if you want to keep it.</p><div class="actions"><button id="confirm-reset" class="danger">Clear this chapter</button><button id="cancel-reset" class="quiet">Keep my case</button></div></section>
+    <section id="phrases-panel" class="pocket" hidden aria-label="Phrase pocket"><div class="section-head"><h2>Your phrase pocket</h2><button id="close-phrases" class="quiet">Close pocket</button></div><p>Borrow a phrase. Make it yours. You can open this pocket in every scene.</p><div id="phrase-list" class="phrase-grid"></div></section>
+    <main id="main">
+      <section id="welcome" class="welcome">
+        <div class="welcome-art atlas museum" role="img" aria-label="Percy and Mr Brunner explore an ancient Greek museum gallery"></div>
+        <div class="welcome-copy"><p class="eyebrow">CASE FILE 01 / THE LIGHTNING THIEF</p><h1>The Missing<br>Teacher</h1><p class="lead">One school trip.<br>One impossible story.<br>A teacher nobody remembers.</p><p>You have read Chapter 1. Now follow the clues, choose your next move and tell your side of the story.</p><div class="case-stamp">THE CASE IS OPEN</div><button class="primary" id="start">Open my case file <span aria-hidden="true">↗</span></button><p class="small">Speak your answers. Write only if you want to.<br>You can pause and come back on this browser.</p></div>
+      </section>
+      <nav id="case-nav" class="case-nav" hidden aria-label="Case files"></nav>
+      <section id="scene" hidden aria-label="Current case file"></section>
+      <section id="ending" class="ending" hidden>
+        <p class="eyebrow">CASE FILE 01 / INVESTIGATION COMPLETE</p><div class="seal" aria-hidden="true">✓</div><h1>You kept your<br>side of the story.</h1><p class="lead">The teacher is missing.<br>Your voice isn’t.</p><p>You checked the clues, tried new phrases and made your own choices. The mystery can stay open — your first case is complete.</p><div class="takeaway"><h2>One last thing to take with you</h2><p>Choose a phrase in your pocket. Say one new sentence about your own life, or invent one.</p><button id="ending-pocket" class="quiet">Open my phrase pocket</button></div><div class="actions"><button class="primary" id="review">Reopen my case</button><button class="quiet" id="download-end">Download my notebook</button></div><p class="small">Chapter 1 ends here. No answers from later chapters needed.</p>
+      </section>
+      <footer id="scene-footer" class="scene-footer" hidden><button id="back" class="quiet">← Previous file</button><span id="gate-note" role="status"></span><button id="next" class="primary">Next file →</button></footer>
+    </main>
+    <footer class="site-footer">FLUENT MIND ADVENTURES <span>Read. Notice. Imagine. Speak.</span><span class="small">An unofficial learning activity inspired by Chapter 1 of Rick Riordan’s The Lightning Thief.</span></footer>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
