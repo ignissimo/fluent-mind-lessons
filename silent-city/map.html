@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quieterra · Play the walking map</title>
+<link rel="stylesheet" href="navigation.css?v=1">
+<style>
+:root{color-scheme:light;--ink:#233f49;--muted:#526a70;--line:#cadbda;--gold:#83581e;--panel:#fff;--mint:#2a6b60}*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:var(--ink);font:18px/1.6 system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:22px}header{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}h1{font:500 34px/1.2 Georgia,serif;margin:12px 0}p{margin:0 0 16px}a{color:var(--mint)}button{font:inherit;cursor:pointer;color:var(--ink);border:1px solid var(--line);background:white;padding:10px 15px;border-radius:9px}button:disabled{opacity:.4;cursor:default}button:hover:not(:disabled){background:#edf7f3}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.save-status{color:var(--muted);font-size:14px}.arrival-notice{border:1px solid #71a68c;border-radius:12px;padding:18px;background:#eaf6ea;margin:20px 0}.arrival-notice[hidden]{display:none}#map-student{color:var(--gold);font-weight:600}.phrases{padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff}.phrases p{font-size:16px;margin:8px 0}
+</style>
+<main>
+<header><div><p id="map-student">Quieterra</p><h1>Find your way to Ivo</h1></div><a href="./?v=playable-map-1">Back to the story →</a></header>
+<p>Say your next move in English, then move the gold piece along the streets. Try a different crossing if you find a dead end.</p>
+<p class="save-status" id="map-save-status" role="status"></p>
+<div id="map-game"></div>
+<section class="arrival-notice" id="map-arrived" hidden><b>You’ve reached Ivo’s school.</b><p>Explain the route you took. Then <a href="./?v=playable-map-1">return to the story</a> to begin your lesson.</p></section>
+<details class="phrases"><summary>Speaking tools · B2</summary><p>“I’ll continue along… until I reach…”</p><p>“After crossing…, I’ll head towards…”</p><p>“This crossing may be quicker, but…”</p><p>“Since… is closed, I’ll need to double back and…”</p></details>
+</main>
+<script src="navigation.js?v=1"></script>
+<script src="map-page.js?v=1"></script>
+</html>
