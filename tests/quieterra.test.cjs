@@ -7,7 +7,7 @@ const root=path.join(__dirname,'..','silent-city');
 const html=readFileSync(path.join(root,'index.html'),'utf8');
 const key='quiet-city-ch1-v1';
 function open(saved){
- return new JSDOM(html,{url:'https://ignissimo.github.io/fluent-mind-lessons/silent-city/',runScripts:'dangerously',beforeParse(w){w.scrollTo=()=>{};if(saved)w.localStorage.setItem(key,saved)}});
+ return new JSDOM(html,{url:'https://ignissimo.github.io/fluent-mind-lessons/silent-city/',runScripts:'dangerously',beforeParse(w){w.scrollTo=()=>{};w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','')};w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open')};if(saved)w.localStorage.setItem(key,saved)}});
 }
 test('Quieterra lets each of six illustrated travellers reach the station and keeps their choice after reload',()=>{
  for(const id of ['woman-1','woman-2','woman-3','man-1','man-2','man-3']){
@@ -80,4 +80,42 @@ test('Quieterra supports any two or three distinct encounters before finding Mor
   click('map');assert.ok(d.querySelector('[data-act="garden"]'));
   dom.window.close();
  }
+});
+test('Quieterra keeps the school curriculum hidden before Ivo and does not allow early upgrades',()=>{
+ const dom=open(),d=dom.window.document;
+ d.getElementById('hero-open').click();
+ assert.equal(d.querySelectorAll('[data-upgrade]').length,0);
+ assert.doesNotMatch(d.getElementById('hero-content').textContent,/telepath|Thought language/i);
+ assert.equal(dom.window.eval("upgradeSkill('telepathy')"),false);
+ d.getElementById('hero-close').click();
+ assert.equal(JSON.parse(dom.window.localStorage.getItem(key)).progression.completed.length,0);
+ dom.window.close();
+});
+test('Quieterra awards one chapter point once and preserves an investment after reload',()=>{
+ for(const skill of ['telepathy','eloquence','mechanisms','weapons','observation']){
+  const dom=open(JSON.stringify({scene:'end',character:'woman-1',visited:[],decisions:{route:'Independent'},history:[],clues:[],notes:''})),d=dom.window.document;
+  assert.equal(dom.window.eval('availablePoints()'),1);
+  d.getElementById('hero-open').click();
+  d.querySelector(`[data-upgrade="${skill}"]`).click();
+  assert.equal(dom.window.eval('availablePoints()'),0);
+  assert.equal(dom.window.eval(`skillRank('${skill}')`),1);
+  assert.equal(dom.window.eval("upgradeSkill('telepathy')"),false);
+  const name=d.getElementById('hero-name');name.value='Sky';name.dispatchEvent(new dom.window.Event('input',{bubbles:true}));
+  const saved=dom.window.localStorage.getItem(key),restored=open(saved);
+  assert.equal(restored.window.eval('availablePoints()'),0);
+  assert.equal(restored.window.eval(`skillRank('${skill}')`),1);
+  assert.equal(JSON.parse(restored.window.localStorage.getItem(key)).heroName,'Sky');
+  assert.equal(restored.window.eval('earnedPoints()'),1);
+  restored.window.eval("go('map');go('end')");
+  assert.equal(restored.window.eval('earnedPoints()'),1);
+  assert.equal(restored.window.eval('availablePoints()'),0);
+  restored.window.close();dom.window.close();
+ }
+});
+test('Quieterra requires chapter milestones and previous ranks even when points are available',()=>{
+ const dom=open(JSON.stringify({scene:'end',visited:[],decisions:{},history:[],clues:[],notes:'',schoolIntroduced:true,progression:{completed:[1,3],skills:{telepathy:1}}}));
+ assert.equal(dom.window.eval("upgradeSkill('telepathy')"),true);
+ assert.equal(dom.window.eval("skillRank('telepathy')"),2);
+ assert.equal(dom.window.eval("upgradeSkill('telepathy')"),false);
+ dom.window.close();
 });
