@@ -32,7 +32,7 @@ test('Quieterra lets each of six illustrated travellers reach the station and ke
 test('Quieterra preserves a legacy in-progress story without forcing character selection',()=>{
  const dom=open(JSON.stringify({scene:'map',decisions:{identity:'Cautious visitor'},visited:['garden'],clues:['A clue'],notes:'Keep this note',history:[]}));
  const d=dom.window.document;
- assert.match(d.querySelector('#story').textContent,/Three doors/);
+ assert.match(d.querySelector('#story').textContent,/Your first field assignment/);
  assert.equal(d.querySelector('#notes').value,'Keep this note');
  assert.match(d.querySelector('#journal').textContent,/A clue/);
  assert.equal(d.querySelector('#traveller-panel').hidden,true);
@@ -41,7 +41,7 @@ test('Quieterra preserves a legacy in-progress story without forcing character s
 test('Quieterra character choice survives the rest of the chapter',()=>{
  const dom=open(),d=dom.window.document;
  d.querySelector('[data-character="woman-2"]').click();
- for(const a of ['begin','city-walk','meet-canal-keeper','observe-resident','city-walk','meet-glass-gardener','observe-resident','wander','gate','careful','map','garden','gardenAsk','map','archive','archivePublic','map','theory','theoryUnknown','final','routeIndependent']){
+ for(const a of ['begin','city-walk','meet-canal-keeper','observe-resident','city-walk','meet-glass-gardener','observe-resident','wander','gate','careful','ivo-lesson','map','garden','gardenAsk','map','archive','archivePublic','map','theory','theoryUnknown','final','routeIndependent']){
   const b=d.querySelector(`[data-act="${a}"]`);assert.ok(b,a);b.click();
  }
  assert.match(d.querySelector('#story').textContent,/An answer of your own/);
@@ -74,7 +74,9 @@ test('Quieterra supports any two or three distinct encounters before finding Mor
   click('wander');assert.match(d.querySelector('#story').textContent,/by chance/);
   click('gate');assert.match(d.querySelector('#story').textContent,/I learned to speak with travellers/);
   assert.match(d.querySelector('#journal').textContent,/No city map yet/);
-  click('open');assert.match(d.querySelector('#story').textContent,/Only now does she give you a map/);
+  click('open');assert.match(d.querySelector('#story').textContent,/first usable map/);
+  assert.ok(d.querySelector('.route-map img'));
+  click('ivo-lesson');assert.match(d.querySelector('#story').textContent,/I help newcomers/);
   click('map');assert.ok(d.querySelector('[data-act="garden"]'));
   dom.window.close();
  }
