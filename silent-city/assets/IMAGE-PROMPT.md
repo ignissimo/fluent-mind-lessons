@@ -1,0 +1,7 @@
+# Quiet City illustration
+
+Generated with the built-in image_gen tool. Final web asset: `quiet-city.jpg` (1672 × 941). The original PNG remains in the generated-images folder; JPEG encoding reduces page download size.
+
+## Final prompt
+
+Use case: illustration-story. Asset type: wide landscape hero illustration for an adult English-speaking narrative browser quest, The Quiet City. Primary request: a fascinating luminous white city matching this story: a traveller arrives at a mysterious city of white stone around a slender blue-glass tower; a narrow turquoise canal divides the city, graceful pedestrian bridges, a glass-roofed botanical garden, an elegant exchange hall and a message house with blue glass details. Style: sophisticated hand-painted architectural fantasy concept illustration, painterly detail with crisp architecture, atmospheric perspective, inviting and mysterious rather than gloomy, mature storybook travel journal. Composition: panoramic establishing view from the arrival terrace looking across the canal towards the blue tower; foreground pale stone balustrade and a few small distant residents for scale; interesting distinct landmarks to describe in an English lesson. Lighting: bright soft morning sunlight, ivory white architecture, pale clear sky, subtle warm peach shadows, sage gardens and sparkling aquamarine water. Predominantly light high-key values. No dark vignette. No words, labels, typography, logos or watermark. Landscape 1536x1024 or wider.
