@@ -1,0 +1,27 @@
+.nav-game{margin:24px 0;padding:18px;background:#fffdf6;border:1px solid var(--line);border-radius:14px;outline-offset:4px}
+.nav-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}
+.nav-top>div{display:flex;flex-direction:column}
+.nav-top>div>span{font-size:14px;color:var(--muted);margin-top:3px}
+.nav-top button{font-size:14px;white-space:nowrap}
+.nav-instructions,.nav-legend{font-size:14px;color:var(--muted)}
+.nav-board{overflow:auto;border:1px solid #d6dfd0;border-radius:12px;background:#f9f7ed;overscroll-behavior:contain}
+.nav-svg{display:block;width:100%;min-width:680px;height:auto;user-select:none;-webkit-user-select:none}
+.nav-junction{cursor:pointer}
+.nav-junction[aria-disabled="true"]{cursor:default}
+.nav-junction:focus{outline:none}
+.nav-junction:focus>circle:nth-child(2){stroke:#84591e;stroke-width:5}
+.nav-available:hover>circle:nth-child(2){fill:#c7ecdb;stroke:#2a6b60}
+.nav-piece{cursor:grab;touch-action:none}
+.nav-piece:active{cursor:grabbing}
+.nav-piece:focus{outline:none}
+.nav-piece:focus>circle{stroke:#80561e}
+.nav-feedback{margin:14px 0;padding:12px 14px;min-height:70px;background:#f0f7f3;border-radius:9px;font-size:16px;color:#315d52}
+.nav-feedback.nav-success{border:1px solid #4c8b72;background:#e8f6e9}
+.nav-controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.nav-controls button{font-size:14px;padding:9px 12px}
+.nav-legend{margin:10px 0 0}
+.nav-expanded{position:fixed;inset:16px;z-index:1000;margin:0;overflow:auto;box-shadow:0 0 0 40px #183b4677;max-height:calc(100vh - 32px);border:2px solid #7ca99a}
+.nav-expanded .nav-board{max-width:1120px;margin:0 auto}
+.nav-expanded .nav-svg{width:100%;min-width:680px}
+@media(max-width:600px){.nav-game{padding:12px}.nav-top{align-items:flex-start}.nav-top button{font-size:12px;padding:8px}.nav-feedback{font-size:14px}.nav-expanded{inset:8px;max-height:calc(100vh - 16px)}}
+@media print{.nav-controls,.nav-top button,.nav-feedback,.nav-instructions,.nav-legend{display:none}.nav-svg{min-width:0}.nav-game{break-inside:avoid}}

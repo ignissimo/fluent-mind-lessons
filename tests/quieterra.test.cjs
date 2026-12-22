@@ -4,9 +4,15 @@ const {readFileSync,existsSync}=require('node:fs');
 const path=require('node:path');
 const {JSDOM}=require('jsdom');
 const root=path.join(__dirname,'..','silent-city');
-const html=readFileSync(path.join(root,'index.html'),'utf8');
+const html=readFileSync(path.join(root,'index.html'),'utf8').replace('<script src="navigation.js?v=1"></script>', '<script>'+readFileSync(path.join(root,'navigation.js'),'utf8')+'</script>');
 const key='quiet-city-ch1-v1';
 function nameTraveller(d,name='Test traveller'){const field=d.getElementById('traveller-name');field.value=name;field.dispatchEvent(new d.defaultView.Event('input',{bubbles:true}))}
+function walkToIvo(dom){
+ const nav=dom.window.QuieterraNavigation,initial=dom.window.eval('s.navigation.position'),queue=[[initial]],seen=new Set([initial]);let found;
+ while(queue.length){const route=queue.shift(),last=route[route.length-1];if(last==='school'){found=route;break}for(const next of nav.neighbours(last))if(!seen.has(next)){seen.add(next);queue.push([...route,next])}}
+ assert.ok(found);
+ for(const id of found.slice(1))dom.window.document.querySelector(`[data-node="${id}"]`).dispatchEvent(new dom.window.MouseEvent('click',{bubbles:true}));
+}
 function open(saved,book){
  return new JSDOM(html,{url:'https://ignissimo.github.io/fluent-mind-lessons/silent-city/',runScripts:'dangerously',beforeParse(w){w.scrollTo=()=>{};w.confirm=()=>false;if(book)w.localStorage.setItem('quieterra-student-saves-v1',book);w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','')};w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open')};if(saved)w.localStorage.setItem(key,saved)}});
 }
@@ -43,7 +49,7 @@ test('Quieterra character choice survives the rest of the chapter',()=>{
  const dom=open(),d=dom.window.document;
  d.querySelector('[data-character="woman-2"]').click();nameTraveller(d);
  for(const a of ['begin','city-walk','meet-canal-keeper','observe-resident','city-walk','meet-glass-gardener','observe-resident','wander','gate','careful','ivo-lesson','map','garden','gardenAsk','map','archive','archivePublic','map','theory','theoryUnknown','final','routeIndependent']){
-  const b=d.querySelector(`[data-act="${a}"]`);assert.ok(b,a);b.click();
+  if(a==='ivo-lesson')walkToIvo(dom);const b=d.querySelector(`[data-act="${a}"]`);assert.ok(b,a);b.click();
  }
  assert.match(d.querySelector('#story').textContent,/An answer of your own/);
  const saved=JSON.parse(dom.window.localStorage.getItem(key));
@@ -54,7 +60,7 @@ test('Quieterra supports any two or three distinct encounters before finding Mor
  const ids=['canal-keeper','glass-gardener','silent-messenger'];
  for(const first of ids)for(const second of ids.filter(id=>id!==first))for(const full of [false,true]){
   const dom=open(),d=dom.window.document;
-  const click=a=>{const b=d.querySelector(`[data-act="${a}"]`);assert.ok(b,a);b.click()};
+  const click=a=>{if(a==='ivo-lesson')walkToIvo(dom);const b=d.querySelector(`[data-act="${a}"]`);assert.ok(b,a);b.click()};
   d.querySelector('[data-character="man-3"]').click();nameTraveller(d);click('begin');
   assert.match(d.querySelector('#story').textContent,/name Moren/);
   click('city-walk');
@@ -76,7 +82,7 @@ test('Quieterra supports any two or three distinct encounters before finding Mor
   click('gate');assert.match(d.querySelector('#story').textContent,/I learned to speak with travellers/);
   assert.match(d.querySelector('#journal').textContent,/No city map yet/);
   click('open');assert.match(d.querySelector('#story').textContent,/first usable map/);
-  assert.ok(d.querySelector('.route-map img'));
+  assert.ok(d.querySelector('#walking-game .nav-svg'));
   click('ivo-lesson');assert.match(d.querySelector('#story').textContent,/I help newcomers/);
   click('map');assert.ok(d.querySelector('[data-act="garden"]'));
   dom.window.close();
@@ -168,5 +174,42 @@ test('Quieterra prevents a duplicate save name from overwriting an existing adve
  assert.equal(dom.window.eval('profileBook.profiles[0].state.character'),'woman-2');
  dom.window.confirm=()=>true;d.querySelector('[data-act="begin"]').click();
  assert.equal(dom.window.eval('s.scene'),'city-walk');assert.equal(dom.window.eval('profileBook.activeId'),id);
+ dom.window.close();
+});
+test('Quieterra walking map has alternative crossings, loops and dead ends without a trivial route',()=>{
+ const dom=open(),nav=dom.window.QuieterraNavigation;
+ function findPath(exclude){const queue=[['arrivals']],seen=new Set(['arrivals']);while(queue.length){const route=queue.shift(),id=route.at(-1);if(id==='school')return route;for(const next of nav.neighbours(id)){if(exclude&&[id,next].sort().join('|')===exclude.slice().sort().join('|'))continue;if(!seen.has(next)){seen.add(next);queue.push([...route,next])}}}return null}
+ assert.ok(findPath().length>=11);
+ assert.ok(findPath(['northWest','northEast']));assert.ok(findPath(['southWest','southEast']));
+ assert.ok(nav.edges.length>Object.keys(nav.nodes).length);
+ assert.equal(nav.neighbours('bench').length,1);assert.equal(nav.neighbours('clockCourt').length,1);
+ assert.equal(nav.canMove({position:'oldBridge'},'eastCorner'),false);
+ for(const [a,b] of nav.edges)assert.ok(nav.nodes[a].x===nav.nodes[b].x||nav.nodes[a].y===nav.nodes[b].y);
+ dom.window.close();
+});
+test('Quieterra moves the piece with pointer drag, rejects a jump and restores position',()=>{
+ const dom=open(JSON.stringify({scene:'welcome',visited:[],clues:[],history:[],decisions:{identity:'Open visitor'}})),w=dom.window,d=w.document;
+ const pointer=(type,target,x,y)=>{const e=new w.Event(type,{bubbles:true,cancelable:true});Object.assign(e,{clientX:x,clientY:y,pointerId:1,button:0});target.dispatchEvent(e)};
+ function drag(x,y){const svg=d.querySelector('.nav-svg'),piece=d.querySelector('[data-piece]');svg.getBoundingClientRect=()=>({left:0,top:0,width:1000,height:800});pointer('pointerdown',piece,140,650);pointer('pointermove',svg,x,y);assert.equal(piece.getAttribute('transform'),`translate(${x} ${y})`);pointer('pointerup',svg,x,y)}
+ assert.equal(d.querySelector('[data-act="ivo-lesson"]').disabled,true);
+ drag(140,550);assert.equal(w.eval('s.navigation.position'),'steps');
+ drag(900,150);assert.equal(w.eval('s.navigation.position'),'steps');assert.match(d.querySelector('.nav-feedback').textContent,/not directly connected/);
+ const restored=open(w.localStorage.getItem(key));assert.equal(restored.window.eval('s.navigation.position'),'steps');assert.equal(restored.window.eval('s.navigation.moves'),1);
+ walkToIvo(dom);assert.equal(d.querySelector('[data-act="ivo-lesson"]').disabled,false);
+ d.querySelector('[data-act="ivo-lesson"]').click();assert.equal(w.eval('s.scene'),'ivo-lesson');assert.equal(w.eval('earnedPoints()'),0);
+ restored.window.close();dom.window.close();
+});
+test('Quieterra keyboard movement works in the large interactive map and reset does not award points',()=>{
+ const dom=open(JSON.stringify({scene:'welcome',visited:[],clues:[],history:[],decisions:{identity:'Open visitor'}})),w=dom.window,d=w.document;
+ d.querySelector('[data-nav-action="expand"]').click();
+ assert.ok(d.querySelector('.nav-expanded'));
+ d.querySelector('[data-nav-focus]').dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowUp',bubbles:true}));
+ assert.equal(w.eval('s.navigation.position'),'steps');assert.ok(d.querySelector('.nav-expanded'));
+ d.querySelector('[data-nav-focus]').dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));
+ assert.equal(w.eval('s.navigation.position'),'lowLane');assert.equal(w.eval('s.navigation.facing'),'east');assert.match(d.querySelector('.nav-feedback').textContent,/turn right/);
+ d.querySelector('[data-nav-focus]').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+ assert.equal(d.querySelector('.nav-expanded'),null);
+ d.querySelector('[data-nav-action="reset"]').click();
+ assert.equal(w.eval('s.navigation.position'),'arrivals');assert.equal(w.eval('s.navigation.moves'),0);assert.equal(w.eval('earnedPoints()'),0);
  dom.window.close();
 });
