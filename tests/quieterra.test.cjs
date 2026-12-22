@@ -39,7 +39,7 @@ test('Quieterra lets each of six illustrated travellers reach the station and ke
 test('Quieterra preserves a legacy in-progress story without forcing character selection',()=>{
  const dom=open(JSON.stringify({scene:'map',decisions:{identity:'Cautious visitor'},visited:['garden'],clues:['A clue'],notes:'Keep this note',history:[]}));
  const d=dom.window.document;
- assert.match(d.querySelector('#story').textContent,/Your first field assignment/);
+ assert.match(d.querySelector('#story').textContent,/A teacher for newcomers/);
  assert.equal(d.querySelector('#notes'),null);assert.equal(JSON.parse(dom.window.localStorage.getItem(key)).notes,'Keep this note');
  assert.match(d.querySelector('#journal').textContent,/A clue/);
  assert.equal(d.querySelector('#traveller-panel').hidden,true);
@@ -48,12 +48,12 @@ test('Quieterra preserves a legacy in-progress story without forcing character s
 test('Quieterra character choice survives the rest of the chapter',()=>{
  const dom=open(),d=dom.window.document;
  d.querySelector('[data-character="woman-2"]').click();nameTraveller(d);
- for(const a of ['begin','city-walk','meet-canal-keeper','observe-resident','city-walk','meet-glass-gardener','observe-resident','wander','gate','careful','ivo-lesson','map','garden','gardenAsk','map','archive','archivePublic','map','theory','theoryUnknown','final','routeIndependent']){
+ for(const a of ['begin','city-walk','meet-canal-keeper','observe-resident','city-walk','meet-glass-gardener','observe-resident','wander','gate','careful','ivo-lesson','finish-lesson']){
   if(a==='ivo-lesson')walkToIvo(dom);const b=d.querySelector(`[data-act="${a}"]`);assert.ok(b,a);b.click();
  }
- assert.match(d.querySelector('#story').textContent,/An answer of your own/);
+ assert.match(d.querySelector('#story').textContent,/One step into Quieterra/);
  const saved=JSON.parse(dom.window.localStorage.getItem(key));
- assert.equal(saved.character,'woman-2');assert.equal(saved.decisions.route,'Independent');
+ assert.equal(saved.character,'woman-2');assert.deepEqual(saved.progression.completed,[1]);assert.deepEqual(saved.visited,[]);
  dom.window.close();
 });
 test('Quieterra supports any two or three distinct encounters before finding Moren by chance',()=>{
@@ -84,7 +84,7 @@ test('Quieterra supports any two or three distinct encounters before finding Mor
   click('open');assert.match(d.querySelector('#story').textContent,/first usable map/);
   assert.ok(d.querySelector('#walking-game .nav-svg'));
   click('ivo-lesson');assert.match(d.querySelector('#story').textContent,/I help newcomers/);
-  click('map');assert.ok(d.querySelector('[data-act="garden"]'));
+  click('finish-lesson');assert.equal(dom.window.eval('s.scene'),'end');assert.equal(dom.window.eval('earnedPoints()'),1);
   dom.window.close();
  }
 });
@@ -211,5 +211,27 @@ test('Quieterra keyboard movement works in the large interactive map and reset d
  assert.equal(d.querySelector('.nav-expanded'),null);
  d.querySelector('[data-nav-action="reset"]').click();
  assert.equal(w.eval('s.navigation.position'),'arrivals');assert.equal(w.eval('s.navigation.moves'),0);assert.equal(w.eval('earnedPoints()'),0);
+ dom.window.close();
+});
+test('Quieterra finishes Chapter One after Ivo’s lesson, awards one point and defers field practice',()=>{
+ const dom=open(JSON.stringify({scene:'ivo-lesson',heroName:'Ada',character:'woman-1',navigation:{position:'school'},visited:[],clues:[],history:[],decisions:{identity:'Open visitor'}})),w=dom.window,d=w.document;
+ const finish=d.querySelector('[data-act="finish-lesson"]');
+ assert.ok(finish,'Ivo’s lesson needs a chapter-ending action rather than a field assignment');
+ assert.equal(d.querySelector('[data-act="map"]'),null);
+ finish.click();
+ assert.equal(w.eval('s.scene'),'end');assert.equal(w.eval('earnedPoints()'),1);
+ assert.deepEqual(JSON.parse(w.localStorage.getItem(key)).visited,[]);
+ assert.equal(d.querySelector('[data-act="map"]'),null);
+ assert.doesNotMatch(d.querySelector('#story').textContent,/Council meeting|public gallery|Open Circle/);
+ d.querySelector('[data-act="review-lesson"]').click();d.querySelector('[data-act="finish-lesson"]').click();
+ assert.equal(w.eval('earnedPoints()'),1);
+ const restored=open(w.localStorage.getItem(key),w.localStorage.getItem('quieterra-student-saves-v1'));
+ assert.equal(restored.window.eval('s.scene'),'end');assert.equal(restored.window.eval('availablePoints()'),1);
+ restored.window.close();dom.window.close();
+});
+test('Quieterra preserves but defers a saved field assignment until the later chapter',()=>{
+ const dom=open(JSON.stringify({scene:'market',heroName:'Ada',visited:['garden'],clues:['A saved clue'],history:[],decisions:{job:'Arrival guide'},notes:'A legacy note'})),w=dom.window;
+ assert.equal(w.eval('s.scene'),'ivo-lesson');assert.equal(w.eval('s.deferredScene'),'market');
+ const state=JSON.parse(w.localStorage.getItem(key));assert.deepEqual(state.visited,['garden']);assert.equal(state.decisions.job,'Arrival guide');assert.deepEqual(state.clues,['A saved clue']);assert.equal(state.notes,'A legacy note');
  dom.window.close();
 });
