@@ -4,7 +4,7 @@
 <defs><pattern id="water" width="45" height="35" patternUnits="userSpaceOnUse"><path d="M0 16q11-8 22 0t23 0" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="2"/></pattern><pattern id="paper" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r=".8" fill="#c6c8af" opacity=".2"/></pattern></defs>
 <rect width="960" height="660" rx="22" fill="#f9f7ed"/><rect width="960" height="660" rx="22" fill="url(#paper)"/><rect x="18" y="18" width="924" height="624" rx="15" fill="none" stroke="#d2d8c7" stroke-width="2"/>
 <g font-family="system-ui,sans-serif" fill="#294a50">
-<text x="48" y="63" font-size="23" font-family="Georgia,serif">QUIETERRA · THE CANAL QUARTER</text>
+<text x="48" y="63" font-size="23" font-family="Georgia,serif">QUIETERRA</text>
 <text x="48" y="88" font-size="13" fill="#61746e">From the House of Arrivals to Ivo’s school</text>
 <path d="M410 0h100v660H410Z" fill="#b1deda"/><path d="M410 0h100v660H410Z" fill="url(#water)"/><path d="M410 0v660m100-660v660" stroke="#7ab8b2" stroke-width="3"/>
 <text x="464" y="490" font-size="17" fill="#386f70" transform="rotate(-90 464 490)" text-anchor="middle">THE SILVER CANAL</text>
