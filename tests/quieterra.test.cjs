@@ -6,8 +6,9 @@ const {JSDOM}=require('jsdom');
 const root=path.join(__dirname,'..','silent-city');
 const html=readFileSync(path.join(root,'index.html'),'utf8');
 const key='quiet-city-ch1-v1';
-function open(saved){
- return new JSDOM(html,{url:'https://ignissimo.github.io/fluent-mind-lessons/silent-city/',runScripts:'dangerously',beforeParse(w){w.scrollTo=()=>{};w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','')};w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open')};if(saved)w.localStorage.setItem(key,saved)}});
+function nameTraveller(d,name='Test traveller'){const field=d.getElementById('traveller-name');field.value=name;field.dispatchEvent(new d.defaultView.Event('input',{bubbles:true}))}
+function open(saved,book){
+ return new JSDOM(html,{url:'https://ignissimo.github.io/fluent-mind-lessons/silent-city/',runScripts:'dangerously',beforeParse(w){w.scrollTo=()=>{};w.confirm=()=>false;if(book)w.localStorage.setItem('quieterra-student-saves-v1',book);w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','')};w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open')};if(saved)w.localStorage.setItem(key,saved)}});
 }
 test('Quieterra lets each of six illustrated travellers reach the station and keeps their choice after reload',()=>{
  for(const id of ['woman-1','woman-2','woman-3','man-1','man-2','man-3']){
@@ -15,11 +16,11 @@ test('Quieterra lets each of six illustrated travellers reach the station and ke
   assert.equal(d.querySelectorAll('[data-character]').length,6);
   assert.equal(d.querySelector('[data-act="begin"]').disabled,true);
   for(const img of d.querySelectorAll('[data-character] img'))assert.ok(existsSync(path.join(root,img.getAttribute('src'))));
-  d.querySelector(`[data-character="${id}"]`).click();
+  d.querySelector(`[data-character="${id}"]`).click();nameTraveller(d);
   assert.equal(d.querySelectorAll('[data-character][aria-pressed="true"]').length,1);
   assert.equal(d.querySelector('[data-act="begin"]').disabled,false);
   d.querySelector('[data-act="begin"]').click();
-  assert.match(d.querySelector('#story').textContent,/white-stone station/);
+  assert.match(d.querySelector('#story').textContent,/station archway/);
   assert.doesNotMatch(d.querySelector('#story').textContent,/Introduce your character|You introduce yourself/i);
   const stored=dom.window.localStorage.getItem(key);
   const restored=open(stored);
@@ -33,14 +34,14 @@ test('Quieterra preserves a legacy in-progress story without forcing character s
  const dom=open(JSON.stringify({scene:'map',decisions:{identity:'Cautious visitor'},visited:['garden'],clues:['A clue'],notes:'Keep this note',history:[]}));
  const d=dom.window.document;
  assert.match(d.querySelector('#story').textContent,/Your first field assignment/);
- assert.equal(d.querySelector('#notes').value,'Keep this note');
+ assert.equal(d.querySelector('#notes'),null);assert.equal(JSON.parse(dom.window.localStorage.getItem(key)).notes,'Keep this note');
  assert.match(d.querySelector('#journal').textContent,/A clue/);
  assert.equal(d.querySelector('#traveller-panel').hidden,true);
  dom.window.close();
 });
 test('Quieterra character choice survives the rest of the chapter',()=>{
  const dom=open(),d=dom.window.document;
- d.querySelector('[data-character="woman-2"]').click();
+ d.querySelector('[data-character="woman-2"]').click();nameTraveller(d);
  for(const a of ['begin','city-walk','meet-canal-keeper','observe-resident','city-walk','meet-glass-gardener','observe-resident','wander','gate','careful','ivo-lesson','map','garden','gardenAsk','map','archive','archivePublic','map','theory','theoryUnknown','final','routeIndependent']){
   const b=d.querySelector(`[data-act="${a}"]`);assert.ok(b,a);b.click();
  }
@@ -54,8 +55,8 @@ test('Quieterra supports any two or three distinct encounters before finding Mor
  for(const first of ids)for(const second of ids.filter(id=>id!==first))for(const full of [false,true]){
   const dom=open(),d=dom.window.document;
   const click=a=>{const b=d.querySelector(`[data-act="${a}"]`);assert.ok(b,a);b.click()};
-  d.querySelector('[data-character="man-3"]').click();click('begin');
-  assert.match(d.querySelector('#story').textContent,/FIND MOREN/);
+  d.querySelector('[data-character="man-3"]').click();nameTraveller(d);click('begin');
+  assert.match(d.querySelector('#story').textContent,/name Moren/);
   click('city-walk');
   assert.equal(d.querySelector('[data-act="wander"]'),null);
   const order=full?[first,second,ids.find(id=>id!==first&&id!==second)]:[first,second];
@@ -117,5 +118,55 @@ test('Quieterra requires chapter milestones and previous ranks even when points 
  assert.equal(dom.window.eval("upgradeSkill('telepathy')"),true);
  assert.equal(dom.window.eval("skillRank('telepathy')"),2);
  assert.equal(dom.window.eval("upgradeSkill('telepathy')"),false);
+ dom.window.close();
+});
+test('Quieterra restores the narrative introduction, requires a name and removes Field notes',()=>{
+ const dom=open(),d=dom.window.document;
+ assert.match(d.querySelector('#story').textContent,/The train stops at a white-stone station/);
+ assert.match(d.querySelector('#story').textContent,/FIND MOREN/);
+ assert.doesNotMatch(d.querySelector('#story').textContent,/Six travellers|Who will you become/);
+ assert.equal(d.getElementById('notes'),null);
+ assert.match(d.querySelector('.support').textContent,/I’d describe myself as/);
+ assert.match(d.querySelector('.support').textContent,/What stands out about me/);
+ d.querySelector('[data-character="woman-1"]').click();
+ assert.equal(d.querySelector('[data-act="begin"]').disabled,true);
+ nameTraveller(d,'   ');assert.equal(d.querySelector('[data-act="begin"]').disabled,true);
+ nameTraveller(d,'Ada');assert.equal(d.querySelector('[data-act="begin"]').disabled,false);
+ d.querySelector('[data-act="begin"]').click();
+ assert.match(d.getElementById('status').textContent,/Saved as Ada/);
+ dom.window.close();
+});
+test('Quieterra keeps two named student adventures independent across switches and reloads',()=>{
+ const dom=open(),d=dom.window.document;
+ d.querySelector('[data-character="woman-1"]').click();nameTraveller(d,'Ada');d.querySelector('[data-act="begin"]').click();
+ dom.window.eval("s.decisions.identity='Open visitor';go('end');upgradeSkill('observation')");
+ const adaId=dom.window.eval('profileBook.activeId');
+ dom.window.eval('newAdventure()');
+ d.querySelector('[data-character="man-2"]').click();nameTraveller(d,'Ben');d.querySelector('[data-act="begin"]').click();
+ const benId=dom.window.eval('profileBook.activeId');
+ assert.notEqual(adaId,benId);assert.equal(dom.window.eval('earnedPoints()'),0);
+ d.getElementById('saves-open').click();d.querySelector(`[data-load-profile="${adaId}"]`).click();
+ assert.equal(dom.window.eval('s.heroName'),'Ada');assert.equal(dom.window.eval('s.character'),'woman-1');
+ assert.equal(dom.window.eval("skillRank('observation')"),1);assert.equal(dom.window.eval('availablePoints()'),0);
+ d.getElementById('saves-open').click();d.querySelector(`[data-load-profile="${benId}"]`).click();
+ assert.equal(dom.window.eval('s.heroName'),'Ben');assert.equal(dom.window.eval('s.character'),'man-2');
+ assert.equal(dom.window.eval('earnedPoints()'),0);assert.equal(dom.window.eval('s.scene'),'station');
+ const restored=open(dom.window.localStorage.getItem(key),dom.window.localStorage.getItem('quieterra-student-saves-v1'));
+ assert.equal(restored.window.eval('profileBook.profiles.length'),2);
+ restored.window.eval(`loadProfile(${JSON.stringify(adaId)})`);
+ assert.equal(restored.window.eval("skillRank('observation')"),1);
+ restored.window.close();dom.window.close();
+});
+test('Quieterra prevents a duplicate save name from overwriting an existing adventure',()=>{
+ const dom=open(),d=dom.window.document;
+ d.querySelector('[data-character="woman-2"]').click();nameTraveller(d,'Ada');d.querySelector('[data-act="begin"]').click();
+ const id=dom.window.eval('profileBook.activeId');
+ dom.window.eval("go('city-walk');newAdventure()");
+ d.querySelector('[data-character="man-3"]').click();nameTraveller(d,' ada ');d.querySelector('[data-act="begin"]').click();
+ assert.equal(dom.window.eval('profileBook.profiles.length'),1);
+ assert.equal(dom.window.eval('s.scene'),'start');
+ assert.equal(dom.window.eval('profileBook.profiles[0].state.character'),'woman-2');
+ dom.window.confirm=()=>true;d.querySelector('[data-act="begin"]').click();
+ assert.equal(dom.window.eval('s.scene'),'city-walk');assert.equal(dom.window.eval('profileBook.activeId'),id);
  dom.window.close();
 });
