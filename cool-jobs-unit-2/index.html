@@ -1,0 +1,990 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cool Jobs · Unit 2 Practice</title><meta name="description" content="Unit 2 Cool Jobs: grammar practice based on the supplied school topics, with sample job vocabulary."><style>:root{font-family:Arial,Verdana,sans-serif;color:#192c49;background:#f4f1e9}*{box-sizing:border-box}body{margin:0}header{background:#172d51;color:white;padding:18px 22px}header h1{font-size:25px;margin:0 0 6px}header p{margin:0;color:#e4ddc9}.wrap{max-width:980px;margin:auto;padding:18px}nav{display:flex;gap:8px;overflow:auto;padding:12px 0}nav button{white-space:nowrap}button{cursor:pointer;font-size:17px;border-radius:12px;border:2px solid #c9d1dd;padding:12px 16px;background:white;color:#172d51}button:hover{border-color:#466d9c}button.active{background:#23456d;color:white}button.correct{background:#e2f5e8;border-color:#4a9669}button.wrong{background:#fff0dc;border-color:#d59543}.panel{background:white;border-radius:18px;padding:22px;box-shadow:0 3px 14px #142b4512;margin:14px 0}.theory{background:#e9eff6;border-left:6px solid #416a9d;line-height:1.7;font-size:19px}.small{font-size:15px;color:#58667b}.question{font-size:24px;line-height:1.5;font-weight:650;margin:14px 0 20px}.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.options button{text-align:left;min-height:64px}.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.feedback{font-size:18px;line-height:1.55;padding:14px;border-radius:12px;background:#eef3f8;margin-top:14px}.hidden{display:none}.tag{font-size:15px;color:#506680}#progress{height:10px;background:#d9e0e8;border-radius:10px;overflow:hidden}#progress>div{height:100%;background:#477da0;transition:width .2s}footer{padding:24px;color:#536274;text-align:center}@media(max-width:600px){.options{grid-template-columns:1fr}.question{font-size:22px}.panel{padding:16px}}nav{flex-wrap:wrap;overflow:visible}nav button{white-space:normal}button:disabled{opacity:.55;cursor:default}button:focus-visible{outline:3px solid #416a9d;outline-offset:2px}.options{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:600px){.options{grid-template-columns:1fr}}[hidden]{display:none!important}.options button:disabled{opacity:1}</style></head><body><header><h1>Cool Jobs · Unit 2 Practice</h1><p>Present Simple · Imperatives · Possessives · Exam preparation</p></header><div class="wrap"><div class="panel"><div id="status" class="small" aria-live="polite"></div><div id="progress"><div></div></div><nav id="nav" aria-label="Lesson sections"></nav></div><p class="small" role="note">Based on the school topic list for the 31 December exam. Grammar topics: negatives, questions, imperatives and possessives. The book pages are unavailable; the jobs words are sample vocabulary, not the confirmed Unit 2 word list.</p><main id="main"></main></div><footer>No timer · Listen aloud · You can always correct an answer · Unit 2 practice · Not an official test · Sample vocabulary</footer><script>
+const SECTIONS = [
+  {
+    "title": "Present Simple: negatives",
+    "theory": "I / you / we / they DON’T + base verb. He / she / it DOESN’T + base verb. She doesn’t WORK. He doesn’t HAVE a uniform. Don’t = do not; doesn’t = does not.",
+    "talk": "Say one negative sentence about a person. Change she to they and say it again.",
+    "minutes": 7,
+    "items": [
+      {
+        "q": "She ___ work on Sundays.",
+        "opts": [
+          "doesn't",
+          "don't",
+          "doesn't works"
+        ],
+        "a": 0,
+        "why": "She = DOESN’T. After DOESN’T, keep WORK.",
+        "say": "She doesn't work on Sundays."
+      },
+      {
+        "q": "They ___ work on Sundays.",
+        "opts": [
+          "don't",
+          "doesn't",
+          "don't works"
+        ],
+        "a": 0,
+        "why": "They = DON’T. Keep WORK.",
+        "say": "They don't work on Sundays."
+      },
+      {
+        "q": "He ___ a uniform.",
+        "opts": [
+          "doesn't have",
+          "doesn't has",
+          "don't have"
+        ],
+        "a": 0,
+        "why": "After DOESN’T, use HAVE.",
+        "say": "He doesn't have a uniform."
+      },
+      {
+        "q": "We ___ a uniform.",
+        "opts": [
+          "doesn't have",
+          "don't have",
+          "don't has"
+        ],
+        "a": 1,
+        "why": "We DON’T HAVE a uniform.",
+        "say": "We don't have a uniform."
+      },
+      {
+        "q": "This chef ___ buses.",
+        "opts": [
+          "don't drive",
+          "doesn't drives",
+          "doesn't drive"
+        ],
+        "a": 2,
+        "why": "This chef = one person. DOESN’T + DRIVE.",
+        "say": "This chef doesn't drive buses."
+      },
+      {
+        "q": "These chefs ___ buses.",
+        "opts": [
+          "doesn't drive",
+          "don't drive",
+          "don't drives"
+        ],
+        "a": 1,
+        "why": "These chefs = they. DON’T + DRIVE.",
+        "say": "These chefs don't drive buses."
+      },
+      {
+        "q": "Mia ___ at night.",
+        "opts": [
+          "doesn't works",
+          "doesn't work",
+          "don't work"
+        ],
+        "a": 1,
+        "why": "Mia = she. DOESN’T + WORK.",
+        "say": "Mia doesn't work at night."
+      },
+      {
+        "q": "I ___ at night.",
+        "opts": [
+          "don't work",
+          "doesn't work",
+          "don't works"
+        ],
+        "a": 0,
+        "why": "I DON’T WORK.",
+        "say": "I don't work at night."
+      },
+      {
+        "q": "Choose the correct negative sentence.",
+        "opts": [
+          "She doesn't has a job.",
+          "She don't have a job.",
+          "She doesn't have a job."
+        ],
+        "a": 2,
+        "why": "DOESN’T takes HAVE, not HAS.",
+        "say": "She doesn't have a job."
+      },
+      {
+        "q": "Choose the correct negative sentence.",
+        "opts": [
+          "They don't help here.",
+          "They doesn't help here.",
+          "They don't helps here."
+        ],
+        "a": 0,
+        "why": "THEY + DON’T + HELP.",
+        "say": "They don't help here."
+      },
+      {
+        "q": "He works in a shop. Make this sentence negative.",
+        "opts": [
+          "He not works in a shop.",
+          "He doesn't work in a shop.",
+          "He don't work in a shop."
+        ],
+        "a": 1,
+        "why": "HE + DOESN’T + WORK.",
+        "say": "He doesn't work in a shop."
+      },
+      {
+        "q": "They have name badges. Make this sentence negative.",
+        "opts": [
+          "They doesn't have name badges.",
+          "They don't has name badges.",
+          "They don't have name badges."
+        ],
+        "a": 2,
+        "why": "THEY + DON’T + HAVE.",
+        "say": "They don't have name badges."
+      }
+    ]
+  },
+  {
+    "title": "Present Simple: questions",
+    "theory": "DO I / you / we / they work? DOES he / she / it work? Keep the base verb: Does she HAVE a job? Does she…? Yes, she does. / No, she doesn’t. Where DOES she WORK?",
+    "talk": "Ask about a job with do or does. Give a short answer, then a full sentence.",
+    "minutes": 8,
+    "items": [
+      {
+        "q": "___ she work in a hospital?",
+        "opts": [
+          "Does",
+          "Do",
+          "Is"
+        ],
+        "a": 0,
+        "why": "She = DOES. Keep WORK.",
+        "say": "Does she work in a hospital?"
+      },
+      {
+        "q": "___ they work in a hospital?",
+        "opts": [
+          "Does",
+          "Do",
+          "Are"
+        ],
+        "a": 1,
+        "why": "They = DO. Keep WORK.",
+        "say": "Do they work in a hospital?"
+      },
+      {
+        "q": "Does he ___ a name badge?",
+        "opts": [
+          "has",
+          "have",
+          "haves"
+        ],
+        "a": 1,
+        "why": "DOES + HAVE, not HAS.",
+        "say": "Does he have a name badge?"
+      },
+      {
+        "q": "Do they ___ name badges?",
+        "opts": [
+          "has",
+          "having",
+          "have"
+        ],
+        "a": 2,
+        "why": "DO + HAVE.",
+        "say": "Do they have name badges?"
+      },
+      {
+        "q": "Where ___ Mia work?",
+        "opts": [
+          "do",
+          "is",
+          "does"
+        ],
+        "a": 2,
+        "why": "WHERE + DOES + MIA + WORK.",
+        "say": "Where does Mia work?"
+      },
+      {
+        "q": "What time ___ the shop open?",
+        "opts": [
+          "do",
+          "does",
+          "is"
+        ],
+        "a": 1,
+        "why": "The shop = it. WHAT TIME DOES IT OPEN?",
+        "say": "What time does the shop open?"
+      },
+      {
+        "q": "Which question is correct?",
+        "opts": [
+          "Does she like her job?",
+          "Does she likes her job?",
+          "Do she like her job?"
+        ],
+        "a": 0,
+        "why": "DOES takes LIKE, not LIKES.",
+        "say": "Does she like her job?"
+      },
+      {
+        "q": "Which question is correct?",
+        "opts": [
+          "Does they wear uniforms?",
+          "Do they wears uniforms?",
+          "Do they wear uniforms?"
+        ],
+        "a": 2,
+        "why": "THEY + DO. Keep WEAR.",
+        "say": "Do they wear uniforms?"
+      },
+      {
+        "q": "Fact: Mia works in a shop. Does Mia work in a shop?",
+        "opts": [
+          "Yes, she do.",
+          "Yes, she does.",
+          "No, she doesn’t."
+        ],
+        "a": 1,
+        "why": "Does Mia…? Yes, she DOES.",
+        "say": "Yes, she does. Mia works in a shop."
+      },
+      {
+        "q": "Fact: Ben does not work at night. Does Ben work at night?",
+        "opts": [
+          "Yes, he does.",
+          "No, he don’t.",
+          "No, he doesn’t."
+        ],
+        "a": 2,
+        "why": "Ben does not work at night, so the answer is NO.",
+        "say": "No, he doesn’t. Ben does not work at night."
+      },
+      {
+        "q": "Fact: The nurses wear uniforms. Do the nurses wear uniforms?",
+        "opts": [
+          "Yes, they does.",
+          "Yes, they do.",
+          "No, they don’t."
+        ],
+        "a": 1,
+        "why": "Do they…? Yes, they DO.",
+        "say": "Yes, they do. The nurses wear uniforms."
+      },
+      {
+        "q": "Fact: The drivers do not work here. Do the drivers work here?",
+        "opts": [
+          "No, they don’t.",
+          "No, they doesn’t.",
+          "Yes, they do."
+        ],
+        "a": 0,
+        "why": "Do they…? No, they DON’T.",
+        "say": "No, they don’t. The drivers do not work here."
+      }
+    ]
+  },
+  {
+    "title": "Imperatives: do it / don’t do it",
+    "theory": "Start an instruction with the base verb: OPEN the door. To say no, use DON’T: DON’T open the door. Please makes an instruction polite: Please help me.",
+    "talk": "Give two useful classroom instructions and one prohibition. Say them aloud.",
+    "minutes": 7,
+    "items": [
+      {
+        "q": "Give an instruction: ___ the door, please.",
+        "opts": [
+          "Open",
+          "Opens",
+          "To open"
+        ],
+        "a": 0,
+        "why": "An imperative starts with the base verb OPEN.",
+        "say": "Open the door, please."
+      },
+      {
+        "q": "Give an instruction: ___ your name here.",
+        "opts": [
+          "Writes",
+          "Write",
+          "Writing"
+        ],
+        "a": 1,
+        "why": "Use the base verb WRITE.",
+        "say": "Write your name here."
+      },
+      {
+        "q": "Give an instruction: ___ to the teacher.",
+        "opts": [
+          "Listening",
+          "Listens",
+          "Listen"
+        ],
+        "a": 2,
+        "why": "Use LISTEN, not LISTENS.",
+        "say": "Listen to the teacher."
+      },
+      {
+        "q": "The floor is wet. Tell someone not to run.",
+        "opts": [
+          "Not run!",
+          "Don’t run!",
+          "Doesn’t run!"
+        ],
+        "a": 1,
+        "why": "A negative imperative starts with DON’T.",
+        "say": "Don’t run!"
+      },
+      {
+        "q": "The sign says: Do not touch. What does it mean?",
+        "opts": [
+          "You can touch it.",
+          "Touch it now.",
+          "Don’t touch it."
+        ],
+        "a": 2,
+        "why": "DO NOT = DON’T. It is a prohibition.",
+        "say": "Don’t touch it."
+      },
+      {
+        "q": "Make this negative: Open the window.",
+        "opts": [
+          "Don’t open the window.",
+          "Doesn’t open the window.",
+          "Don’t opens the window."
+        ],
+        "a": 0,
+        "why": "DON’T + OPEN.",
+        "say": "Don’t open the window."
+      },
+      {
+        "q": "Make this negative: Write on the desk.",
+        "opts": [
+          "Don’t writes on the desk.",
+          "Not write on the desk.",
+          "Don’t write on the desk."
+        ],
+        "a": 2,
+        "why": "DON’T + WRITE.",
+        "say": "Don’t write on the desk."
+      },
+      {
+        "q": "Give an instruction: Please ___ me.",
+        "opts": [
+          "helps",
+          "help",
+          "helping"
+        ],
+        "a": 1,
+        "why": "PLEASE + HELP.",
+        "say": "Please help me."
+      },
+      {
+        "q": "You want the other person to stop. Choose the instruction.",
+        "opts": [
+          "Stops, please.",
+          "To stop, please.",
+          "Stop, please."
+        ],
+        "a": 2,
+        "why": "STOP is the base verb.",
+        "say": "Stop, please."
+      },
+      {
+        "q": "A camera sign says NO PHOTOS. Choose the matching instruction.",
+        "opts": [
+          "Take a photo.",
+          "Don’t take photos.",
+          "Do you take photos?"
+        ],
+        "a": 1,
+        "why": "NO PHOTOS means DON’T TAKE PHOTOS.",
+        "say": "Don’t take photos."
+      },
+      {
+        "q": "Choose a polite request to sit down.",
+        "opts": [
+          "Please sit down.",
+          "Please sits down.",
+          "Please sitting down."
+        ],
+        "a": 0,
+        "why": "PLEASE + SIT DOWN.",
+        "say": "Please sit down."
+      },
+      {
+        "q": "Choose the correct instruction.",
+        "opts": [
+          "Don’t be late.",
+          "Doesn’t be late.",
+          "Don’t is late."
+        ],
+        "a": 0,
+        "why": "DON’T + BE.",
+        "say": "Don’t be late."
+      }
+    ]
+  },
+  {
+    "title": "Possessives: whose is it?",
+    "theory": "I → MY; you → YOUR; he → HIS; she → HER; it → ITS; we → OUR; they → THEIR. One owner: the chef’s hat. Regular plural owners: the chefs’ hats. ITS shows possession; IT’S means IT IS.",
+    "talk": "Point to an object and say whose it is. Practise my, your, his, her, our and their.",
+    "minutes": 7,
+    "items": [
+      {
+        "q": "I am a nurse. This is ___ uniform.",
+        "opts": [
+          "my",
+          "his",
+          "their"
+        ],
+        "a": 0,
+        "why": "I → MY.",
+        "say": "This is my uniform."
+      },
+      {
+        "q": "You are a driver. This is ___ bus.",
+        "opts": [
+          "our",
+          "your",
+          "her"
+        ],
+        "a": 1,
+        "why": "YOU → YOUR.",
+        "say": "This is your bus."
+      },
+      {
+        "q": "Ben is a chef. ___ hat is white.",
+        "opts": [
+          "Her",
+          "Their",
+          "His"
+        ],
+        "a": 2,
+        "why": "BEN = HE. HE → HIS.",
+        "say": "His hat is white."
+      },
+      {
+        "q": "Mia is a pilot. ___ uniform is blue.",
+        "opts": [
+          "His",
+          "Her",
+          "Its"
+        ],
+        "a": 1,
+        "why": "MIA = SHE. SHE → HER.",
+        "say": "Her uniform is blue."
+      },
+      {
+        "q": "We are pupils. This is ___ classroom.",
+        "opts": [
+          "their",
+          "her",
+          "our"
+        ],
+        "a": 2,
+        "why": "WE → OUR.",
+        "say": "This is our classroom."
+      },
+      {
+        "q": "They are teachers. These are ___ books.",
+        "opts": [
+          "their",
+          "our",
+          "his"
+        ],
+        "a": 0,
+        "why": "THEY → THEIR.",
+        "say": "These are their books."
+      },
+      {
+        "q": "The robot has a screen. ___ screen is small.",
+        "opts": [
+          "It’s",
+          "Its",
+          "Their"
+        ],
+        "a": 1,
+        "why": "ITS shows possession. IT’S means IT IS.",
+        "say": "Its screen is small."
+      },
+      {
+        "q": "Choose the phrase for the hat of one chef.",
+        "opts": [
+          "the chefs hat",
+          "the chefs’ hat",
+          "the chef’s hat"
+        ],
+        "a": 2,
+        "why": "One owner: CHEF + ’S.",
+        "say": "This is the chef’s hat."
+      },
+      {
+        "q": "Choose the phrase for the room of two teachers.",
+        "opts": [
+          "the teachers’ room",
+          "the teacher’s room",
+          "the teachers room"
+        ],
+        "a": 0,
+        "why": "Two teachers: plural TEACHERS + apostrophe.",
+        "say": "This is the teachers’ room."
+      },
+      {
+        "q": "Choose the phrase for a bag that belongs to Mia.",
+        "opts": [
+          "Mias bag",
+          "Mia’s bag",
+          "Mias’ bag"
+        ],
+        "a": 1,
+        "why": "One person: MIA + ’S.",
+        "say": "This is Mia’s bag."
+      },
+      {
+        "q": "Choose the phrase for the tools of two doctors.",
+        "opts": [
+          "the doctor’s tools",
+          "the doctors tools",
+          "the doctors’ tools"
+        ],
+        "a": 2,
+        "why": "Two doctors: plural DOCTORS + apostrophe.",
+        "say": "These are the doctors’ tools."
+      },
+      {
+        "q": "Mia and Ben share one desk. Choose a sentence about them.",
+        "opts": [
+          "This is their desk.",
+          "This is his desk only.",
+          "This is her desk only."
+        ],
+        "a": 0,
+        "why": "Mia and Ben = THEY. THEY → THEIR.",
+        "say": "This is their desk."
+      }
+    ]
+  },
+  {
+    "title": "Possessives: mine, yours, hers",
+    "theory": "Before a noun: my bag, your bag, his bag, her bag, our bag, their bag. Without the noun: mine, yours, his, hers, ours, theirs. This is MY bag. This bag is MINE.",
+    "talk": "Say the same idea twice: This is my book. This book is mine. Then use your, her, our or their.",
+    "minutes": 3,
+    "items": [
+      {
+        "q": "This is my bag. It is ___.",
+        "opts": [
+          "mine",
+          "my",
+          "me"
+        ],
+        "a": 0,
+        "why": "With a noun: my bag. Without the noun: mine.",
+        "say": "This is my bag. It is mine."
+      },
+      {
+        "q": "This is your bag. It is ___.",
+        "opts": [
+          "your",
+          "you",
+          "yours"
+        ],
+        "a": 2,
+        "why": "With a noun: your bag. Without the noun: yours.",
+        "say": "This is your bag. It is yours."
+      },
+      {
+        "q": "This is her bag. It is ___.",
+        "opts": [
+          "hers",
+          "her",
+          "she"
+        ],
+        "a": 0,
+        "why": "With a noun: her bag. Without the noun: hers.",
+        "say": "This is her bag. It is hers."
+      },
+      {
+        "q": "This is our bag. It is ___.",
+        "opts": [
+          "we",
+          "our",
+          "ours"
+        ],
+        "a": 2,
+        "why": "With a noun: our bag. Without the noun: ours.",
+        "say": "This is our bag. It is ours."
+      },
+      {
+        "q": "This is their bag. It is ___.",
+        "opts": [
+          "their",
+          "theirs",
+          "them"
+        ],
+        "a": 1,
+        "why": "With a noun: their bag. Without the noun: theirs.",
+        "say": "This is their bag. It is theirs."
+      },
+      {
+        "q": "This is his bag. It is ___.",
+        "opts": [
+          "him",
+          "he",
+          "his"
+        ],
+        "a": 2,
+        "why": "With a noun: his bag. Without the noun: his.",
+        "say": "This is his bag. It is his."
+      }
+    ]
+  },
+  {
+    "title": "Jobs words: sample vocabulary",
+    "theory": "Sample words, not the confirmed textbook list: doctor, nurse, chef, pilot, driver, teacher, job, uniform, hospital, shop, help, work. Read each clue and choose the closest meaning.",
+    "talk": "Name a job and say one thing the person does. Then make your sentence negative.",
+    "minutes": 7,
+    "items": [
+      {
+        "q": "Who prepares meals in a restaurant?",
+        "opts": [
+          "A chef",
+          "A pilot",
+          "A driver"
+        ],
+        "a": 0,
+        "why": "A chef prepares meals in a restaurant.",
+        "say": "A chef prepares meals in a restaurant."
+      },
+      {
+        "q": "Who flies a plane?",
+        "opts": [
+          "A nurse",
+          "A pilot",
+          "A chef"
+        ],
+        "a": 1,
+        "why": "A pilot flies a plane.",
+        "say": "A pilot flies a plane."
+      },
+      {
+        "q": "Who teaches pupils at school?",
+        "opts": [
+          "A driver",
+          "A doctor",
+          "A teacher"
+        ],
+        "a": 2,
+        "why": "A teacher teaches pupils at school.",
+        "say": "A teacher teaches pupils at school."
+      },
+      {
+        "q": "Who drives a bus?",
+        "opts": [
+          "A driver",
+          "A chef",
+          "A pilot"
+        ],
+        "a": 0,
+        "why": "A driver drives a bus.",
+        "say": "A driver drives a bus."
+      },
+      {
+        "q": "Who examines sick people and gives medical treatment?",
+        "opts": [
+          "A chef",
+          "A doctor",
+          "A pilot"
+        ],
+        "a": 1,
+        "why": "A doctor examines sick people and gives medical treatment.",
+        "say": "A doctor examines sick people and gives medical treatment."
+      },
+      {
+        "q": "Who cares for patients in a hospital?",
+        "opts": [
+          "A nurse",
+          "A teacher",
+          "A driver"
+        ],
+        "a": 0,
+        "why": "A nurse looks after patients.",
+        "say": "A nurse looks after patients."
+      },
+      {
+        "q": "What is a uniform?",
+        "opts": [
+          "A kind of meal",
+          "A set of clothes for a job or group",
+          "A place to buy things"
+        ],
+        "a": 1,
+        "why": "A uniform is a set of clothes for a job or group.",
+        "say": "A uniform is a set of clothes for a job or group."
+      },
+      {
+        "q": "What is a hospital?",
+        "opts": [
+          "A place for medical care",
+          "A place for planes",
+          "A kind of uniform"
+        ],
+        "a": 0,
+        "why": "A hospital is a place for medical care.",
+        "say": "A hospital is a place for medical care."
+      },
+      {
+        "q": "What is a shop?",
+        "opts": [
+          "A person who teaches",
+          "A place to buy things",
+          "A set of work clothes"
+        ],
+        "a": 1,
+        "why": "A shop is a place to buy things.",
+        "say": "A shop is a place to buy things."
+      },
+      {
+        "q": "What does HELP mean?",
+        "opts": [
+          "Make a noise",
+          "Take a photo",
+          "Make something easier for someone"
+        ],
+        "a": 2,
+        "why": "To help is to make something easier for someone.",
+        "say": "To help is to make something easier for someone."
+      },
+      {
+        "q": "What is a job?",
+        "opts": [
+          "Work a person does, usually for money",
+          "A kind of hat",
+          "A classroom instruction"
+        ],
+        "a": 0,
+        "why": "A job is work a person does, usually for money.",
+        "say": "A job is work a person does, usually for money."
+      },
+      {
+        "q": "What does WORK mean in “Mia works in a shop”?",
+        "opts": [
+          "Mia sleeps there.",
+          "Mia does her job there.",
+          "Mia lives there."
+        ],
+        "a": 1,
+        "why": "Mia works in a shop. She does her job there.",
+        "say": "Mia works in a shop. She does her job there."
+      }
+    ]
+  },
+  {
+    "title": "Final mixed practice",
+    "theory": "Four checks: negative → DON’T / DOESN’T + base verb; question → DO / DOES + subject + base verb; instruction → base verb / DON’T; possession → MY, YOUR, HIS, HER, ITS, OUR, THEIR or ’S / S’.",
+    "talk": "For each answer, name the rule. Then give one example of your own.",
+    "minutes": 6,
+    "items": [
+      {
+        "q": "My brother ___ work in a hospital.",
+        "opts": [
+          "doesn't",
+          "don't",
+          "doesn't works"
+        ],
+        "a": 0,
+        "why": "MY BROTHER = HE. DOESN’T + WORK.",
+        "say": "My brother doesn't work in a hospital."
+      },
+      {
+        "q": "___ your parents work on Saturdays?",
+        "opts": [
+          "Does",
+          "Are",
+          "Do"
+        ],
+        "a": 2,
+        "why": "YOUR PARENTS = THEY. DO + WORK.",
+        "say": "Do your parents work on Saturdays?"
+      },
+      {
+        "q": "Does she ___ a uniform?",
+        "opts": [
+          "has",
+          "have",
+          "haves"
+        ],
+        "a": 1,
+        "why": "DOES + HAVE.",
+        "say": "Does she have a uniform?"
+      },
+      {
+        "q": "Choose a prohibition.",
+        "opts": [
+          "Don’t run here.",
+          "Do you run here?",
+          "Run here."
+        ],
+        "a": 0,
+        "why": "DON’T + RUN gives a prohibition.",
+        "say": "Don’t run here."
+      },
+      {
+        "q": "Please ___ the window.",
+        "opts": [
+          "opens",
+          "opening",
+          "open"
+        ],
+        "a": 2,
+        "why": "PLEASE + base verb OPEN.",
+        "say": "Please open the window."
+      },
+      {
+        "q": "Ben has a hat. ___ hat is white.",
+        "opts": [
+          "Her",
+          "His",
+          "Their"
+        ],
+        "a": 1,
+        "why": "BEN = HE. HE → HIS.",
+        "say": "His hat is white."
+      },
+      {
+        "q": "Choose the phrase for the bag of one teacher.",
+        "opts": [
+          "the teachers bag",
+          "the teachers’ bag",
+          "the teacher’s bag"
+        ],
+        "a": 2,
+        "why": "One teacher: TEACHER + ’S.",
+        "say": "This is the teacher’s bag."
+      },
+      {
+        "q": "Fact: Mia does not work on Fridays. Does she work on Fridays?",
+        "opts": [
+          "Yes, she does.",
+          "No, she doesn’t.",
+          "No, she don’t."
+        ],
+        "a": 1,
+        "why": "The fact is negative. DOES SHE…? NO, SHE DOESN’T.",
+        "say": "No, she doesn’t. She does not work on Fridays."
+      }
+    ]
+  }
+];
+const key='cool_jobs_unit2_v1';
+const ids=SECTIONS.flatMap((s,i)=>s.items.map((_,j)=>i+'-'+j));
+let sec=0,idx=0,view='theory',saved={},attempts={},storage=true,speech=null;
+const el=id=>document.getElementById(id);
+const current=()=>SECTIONS[sec].items[idx];
+const id=()=>sec+'-'+idx;
+try{
+ const data=JSON.parse(localStorage.getItem(key)||'{}');
+ const valid=data && typeof data==='object' && !Array.isArray(data);
+ if(valid){
+  for(const k of ids)if(data[k]===true)saved[k]=true;
+  if(data.attempts && typeof data.attempts==='object')for(const k of ids){const n=data.attempts[k];const [i,j]=k.split('-').map(Number);if(Number.isInteger(n)&&n>=0&&n<SECTIONS[i].items[j].opts.length&&!saved[k])attempts[k]=n;}
+  const p=data.position;
+  if(p&&Number.isInteger(p.sec)&&Number.isInteger(p.idx)&&SECTIONS[p.sec]?.items[p.idx]&&['theory','quiz','summary'].includes(p.view)){
+   ({sec,idx,view}=p);
+  }
+ }
+}catch{}
+function persist(){
+ try{localStorage.setItem(key,JSON.stringify({...saved,position:{sec,idx,view},attempts}));storage=true}
+ catch{storage=false}
+}
+function stopSpeech(){speech=null;window.speechSynthesis?.cancel()}
+function speak(t){
+ const status=el('audio-status');
+ const unavailable=()=>{status.textContent='Audio is unavailable here. Read the text aloud together.'};
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){unavailable();return}
+ try{
+  stopSpeech();status.textContent='';
+  const u=new SpeechSynthesisUtterance(t.replace(/___/g,' blank '));
+  u.lang='en-US';u.rate=.82;u.onerror=()=>{if(speech===u)unavailable()};
+  speech=u;window.speechSynthesis.speak(u)
+ }catch{unavailable()}
+}
+const button=(action,label,disabled=false,extra='')=>`<button type="button" data-action="${action}" ${disabled?'disabled':''} ${extra}>${label}</button>`;
+function render(focus=false){
+ stopSpeech();persist();
+ const done=Object.keys(saved).length,s=SECTIONS[sec];
+ el('status').textContent=`${done} / ${ids.length} questions completed · Section ${sec+1} of ${SECTIONS.length}`;
+ const progress=el('progress');
+ progress.setAttribute('role','progressbar');progress.setAttribute('aria-label','Questions completed');
+ progress.setAttribute('aria-valuemax',ids.length);progress.setAttribute('aria-valuenow',done);
+ progress.firstElementChild.style.width=100*done/ids.length+'%';
+ el('nav').innerHTML=SECTIONS.map((s,i)=>`<button type="button" data-section="${i}" ${i===sec?'class="active" aria-current="step"':''}>${i+1}. ${s.title}</button>`).join('');
+ let panel;
+ if(view==='theory'){
+  panel=`<div class="tag">LESSON SLIDE · ${sec+1} / ${SECTIONS.length}</div>
+  <h2 tabindex="-1">${s.title}</h2><p class="small">Suggested time: ${s.minutes} minutes, including speaking. No timer.</p><div class="panel theory">${s.theory}</div>
+  <p>${s.talk}</p>
+  <div class="controls">${button('listen-rule','🔊 Listen to the rule')}${button('start',idx?'Continue practice →':'Start practice →',false,'class="active"')}${button('repeat-section','Practise this section again')}</div>`;
+ }else if(view==='summary'){
+  panel=`<h2 tabindex="-1">${done===ids.length?'Lesson complete!':'Lesson review'}</h2>
+  <p>You answered ${done} of ${ids.length} questions correctly. ${done===ids.length?'Choose any section above to review it or practise again.':'You can return to the first question you skipped or still need to correct.'}</p>
+  <div class="controls">${button('previous','← Last question')}${done<ids.length?button('unfinished','Go to first unfinished question →'):''}</div>`;
+ }else{
+  const q=current(),k=id(),finished=!!saved[k],st=attempts[k];
+  const offset=q.opts.length===2?0:(q.a-(sec+idx)%q.opts.length+q.opts.length)%q.opts.length;
+  const options=q.opts.map((_,n)=>{const i=(offset+n)%q.opts.length;
+   return `<button type="button" data-choice="${i}" class="${finished&&i===q.a?'correct':st===i?'wrong':''}" ${finished?'disabled':''}>${String.fromCharCode(65+n)}. ${q.opts[i]}</button>`;
+  }).join('');
+  panel=`<div class="tag">${s.title} · Question ${idx+1} of ${s.items.length}</div>
+  <h2 class="question" tabindex="-1">${q.q}</h2>
+  <div class="controls">${button('question','🔊 Read question &amp; answers')}${button('rule','📖 Review the rule')}</div><p>Choose the best answer.</p>
+  <div class="options">${options}</div>
+  <div id="feedback" role="status" class="${finished||st!==undefined?'feedback':''}">${finished?'✓ Correct! '+q.why+'<p><b>Say it aloud:</b> '+q.say+'</p>':st!==undefined?'Not quite. Try another answer or review the rule.':''}</div>
+  <div class="controls">${button('previous','← Previous',sec===0&&idx===0)}
+  ${button('next',idx===s.items.length-1?(sec===SECTIONS.length-1?'See result →':'Next section →'):'Next →')}
+  ${button('explanation','🔊 Listen to explanation',!finished)}
+  ${button('notebook','✏️ Optional notebook',false,'aria-expanded="false" aria-controls="notebook"')}
+  ${finished?button('retry','Try this question again'):''}</div>
+  <p id="notebook" hidden>Writing is optional. Say an example aloud, or write it in your notebook: ${s.talk}</p>`;
+ }
+ el('main').innerHTML=`<div class="panel">${panel}<p id="audio-status" role="status"></p><p class="small">${storage?'Progress saves in this browser.':'Progress cannot be saved in this browser. Keep this page open while practising.'}</p></div>`;
+ if(focus)el('main').querySelector('h2').focus();
+}
+function change(){render(true)}
+el('nav').addEventListener('click',e=>{
+ const b=e.target.closest('[data-section]');if(!b)return;
+ const next=Number(b.dataset.section);if(next!==sec){sec=next;idx=0}view='theory';change()
+});
+el('main').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.choice!==undefined){
+  if(view!=='quiz'||saved[id()])return;
+  const i=Number(b.dataset.choice);
+  if(i===current().a){saved[id()]=true;delete attempts[id()];render();el('main').querySelector('[data-action=next]').focus()}
+  else {attempts[id()]=i;persist();b.parentElement.querySelectorAll('button').forEach(o=>o.classList.toggle('wrong',o===b));const f=el('feedback');f.className='feedback';f.textContent='Not quite. Try another answer or review the rule.'}
+  return;
+ }
+ switch(b.dataset.action){
+ case 'repeat-section':for(let j=0;j<SECTIONS[sec].items.length;j++){delete saved[sec+'-'+j];delete attempts[sec+'-'+j]}idx=0;view='quiz';change();break;
+ case 'start':view='quiz';change();break;
+ case 'rule':view='theory';change();break;
+ case 'listen-rule':speak(SECTIONS[sec].theory);break;
+ case 'question':{const q=current();const options=[...el('main').querySelectorAll('[data-choice]')].map(o=>o.textContent);speak([q.q,...options].join('. '));break}
+ case 'explanation':speak(current().why);break;
+ case 'notebook':{const p=el('notebook');p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));break}
+ case 'retry':delete saved[id()];delete attempts[id()];change();break;
+ case 'previous':
+  if(view==='summary')view='quiz';
+  else if(idx>0)idx--;
+  else if(sec>0){sec--;idx=SECTIONS[sec].items.length-1}
+  change();break;
+ case 'next':
+  if(idx+1<SECTIONS[sec].items.length)idx++;
+  else if(sec+1<SECTIONS.length){sec++;idx=0;view='theory'}
+  else view='summary';
+  change();break;
+ case 'unfinished':{
+  const remaining=ids.find(k=>!saved[k]);if(remaining){[sec,idx]=remaining.split('-').map(Number);view='quiz';change()}break
+ }
+ }
+});
+render();
+</script>
+</body>
+</html>
