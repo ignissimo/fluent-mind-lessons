@@ -1,0 +1,649 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Event Email · Exam Practice</title><meta name="description" content="Reading, vocabulary and guided event-email writing based on the supplied class task."><style>:root{font-family:Arial,Verdana,sans-serif;color:#192c49;background:#f4f1e9}*{box-sizing:border-box}body{margin:0}header{background:#172d51;color:white;padding:18px 22px}header h1{font-size:25px;margin:0 0 6px}header p{margin:0;color:#e4ddc9}.wrap{max-width:980px;margin:auto;padding:18px}nav{display:flex;gap:8px;overflow:auto;padding:12px 0}nav button{white-space:nowrap}button{cursor:pointer;font-size:17px;border-radius:12px;border:2px solid #c9d1dd;padding:12px 16px;background:white;color:#172d51}button:hover{border-color:#466d9c}button.active{background:#23456d;color:white}button.correct{background:#e2f5e8;border-color:#4a9669}button.wrong{background:#fff0dc;border-color:#d59543}.panel{background:white;border-radius:18px;padding:22px;box-shadow:0 3px 14px #142b4512;margin:14px 0}.theory{background:#e9eff6;border-left:6px solid #416a9d;line-height:1.7;font-size:19px}.small{font-size:15px;color:#58667b}.question{font-size:24px;line-height:1.5;font-weight:650;margin:14px 0 20px}.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.options button{text-align:left;min-height:64px}.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.feedback{font-size:18px;line-height:1.55;padding:14px;border-radius:12px;background:#eef3f8;margin-top:14px}.hidden{display:none}.tag{font-size:15px;color:#506680}#progress{height:10px;background:#d9e0e8;border-radius:10px;overflow:hidden}#progress>div{height:100%;background:#477da0;transition:width .2s}footer{padding:24px;color:#536274;text-align:center}@media(max-width:600px){.options{grid-template-columns:1fr}.question{font-size:22px}.panel{padding:16px}}nav{flex-wrap:wrap;overflow:visible}nav button{white-space:normal}button:disabled{opacity:.55;cursor:default}button:focus-visible{outline:3px solid #416a9d;outline-offset:2px}.options{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:600px){.options{grid-template-columns:1fr}}[hidden]{display:none!important}.options button:disabled{opacity:1}textarea,input{font:inherit;width:100%;padding:12px;border:2px solid #c9d1dd;border-radius:10px;color:#192c49;background:white}textarea{min-height:95px;resize:vertical}label.field{display:block;font-size:18px;margin:16px 0 8px}.story{font-size:18px;line-height:1.6}.story p{margin:8px 0}.check{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:18px;line-height:1.5}.check input{width:22px;height:22px;flex-shrink:0}.missing{color:#973d17}summary{cursor:pointer;padding:10px;font-size:18px}.plan-summary{white-space:pre-wrap;overflow-wrap:anywhere}#email{min-height:320px}.wordbox{line-height:1.9;font-size:18px;overflow-wrap:anywhere}</style></head><body><header><h1>Event Email · Exam Practice</h1><p>Reading · Event vocabulary · Plan and write an email</p></header><div class="wrap"><div class="panel"><div id="status" class="small" aria-live="polite"></div><div id="progress"><div></div></div><nav id="nav" aria-label="Lesson sections"></nav></div><main id="main"></main><div class="panel" id="tools"></div></div><footer>No timer · Listen aloud · You can always correct an answer · Practice based on the supplied event-writing task · Not an official test</footer><script>
+const SECTIONS = [
+  {
+    "title": "Words for events",
+    "theory": "Use the sentence to understand each word. These 17 words come from the word box in your photo. You do not need every word in one email.",
+    "talk": "Say an event sentence with three words from the box.",
+    "minutes": 8,
+    "kind": "quiz",
+    "items": [
+      {
+        "q": "The audience watches the show. Who are the audience?",
+        "opts": [
+          "The people who watch",
+          "The people who sell tickets",
+          "The people on stage"
+        ],
+        "a": 0,
+        "why": "Audience means the people who watch a performance.",
+        "say": "Audience means the people who watch a performance."
+      },
+      {
+        "q": "A dance competition has judges and a winner. What is a competition?",
+        "opts": [
+          "A quiet meal",
+          "An event where people try to win",
+          "A place to sit"
+        ],
+        "a": 1,
+        "why": "In a competition, people try to win.",
+        "say": "In a competition, people try to win."
+      },
+      {
+        "q": "We drive to the event. How do we travel?",
+        "opts": [
+          "On foot",
+          "By bike",
+          "By car"
+        ],
+        "a": 2,
+        "why": "To drive means to control a car or another motor vehicle.",
+        "say": "To drive means to control a car or another motor vehicle."
+      },
+      {
+        "q": "The event is free. What does that mean?",
+        "opts": [
+          "You do not pay to enter.",
+          "Nobody can enter.",
+          "You must buy a ticket."
+        ],
+        "a": 0,
+        "why": "Free here means there is no entry charge.",
+        "say": "Free here means there is no entry charge."
+      },
+      {
+        "q": "The show is great. How does the writer feel about it?",
+        "opts": [
+          "It is terrible.",
+          "It is very good.",
+          "It is too small."
+        ],
+        "a": 1,
+        "why": "Great can mean very good.",
+        "say": "Great can mean very good."
+      },
+      {
+        "q": "There is a huge audience. How big is it?",
+        "opts": [
+          "Very small",
+          "Empty",
+          "Very large"
+        ],
+        "a": 2,
+        "why": "Huge means very large.",
+        "say": "Huge means very large."
+      },
+      {
+        "q": "Can I join your group? What does join mean here?",
+        "opts": [
+          "Become part of the group",
+          "Leave the group",
+          "Watch from far away"
+        ],
+        "a": 0,
+        "why": "To join is to become part of a group or activity.",
+        "say": "To join is to become part of a group or activity."
+      },
+      {
+        "q": "The musicians perform on stage. What do they do?",
+        "opts": [
+          "Buy their tickets",
+          "Play music for people",
+          "Sleep behind the stage"
+        ],
+        "a": 1,
+        "why": "To perform is to present music, acting or another skill to an audience.",
+        "say": "To perform is to present music, acting or another skill to an audience."
+      },
+      {
+        "q": "Sam is a football player. What does Sam do?",
+        "opts": [
+          "Sells footballs",
+          "Watches only",
+          "Plays football"
+        ],
+        "a": 2,
+        "why": "A player takes part in a sport or game.",
+        "say": "A player takes part in a sport or game."
+      },
+      {
+        "q": "The event is popular. What does this mean?",
+        "opts": [
+          "Many people like it.",
+          "Nobody knows about it.",
+          "It is always free."
+        ],
+        "a": 0,
+        "why": "Popular means liked by many people.",
+        "say": "Popular means liked by many people."
+      },
+      {
+        "q": "Nina is a professional musician. What does that tell us?",
+        "opts": [
+          "She never practises.",
+          "Music is her job.",
+          "She cannot play."
+        ],
+        "a": 1,
+        "why": "A professional musician plays music as a job.",
+        "say": "A professional musician plays music as a job."
+      },
+      {
+        "q": "The park is public. Who is it for?",
+        "opts": [
+          "Only one family",
+          "Only the performers",
+          "People in general"
+        ],
+        "a": 2,
+        "why": "Public means for people in general, not only a private group.",
+        "say": "Public means for people in general, not only a private group."
+      },
+      {
+        "q": "The runners take part in a race. What do they try to do?",
+        "opts": [
+          "Finish faster than the others",
+          "Sing on stage",
+          "Draw a picture"
+        ],
+        "a": 0,
+        "why": "A race is a competition in speed.",
+        "say": "A race is a competition in speed."
+      },
+      {
+        "q": "The event is successful: it meets its goals. What does successful mean?",
+        "opts": [
+          "Very noisy",
+          "It achieves what it aims to do",
+          "It never takes place"
+        ],
+        "a": 1,
+        "why": "Successful means achieving a goal or a good result.",
+        "say": "Successful means achieving a goal or a good result."
+      },
+      {
+        "q": "I take part in the dance competition. What does this mean?",
+        "opts": [
+          "I only watch it.",
+          "I cancel it.",
+          "I participate in it."
+        ],
+        "a": 2,
+        "why": "Take part in means participate in an activity.",
+        "say": "Take part in means participate in an activity."
+      },
+      {
+        "q": "This is an unusual event. What does unusual mean?",
+        "opts": [
+          "Not ordinary or common",
+          "Exactly like every other event",
+          "Always expensive"
+        ],
+        "a": 0,
+        "why": "Unusual means different from what is common or expected.",
+        "say": "Unusual means different from what is common or expected."
+      },
+      {
+        "q": "This singer is well-known. What does that mean?",
+        "opts": [
+          "Nobody recognises her.",
+          "Many people know who she is.",
+          "She is always successful."
+        ],
+        "a": 1,
+        "why": "Well-known means known by many people.",
+        "say": "Well-known means known by many people."
+      }
+    ]
+  },
+  {
+    "title": "Read an email",
+    "theory": "Read the email. Find evidence for each answer in the text. Answer the two open questions in your own sentences; your teacher checks them.",
+    "talk": "After choosing, answer the question aloud in a complete sentence.",
+    "minutes": 8,
+    "kind": "quiz",
+    "items": [
+      {
+        "q": "Where does the music day take place?",
+        "opts": [
+          "In a school classroom",
+          "In the public park",
+          "In a private house"
+        ],
+        "a": 1,
+        "why": "It takes place in the public park.",
+        "say": "It takes place in the public park."
+      },
+      {
+        "q": "When does the event take place?",
+        "opts": [
+          "Every Sunday",
+          "On the last day of June",
+          "On the first Saturday of June"
+        ],
+        "a": 2,
+        "why": "It takes place on the first Saturday of June.",
+        "say": "It takes place on the first Saturday of June."
+      },
+      {
+        "q": "Who does Noa usually go with?",
+        "opts": [
+          "Her sister and parents",
+          "Only her classmates",
+          "Only her music teacher"
+        ],
+        "a": 0,
+        "why": "Noa usually goes with her sister and parents.",
+        "say": "Noa usually goes with her sister and parents."
+      },
+      {
+        "q": "Why does the family not buy tickets?",
+        "opts": [
+          "The tickets are sold out.",
+          "The event is free.",
+          "They do not like the show."
+        ],
+        "a": 1,
+        "why": "The event is free, so the family does not buy tickets.",
+        "say": "The event is free, so the family does not buy tickets."
+      },
+      {
+        "q": "Does Noa’s sister perform at this event?",
+        "opts": [
+          "Yes, she does.",
+          "She does not go to the event.",
+          "No, she does not."
+        ],
+        "a": 2,
+        "why": "She plays the guitar, but she does not perform at this event.",
+        "say": "She plays the guitar, but she does not perform at this event."
+      },
+      {
+        "q": "What does Noa sometimes take part in?",
+        "opts": [
+          "A dance competition",
+          "A running race",
+          "A football game"
+        ],
+        "a": 0,
+        "why": "Noa sometimes takes part in the dance competition.",
+        "say": "Noa sometimes takes part in the dance competition."
+      },
+      {
+        "q": "Do Noa’s parents join the dance competition?",
+        "opts": [
+          "Yes, they do.",
+          "No, they do not.",
+          "The text does not say."
+        ],
+        "a": 1,
+        "why": "Her parents watch and clap. They do not join.",
+        "say": "Her parents watch and clap. They do not join."
+      },
+      {
+        "q": "How does Noa feel at the end?",
+        "opts": [
+          "Angry",
+          "Afraid",
+          "Happy"
+        ],
+        "a": 2,
+        "why": "Noa feels happy at the end.",
+        "say": "Noa feels happy at the end."
+      }
+    ]
+  },
+  {
+    "title": "Build useful sentences",
+    "theory": "Use Present Simple for what you usually do: I go. She goes. I do not go. I like it BECAUSE… I go WITH… It takes place IN a park ON Saturday.",
+    "talk": "Say each corrected sentence. Change one detail to make it about your event.",
+    "minutes": 6,
+    "kind": "quiz",
+    "items": [
+      {
+        "q": "I usually ___ to the event with my family.",
+        "opts": [
+          "go",
+          "goes",
+          "going"
+        ],
+        "a": 0,
+        "why": "I usually GO to the event with my family.",
+        "say": "I usually GO to the event with my family."
+      },
+      {
+        "q": "My sister usually ___ with us.",
+        "opts": [
+          "go",
+          "goes",
+          "going"
+        ],
+        "a": 1,
+        "why": "My sister = she. She GOES with us.",
+        "say": "My sister = she. She GOES with us."
+      },
+      {
+        "q": "Choose the natural sentence.",
+        "opts": [
+          "I like it because there are a lot food.",
+          "I like it because there is many food.",
+          "I like it because there is a lot of food."
+        ],
+        "a": 2,
+        "why": "There is A LOT OF food. Food is uncountable here.",
+        "say": "There is A LOT OF food. Food is uncountable here."
+      },
+      {
+        "q": "Who do you go ___?",
+        "opts": [
+          "with",
+          "at",
+          "on"
+        ],
+        "a": 0,
+        "why": "Who do you go WITH? I go WITH my family.",
+        "say": "Who do you go WITH? I go WITH my family."
+      },
+      {
+        "q": "The event usually takes place ___ a park.",
+        "opts": [
+          "on",
+          "in",
+          "to"
+        ],
+        "a": 1,
+        "why": "It takes place IN a park.",
+        "say": "It takes place IN a park."
+      },
+      {
+        "q": "The event takes place ___ Saturday.",
+        "opts": [
+          "in",
+          "at",
+          "on"
+        ],
+        "a": 2,
+        "why": "Use ON with a day: ON Saturday.",
+        "say": "Use ON with a day: ON Saturday."
+      },
+      {
+        "q": "What do you ___ there?",
+        "opts": [
+          "do",
+          "does",
+          "doing"
+        ],
+        "a": 0,
+        "why": "What DO you DO there? I watch the show.",
+        "say": "What DO you DO there? I watch the show."
+      },
+      {
+        "q": "How do you ___ about the event?",
+        "opts": [
+          "feels",
+          "feel",
+          "feeling"
+        ],
+        "a": 1,
+        "why": "How do you FEEL? I feel happy.",
+        "say": "How do you FEEL? I feel happy."
+      },
+      {
+        "q": "My brother ___ take part in the race.",
+        "opts": [
+          "don’t",
+          "doesn’t",
+          "isn’t"
+        ],
+        "a": 1,
+        "why": "My brother DOESN’T TAKE part in the race.",
+        "say": "My brother DOESN’T TAKE part in the race."
+      },
+      {
+        "q": "Choose the complete sentence.",
+        "opts": [
+          "Because music.",
+          "I like because it.",
+          "I like it because I love music."
+        ],
+        "a": 2,
+        "why": "I like it BECAUSE I love music.",
+        "say": "I like it BECAUSE I love music."
+      }
+    ]
+  },
+  {
+    "title": "Email: what goes where?",
+    "theory": "Begin with a greeting. Say what your email is about. Include the six event details. End with a friendly closing and your name. The example is a model, not a text to copy.",
+    "talk": "Say a greeting, an opening sentence and a closing for your own email.",
+    "minutes": 4,
+    "kind": "quiz",
+    "items": [
+      {
+        "q": "Which is a suitable greeting to a friend?",
+        "opts": [
+          "Hi Alex,",
+          "Because I like it.",
+          "From the park."
+        ],
+        "a": 0,
+        "why": "A friendly email can start with HI + name.",
+        "say": "A friendly email can start with HI + name."
+      },
+      {
+        "q": "Which opening explains the purpose of the email?",
+        "opts": [
+          "Happy at the end.",
+          "I want to tell you about an event I usually go to.",
+          "In the park with my brother."
+        ],
+        "a": 1,
+        "why": "This opening introduces the event email.",
+        "say": "This opening introduces the event email."
+      },
+      {
+        "q": "Which sentence explains WHY you like the event?",
+        "opts": [
+          "It takes place in a park.",
+          "I go with my family.",
+          "I like it because I meet my friends."
+        ],
+        "a": 2,
+        "why": "BECAUSE gives a reason.",
+        "say": "BECAUSE gives a reason."
+      },
+      {
+        "q": "Which sentence tells the reader WHO you go with?",
+        "opts": [
+          "I go with my cousin.",
+          "The event is popular.",
+          "I feel excited."
+        ],
+        "a": 0,
+        "why": "WITH MY COUSIN tells the reader who comes with you.",
+        "say": "WITH MY COUSIN tells the reader who comes with you."
+      },
+      {
+        "q": "Which pair gives an activity AND a feeling?",
+        "opts": [
+          "It is in a park. It is free.",
+          "I watch the race. I feel excited.",
+          "Hi Alex. Write soon."
+        ],
+        "a": 1,
+        "why": "WATCH THE RACE is an activity. FEEL EXCITED is a feeling.",
+        "say": "WATCH THE RACE is an activity. FEEL EXCITED is a feeling."
+      },
+      {
+        "q": "Which ending fits an email to a friend?",
+        "opts": [
+          "At the event.",
+          "Because it is fun.",
+          "Write soon, then your name."
+        ],
+        "a": 2,
+        "why": "End with a friendly closing and your name.",
+        "say": "End with a friendly closing and your name."
+      }
+    ]
+  },
+  {
+    "title": "Plan your event",
+    "theory": "Use the same six points as the photographed task. Short notes are enough here. Choose a wedding, a concert, a sports day, a race or another event you know.",
+    "talk": "Say your ideas aloud, then make notes. Keep the details consistent.",
+    "minutes": 5,
+    "kind": "plan",
+    "items": []
+  },
+  {
+    "title": "Write your email",
+    "theory": "Write to a friend about an event you usually go to. Use your own plan and Present Simple. Include all six points, a greeting, a closing and your name.",
+    "talk": "A practice target is 6–8 content sentences. This is not a stated school word limit. Use words from the box only where they fit.",
+    "minutes": 11,
+    "kind": "write",
+    "items": []
+  },
+  {
+    "title": "Check and finish",
+    "theory": "Read your email aloud. Check meaning, grammar and punctuation together. Ticking a box records a human check; the page does not automatically grade your writing.",
+    "talk": "Your teacher checks the open answers and your email. Edit, then check again.",
+    "minutes": 3,
+    "kind": "review",
+    "items": []
+  }
+];
+const WORDS = ["audience", "competition", "drive", "free", "great", "huge", "join", "perform", "player", "popular", "professional", "public", "race", "successful", "take part in", "unusual", "well-known"];
+const READING = ["Hi Alex,", "I want to tell you about our town music day. It takes place in the public park on the first Saturday of June. I usually go with my sister and our parents.", "The event is free, so we do not buy tickets. Local students and professional musicians perform on a small stage. A huge audience watches them. My sister plays the guitar, but she does not perform at this event. She enjoys listening to the music.", "We usually watch the show, eat sandwiches and talk to friends. There is also a short dance competition. I sometimes take part in it. My parents do not join the competition; they watch and clap.", "I like this event because I love music and I meet my friends. I feel excited before the show and happy at the end.", "Write soon,", "Noa"];
+const key='event_email_exam_v1';
+const PLAN=['Type of event','Why you like it','Who you go with','Where it usually takes place','What you do there','How you feel about it'];
+const CHECKS=['The email names the event.','The email explains why you like it.','The email says who you go with.','The email says where it usually takes place.','The email says what you do there.','The email explains how you feel.','The email has a greeting, a closing and a name.','Together we check full sentences, Present Simple, punctuation and both open reading answers.'];
+const OPEN=['What does Noa usually do at the event? Name two activities.','Why does Noa like the event? Give two reasons from the email.'];
+const ids=SECTIONS.flatMap((s,i)=>s.items.map((_,j)=>i+'-'+j));
+let sec=0,idx=0,view='theory',saved={},attempts={},storage=true,speech=null;
+let writing={plan:Array(6).fill(''),reading:Array(2).fill(''),email:'',checks:Array(8).fill(false),finished:false};
+const el=id=>document.getElementById(id);
+const current=()=>SECTIONS[sec].items[idx];
+const id=()=>sec+'-'+idx;
+const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+function cleanStrings(x,n){return Array.from({length:n},(_,i)=>typeof x?.[i]==='string'?x[i]:'')}
+try{
+ const data=JSON.parse(localStorage.getItem(key)||'{}');
+ if(record(data)){
+  for(const k of ids)if(data[k]===true)saved[k]=true;
+  if(record(data.attempts))for(const k of ids){const n=data.attempts[k];const [i,j]=k.split('-').map(Number);if(Number.isInteger(n)&&n>=0&&n<SECTIONS[i].items[j].opts.length&&!saved[k])attempts[k]=n;}
+  writing.plan=cleanStrings(data.plan,6);writing.reading=cleanStrings(data.reading,2);
+  writing.email=typeof data.email==='string'?data.email:'';
+  writing.checks=Array.from({length:8},(_,i)=>data.checks?.[i]===true);
+  writing.finished=data.finished===true;
+  const p=data.position;
+  if(record(p)&&Number.isInteger(p.sec)&&SECTIONS[p.sec]&&Number.isInteger(p.idx)&&p.idx>=0&&
+    (SECTIONS[p.sec].kind!=='quiz'?p.idx===0:p.idx<SECTIONS[p.sec].items.length)&&['theory','quiz'].includes(p.view)){
+    ({sec,idx,view}=p);
+  }
+ }
+}catch{}
+const filled=x=>x.trim().length>0;
+function ready(){return ids.every(k=>saved[k])&&writing.plan.every(filled)&&writing.reading.every(filled)&&filled(writing.email)&&writing.checks.every(Boolean)}
+if(!ready())writing.finished=false;
+function updateStatus(){const done=ids.filter(k=>saved[k]).length;el('status').textContent=done+' / '+ids.length+' practice answers solved · '+writing.plan.filter(filled).length+'/6 plan notes · '+(writing.finished?'Writing reviewed':'Writing to review');}
+function persist(){
+ updateStatus();
+ try{localStorage.setItem(key,JSON.stringify({...saved,position:{sec,idx,view},attempts,...writing}));storage=true}catch{storage=false}
+ const status=el('save-status');if(status)status.textContent=storage?'Progress and drafts save in this browser.':'Saving is unavailable. Keep this page open and download your work.';
+}
+function invalidate(){writing.checks.fill(false);writing.finished=false}
+function stopSpeech(){speech=null;window.speechSynthesis?.cancel()}
+function speak(text){
+ const status=el('audio-status'),fail=()=>{status.textContent='Audio is unavailable here. Please read the text aloud together.'};
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){fail();return}
+ try{stopSpeech();status.textContent='';let u=new SpeechSynthesisUtterance(text.replace(/___/g,' blank '));u.lang='en-US';u.rate=.82;u.onerror=()=>{if(speech===u)fail()};speech=u;window.speechSynthesis.speak(u)}catch{fail()}
+}
+function button(action,label,disabled=false,extra=''){return '<button type="button" data-action="'+action+'" '+(disabled?'disabled':'')+' '+extra+'>'+label+'</button>'}
+function wordBox(){return '<details><summary>Event word box · 17 words from the photo</summary><p class="wordbox">'+WORDS.join(' · ')+'</p><p class="small">This is the supplied word box. The full Unit 2 vocabulary list on page 50 is not available.</p></details>'}
+function story(){return '<details open><summary>Reading email · original practice text</summary><div class="story">'+READING.map(p=>'<p>'+p+'</p>').join('')+'</div>'+button('read-text','🔊 Listen to the email')+'</details>'}
+function openReading(){return '<div class="panel"><h3>Two written reading answers</h3>'+OPEN.map((p,i)=>'<label class="field" for="reading-'+i+'">'+p+'</label><textarea id="reading-'+i+'" data-writing="reading" data-index="'+i+'"></textarea>').join('')+'<p class="small">Write full sentences. Your teacher checks these answers; they are saved, not automatically marked.</p></div>'}
+function nav(i){if(!Number.isInteger(i)||!SECTIONS[i])return;if(i!==sec){sec=i;idx=0}view='theory';render(true)}
+function render(focus=false){
+ stopSpeech();
+ const s=SECTIONS[sec],done=ids.filter(k=>saved[k]).length;
+ updateStatus();
+ const p=el('progress');p.setAttribute('role','progressbar');p.setAttribute('aria-label','Practice choices solved; writing reviewed separately');p.setAttribute('aria-valuemin','0');p.setAttribute('aria-valuemax',ids.length);p.setAttribute('aria-valuenow',done);p.firstElementChild.style.width=100*done/ids.length+'%';
+ el('nav').innerHTML=SECTIONS.map((s,i)=>'<button type="button" data-section="'+i+'" '+(i===sec?'class="active" aria-current="step"':'')+'>'+(i+1)+'. '+s.title+'</button>').join('');
+ let panel='';
+ if(s.kind==='plan'){
+  panel='<h2 tabindex="-1">Plan your event</h2><p>'+s.theory+'</p>'+wordBox()+PLAN.map((label,i)=>'<label class="field" for="plan-'+i+'">'+(i+1)+'. '+label+'</label><textarea id="plan-'+i+'" data-writing="plan" data-index="'+i+'"></textarea>').join('')+'<p class="small">These six notes are the plan, not the final email.</p><div class="controls">'+button('next-stage','Write my email →')+'</div>';
+ }else if(s.kind==='write'){
+  panel='<h2 tabindex="-1">Write your email</h2><p>'+s.theory+'</p><p class="small">'+s.talk+'</p><details open><summary>My event plan</summary><div id="plan-summary" class="plan-summary"></div></details>'+wordBox()+'<details><summary>Sentence starters · use only what helps</summary><p class="story">Hi …,<br>I want to tell you about …<br>I usually go with …<br>It usually takes place …<br>I like it because …<br>At the event, I …<br>I feel …<br>Write soon,<br>…</p></details><label class="field" for="email">My email to a friend</label><textarea id="email" data-writing="email" spellcheck="true"></textarea><p id="word-count" class="small"></p><div class="controls">'+button('read-draft','🔊 Read my draft')+button('next-stage','Check my writing →')+'</div>';
+ }else if(s.kind==='review'){
+  panel='<h2 tabindex="-1">Check your writing together</h2><p>'+s.theory+'</p><details open><summary>My email</summary><div id="draft-preview" class="story plan-summary"></div></details>'+CHECKS.map((c,i)=>'<label class="check"><input type="checkbox" data-check="'+i+'" '+(writing.checks[i]?'checked':'')+'><span>'+c+'</span></label>').join('')+'<p class="small">Editing your plan, reading answers or email clears these review marks. Corrections are part of practice.</p><div class="controls">'+button('finish','Finish preparation')+button('edit-email','Edit my email')+'</div><p id="review-status" role="status"></p>';
+ }else if(view==='theory'){
+  panel='<h2 tabindex="-1">'+s.title+'</h2><p class="small">Suggested time: '+s.minutes+' minutes, including speaking.</p><div class="panel theory">'+s.theory+'</div><p>'+s.talk+'</p>'+(sec===0?wordBox():'')+'<div class="controls">'+button('listen-rule','🔊 Listen to the rule')+button('start',idx?'Continue practice →':'Start practice →')+button('repeat-section','Practise this section again')+'</div>';
+ }else{
+  const q=current(),k=id(),done=!!saved[k],wrong=attempts[k];
+  const offset=(q.a-(sec+idx)%q.opts.length+q.opts.length)%q.opts.length;
+  panel='<div class="tag">'+s.title+' · Question '+(idx+1)+' of '+s.items.length+'</div><h2 class="question" tabindex="-1">'+q.q+'</h2>'+(sec===1?story():'')+'<div class="controls">'+button('question','🔊 Read question &amp; answers')+button('rule','📖 Review the rule')+'</div><p>Choose the best answer.</p><div class="options">'+q.opts.map((_,n)=>{const i=(offset+n)%q.opts.length;return '<button type="button" data-choice="'+i+'" class="'+(done&&i===q.a?'correct':wrong===i?'wrong':'')+'" '+(done?'disabled':'')+'>'+q.opts[i]+'</button>'}).join('')+'</div><div id="feedback" role="status" class="'+(done||wrong!==undefined?'feedback':'')+'">'+(done?'✓ Correct! '+q.why:wrong!==undefined?'Not quite. Try another answer or review the rule.':'')+'</div><div class="controls">'+button('previous','← Previous',sec===0&&idx===0)+button('next',idx===s.items.length-1?'Next section →':'Next →')+button('explanation','🔊 Listen to explanation',!done)+(done?button('retry','Try this question again'):'')+'</div>'+(sec===1?openReading():'');
+ }
+ el('main').innerHTML='<div class="panel">'+panel+'<p id="audio-status" role="status"></p></div>';
+ el('tools').innerHTML=button('export','Download my work · TXT')+'<p id="save-status" role="status" class="small"></p>';
+ writing.plan.forEach((text,i)=>{if(el('plan-'+i))el('plan-'+i).value=text});
+ writing.reading.forEach((text,i)=>{if(el('reading-'+i))el('reading-'+i).value=text});
+ if(el('email'))el('email').value=writing.email;
+ if(el('plan-summary'))el('plan-summary').textContent=PLAN.map((p,i)=>p+': '+(writing.plan[i]||'…')).join('\n');
+ if(el('draft-preview'))el('draft-preview').textContent=writing.email||'Your email draft is empty.';
+ wordCount();reviewStatus();persist();
+ if(focus)el('main').querySelector('h2').focus();
+}
+function wordCount(){if(el('word-count'))el('word-count').textContent=(writing.email.trim()?writing.email.trim().split(/\s+/).length:0)+' words · Practice counter only, not an exam word limit or grammar check.'}
+function reviewStatus(){
+ if(!el('review-status'))return;
+ const missing=[];
+ const n=ids.filter(k=>!saved[k]).length;if(n)missing.push(n+' unfinished practice questions');
+ if(writing.reading.some(x=>!filled(x)))missing.push('both full-sentence reading answers');
+ if(writing.plan.some(x=>!filled(x)))missing.push('all six plan notes');
+ if(!filled(writing.email))missing.push('your email draft');
+ if(!writing.checks.every(Boolean))missing.push('all eight human review checks');
+ el('review-status').textContent=writing.finished&&ready()?'Preparation complete. Your teacher confirms the writing checks.':missing.length?'Still needed: '+missing.join('; ')+'.':'Ready for the final confirmation. Click Finish preparation.';
+}
+function exportWork(){
+ const report=['EVENT EMAIL EXAM PRACTICE','Practice choices: '+ids.filter(k=>saved[k]).length+'/'+ids.length,'Preparation confirmed: '+(writing.finished?'yes':'no'),'','READING ANSWERS',...OPEN.map((p,i)=>p+'\n'+writing.reading[i]),'','EVENT PLAN',...PLAN.map((p,i)=>p+': '+writing.plan[i]),'','EMAIL DRAFT',writing.email,'','HUMAN REVIEW',...CHECKS.map((c,i)=>(writing.checks[i]?'[x] ':'[ ] ')+c),'','PRACTICE ANSWERS',...SECTIONS.slice(0,4).flatMap((s,i)=>s.items.map((q,j)=>s.title+' — '+q.q+'\n'+(saved[i+'-'+j]?'Solved: '+q.opts[q.a]:attempts[i+'-'+j]!==undefined?'Last attempt (needs correction): '+q.opts[attempts[i+'-'+j]]:'Unanswered')))].join('\n');
+ const blob=new Blob([report],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='my-event-email-practice.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+el('nav').addEventListener('click',e=>{const b=e.target.closest('[data-section]');if(b)nav(Number(b.dataset.section))});
+el('main').addEventListener('input',e=>{
+ const t=e.target;if(!t.dataset.writing)return;
+ if(t.dataset.writing==='email')writing.email=t.value;else writing[t.dataset.writing][Number(t.dataset.index)]=t.value;
+ invalidate();wordCount();persist();
+});
+el('main').addEventListener('change',e=>{if(e.target.dataset.check===undefined)return;writing.checks[Number(e.target.dataset.check)]=e.target.checked;writing.finished=false;persist();reviewStatus()});
+function action(name){
+ switch(name){
+ case 'export':exportWork();return;
+ case 'start':view='quiz';break;
+ case 'rule':view='theory';break;
+ case 'repeat-section':for(let j=0;j<SECTIONS[sec].items.length;j++){delete saved[sec+'-'+j];delete attempts[sec+'-'+j]}writing.finished=false;idx=0;view='quiz';break;
+ case 'retry':delete saved[id()];delete attempts[id()];writing.finished=false;break;
+ case 'listen-rule':speak(SECTIONS[sec].theory);return;
+ case 'question':speak(current().q+'. '+[...el('main').querySelectorAll('[data-choice]')].map(b=>b.textContent).join('. '));return;
+ case 'explanation':speak(current().why);return;
+ case 'read-text':speak(READING.join('. '));return;
+ case 'read-draft':speak(writing.email||'Write your email first.');return;
+ case 'previous':if(idx>0)idx--;else if(sec>0){sec--;idx=SECTIONS[sec].items.length-1}view='quiz';break;
+ case 'next':if(idx+1<SECTIONS[sec].items.length)idx++;else{sec++;idx=0;view='theory'}break;
+ case 'next-stage':sec++;idx=0;view='theory';break;
+ case 'edit-email':nav(5);return;
+ case 'finish':writing.finished=ready();persist();reviewStatus();return;
+ }
+ render(true);
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.action){action(b.dataset.action);return}
+ if(b.dataset.choice!==undefined){
+  if(saved[id()])return;
+  const i=Number(b.dataset.choice);
+  if(i===current().a){saved[id()]=true;delete attempts[id()];render();el('main').querySelector('[data-action=next]').focus()}
+  else{attempts[id()]=i;writing.finished=false;persist();b.parentElement.querySelectorAll('button').forEach(o=>o.classList.toggle('wrong',o===b));const f=el('feedback');f.className='feedback';f.textContent='Not quite. Try another answer or review the rule.'}
+ }
+});
+render();
+</script></body></html>
