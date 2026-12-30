@@ -45,6 +45,6 @@ if(r.ok&&firing){const field=document.querySelector('.ls-field');if(field){field
 if(r.ok&&['speak','continue'].includes(action)&&!L.done(s().lostSignal))document.querySelector('.ls-field')?.scrollIntoView({block:'start',behavior:root.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});feedback=r.message||'';const node=document.querySelector('#lsFeedback');if(node)node.innerHTML=feedback?line(feedback):'';return true;}
 document.addEventListener('pointermove',e=>{if(s().stage!==6)return;const field=e.target.closest?.('.ls-field.combat-field');if(!field)return;const r=field.getBoundingClientRect();aim={x:Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)),y:Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))};field.style.setProperty('--aim-x',aim.x+'%');field.style.setProperty('--aim-y',aim.y+'%');});
 // Keyboard reload is the same validated action as the visible button.
-document.addEventListener('keydown',e=>{if(s().stage!==6||e.repeat||e.key.toLowerCase()!=='r'||e.target.closest('input,textarea,select,dialog'))return;const b=document.querySelector('[data-lost="reload"]');if(b){e.preventDefault();b.click();}});
+document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||s().stage!==6||e.repeat||e.key.toLowerCase()!=='r'||e.target.closest('input,textarea,select,dialog'))return;const b=document.querySelector('[data-lost="reload"]');if(b){e.preventDefault();b.click();}});
 return{render,handleClick,reset};}
 root.GreyLostUI={create};})(typeof window!=='undefined'?window:globalThis);
