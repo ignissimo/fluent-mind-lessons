@@ -20,3 +20,17 @@ test('Continue explains missing portrait instead of silently disabling the form'
 test('equipment is selection only and continues without written answers or a quiz',()=>{const {d,dom}=boot();start(d,'No Writing');d.querySelector('#playerCall').value='Fox';click(d,'[data-setup-hero="hero2"]');click(d,'#newPlayer');click(d,'[data-recruit-start]');for(const id of ['sage','echo','nova']){click(d,'[data-candidate="'+id+'"]');}click(d,'[data-weapon="rifle"]');click(d,'[data-extra="flashlight"]');click(d,'[data-extra="ammo"]');assert.equal(d.querySelectorAll('#stage input,#stage textarea,#stage .quiz,[data-check],[data-notebook]').length,0);assert.equal(d.querySelector('#next').disabled,false);click(d,'#next');assert.equal(d.querySelector('#stage h2').textContent,'Radio desk');assert(d.querySelector('[data-read-order]'));dom.window.close();});
 
 test('squad briefing is separate, choices advance immediately and partial recruitment resumes',()=>{let x=boot();start(x.d,'Pages QA');x.d.querySelector('#playerCall').value='Fox';click(x.d,'[data-setup-hero="hero2"]');click(x.d,'#newPlayer');assert.match(x.d.querySelector('.team-intro').textContent,/Build your squad/);assert.match(x.d.querySelector('.team-intro').textContent,/Then meet your squad at the gate/);assert.equal(x.d.querySelectorAll('[data-candidate]').length,0);click(x.d,'[data-recruit-start]');assert.equal(x.d.querySelector('.team-intro'),null);click(x.d,'[data-candidate="vale"]');assert.equal(x.d.querySelector('.recruit-page').dataset.recruitRole,'scout');const key=Object.keys(x.w.localStorage).find(k=>k.startsWith('greyhaven:player:v1:'));const saved=JSON.parse(x.w.localStorage.getItem(key)).state;x.dom.window.close();x=boot(saved);click(x.d,'#players');click(x.d,'[data-open-player]');assert.equal(x.d.querySelector('.recruit-page').dataset.recruitRole,'scout');assert.match(x.d.querySelector('#squad').textContent,/VALE/);click(x.d,'[data-candidate="rook"]');assert.equal(x.d.querySelector('.recruit-page').dataset.recruitRole,'engineer');click(x.d,'[data-candidate="bolt"]');assert.equal(x.d.querySelector('#stage h2').textContent,'Choose equipment');x.dom.window.close();});
+test('SAGE and PULSE recruitment lines explain their different medic skills and have offline audio',()=>{
+ const x=boot();start(x.d,'Wording check');x.d.querySelector('#playerCall').value='Test';click(x.d,'[data-setup-hero="hero1"]');click(x.d,'#newPlayer');click(x.d,'[data-recruit-start]');
+ const cards=[...x.d.querySelectorAll('.recruit-page article')];
+ const sage=cards.find(c=>c.textContent.includes('SAGE')),pulse=cards.find(c=>c.textContent.includes('PULSE')),vale=cards.find(c=>c.textContent.includes('VALE'));
+ assert.match(vale.textContent,/I am good at healing\./);assert.match(vale.textContent,/I listen to my team\./);
+ assert.match(sage.textContent,/I can help if someone is hurt\./);assert.match(sage.textContent,/I stay calm\./);
+ assert.match(pulse.textContent,/I know a lot about medicines\./);assert.match(pulse.textContent,/I work fast\./);
+ x.w.eval(fs.readFileSync(path.join(root,'audio-manifest.js'),'utf8'));x.w.eval(fs.readFileSync(path.join(root,'dictionary.js'),'utf8'));
+ for(const phrase of ['I can help if someone is hurt.','I know a lot about medicines.','I am good at healing.']){
+  const file=x.w.GreyAudioFiles[phrase.toLowerCase()];assert.ok(file);assert.ok(fs.existsSync(path.join(root,file)));
+  for(const word of phrase.toLowerCase().match(/[a-z]+/g))assert.ok(x.w.GreyDictionary[word]?.ipa,word);
+ }
+ x.dom.window.close();
+});
