@@ -55,3 +55,13 @@ Object.assign(window.GreyData.translations,{cable:'кабель',stuck:'закл
 
 // Keep event speech in the source corpus for future offline-audio rebuilds.
 window.GreyData.squadEventText=["The radio is still silent. Check the cable. Try again.", "The radio is working. We can contact the gate.", "Check the cable.", "Wait! There is a device on the lock. Read the symbol order.", "Wait. I need to check the medicine. Ask me to help again.", "The radio is still silent. Check the cable. Connect it again.", "The lock is stuck. Check it. Ask me to open it again."];
+
+window.GreyData.items.find(i=>i.id==='bandage').name='Extra bandages';
+window.GreyData.items.push(
+{id:'painkillers',name:'Painkillers',type:'kit',lines:['I have medicine for pain.']},
+{id:'antiseptic',name:'Antiseptic',type:'kit',lines:['I can clean a small cut.']},
+{id:'binoculars',name:'Binoculars',type:'kit',lines:['I can see far away.']},
+{id:'extra_tools',name:'Extra tools',type:'kit',image:'toolkit',lines:['I have extra tools for repairs.']},
+{id:'spare_parts',name:'Spare parts',type:'kit',lines:['I have spare parts for machines.']},
+{id:'electrical_tape',name:'Electrical tape',type:'kit',lines:['I can cover a damaged wire.']});
+Object.assign(window.GreyData.translations,{painkillers:'обезболивающее',antiseptic:'антисептик',binoculars:'бинокль',bandages:'бинты',tools:'инструменты',repairs:'ремонт',parts:'детали',electrical:'электроизоляционный',tape:'лента / изолента',pain:'боль',cut:'порез',wire:'провод'});

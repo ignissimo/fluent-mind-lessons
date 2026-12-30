@@ -22,6 +22,12 @@
  {id:'generator',loc:'depot',name:'Generator room',x:82,y:36,w:18,h:37,description:'Two power units: amber and grey. Read the label at the workbench.',result:'The power unit is ready to move.'}
  ],
  items:{
+ painkillers:{name:'painkillers',phrase:'some painkillers',image:'painkillers',slot:'painkillers',roles:['medic'],benefit:'Medicine for pain.'},
+ antiseptic:{name:'antiseptic',phrase:'some antiseptic',image:'antiseptic',slot:'antiseptic',roles:['medic'],benefit:'For a small cut.'},
+ binoculars:{name:'binoculars',phrase:'some binoculars',image:'binoculars',slot:'binoculars',roles:['scout'],benefit:'See far away.'},
+ extra_tools:{name:'extra tools',phrase:'some extra tools',image:'toolkit',slot:'extra_tools',roles:['engineer'],benefit:'For a stuck lock.'},
+ spare_parts:{name:'spare parts',phrase:'some spare parts',image:'spare_parts',slot:'spare_parts',roles:['engineer'],benefit:'For machines.'},
+ electrical_tape:{name:'electrical tape',phrase:'some electrical tape',image:'electrical_tape',slot:'electrical_tape',roles:['engineer'],benefit:'For a damaged wire.'},
  improved_medkit:{name:'improved medkit',phrase:'an improved medkit',image:'medkit',slot:'medical',roles:['medic'],benefit:'Heals up to 100 health.'},
  advanced_toolkit:{name:'better toolkit',phrase:'a better toolkit',image:'toolkit',slot:'tool',roles:['engineer'],benefit:'Opens the weapon locker.'},
  scanner:{name:'scanner',phrase:'a scanner',image:'binoculars',slot:'scanner',roles:['scout'],benefit:'Finds a hidden ammo cache.'},

@@ -1,0 +1,525 @@
+{
+  "version": 7,
+  "loadouts": {
+    "medic": {
+      "weapon": "rifle",
+      "extras": [
+        "water",
+        "flashlight"
+      ]
+    },
+    "scout": {
+      "weapon": "smg",
+      "extras": [
+        "ammo",
+        "rope"
+      ]
+    },
+    "engineer": {
+      "weapon": "rifle",
+      "extras": [
+        "ammo",
+        "flashlight"
+      ]
+    }
+  },
+  "radioRepair": 2,
+  "quest": "greyhaven-01",
+  "level": 1,
+  "xp": 200,
+  "stage": 6,
+  "hero": "hero2",
+  "colour": "sand",
+  "weapon": "smg",
+  "extras": [
+    "flashlight",
+    "ammo"
+  ],
+  "squad": {
+    "engineer": "nova",
+    "medic": "sage",
+    "scout": "kite"
+  },
+  "answers": {
+    "name": "Adam",
+    "call": "Raven",
+    "identity": " I’M   the LEADER! ",
+    "gear1": "I have a compact SMG.",
+    "gear2": "I have some extra ammo and a flashlight.",
+    "team1": "Our engineer is Nova.",
+    "team2": "Our medic is Sage.",
+    "team3": "Our scout is Kite.",
+    "command": "Wait here.",
+    "report1": "I'm the leader.",
+    "report2": "Our engineer is Nova.",
+    "report3": "I have a compact SMG."
+  },
+  "confirmed": {
+    "identity": true,
+    "gear": true,
+    "team": true,
+    "command": true,
+    "report": true
+  },
+  "notebook": {
+    "identity": false,
+    "gear": false,
+    "team": false,
+    "command": false,
+    "report": false
+  },
+  "quizzes": {
+    "weapon": true,
+    "engineer": true,
+    "nova": true,
+    "careful": true,
+    "medic": true,
+    "water": true,
+    "scout": true,
+    "echo": true
+  },
+  "readOrder": true,
+  "found": [
+    "locker",
+    "desk",
+    "gate"
+  ],
+  "training": [
+    true,
+    true,
+    true
+  ],
+  "built": [
+    "Follow",
+    "me"
+  ],
+  "final": true,
+  "adventure": {
+    "version": 1,
+    "training": {
+      "events": [
+        {
+          "id": "t0-0",
+          "actor": "hero2"
+        },
+        {
+          "id": "t0-1",
+          "actor": "sage"
+        },
+        {
+          "id": "t0-2",
+          "actor": "nova"
+        },
+        {
+          "id": "t0-3",
+          "actor": "kite"
+        },
+        {
+          "id": "t0-4",
+          "actor": "hero2"
+        },
+        {
+          "id": "t1-0",
+          "actor": "hero2"
+        },
+        {
+          "id": "t1-1",
+          "actor": "sage"
+        },
+        {
+          "id": "t1-2",
+          "actor": "nova"
+        },
+        {
+          "id": "t1-3",
+          "actor": "kite"
+        },
+        {
+          "id": "t1-4",
+          "actor": "hero2"
+        },
+        {
+          "id": "t2-0",
+          "actor": "hero2"
+        },
+        {
+          "id": "t2-1",
+          "actor": "sage"
+        },
+        {
+          "id": "t2-2",
+          "actor": "nova"
+        },
+        {
+          "id": "t2-3",
+          "actor": "kite"
+        },
+        {
+          "id": "t2-4",
+          "actor": "hero2"
+        }
+      ],
+      "drafts": {},
+      "pending": null,
+      "pendingActor": null,
+      "symbols": [],
+      "direction": null,
+      "awaitContinue": false,
+      "report": {
+        "medic": "",
+        "engineer": "",
+        "scout": "",
+        "command": "",
+        "paper": false,
+        "done": false
+      }
+    },
+    "mission": {
+      "events": [],
+      "drafts": {},
+      "symbols": [],
+      "route": null,
+      "box": null,
+      "awaitContinue": false,
+      "report": {
+        "box": "",
+        "person": "",
+        "object": "",
+        "paper": false,
+        "done": false
+      },
+      "rewarded": false
+    }
+  },
+  "lostSignal": {
+    "version": 2,
+    "events": [
+      {
+        "id": "order",
+        "actor": null
+      },
+      {
+        "id": "follow",
+        "actor": "hero2"
+      },
+      {
+        "id": "scout",
+        "actor": "kite"
+      },
+      {
+        "id": "route",
+        "actor": null
+      },
+      {
+        "id": "left",
+        "actor": "hero2"
+      },
+      {
+        "id": "cover-one",
+        "actor": "hero2"
+      },
+      {
+        "id": "fight-one",
+        "actor": "hero2"
+      },
+      {
+        "id": "cover-me",
+        "actor": "hero2"
+      },
+      {
+        "id": "cross",
+        "actor": "hero2"
+      },
+      {
+        "id": "medic",
+        "actor": "sage"
+      },
+      {
+        "id": "gate",
+        "actor": "nova"
+      },
+      {
+        "id": "cover-two",
+        "actor": "hero2"
+      },
+      {
+        "id": "fight-two",
+        "actor": "hero2"
+      },
+      {
+        "id": "check",
+        "actor": "kite"
+      },
+      {
+        "id": "arrive",
+        "actor": "hero2"
+      },
+      {
+        "id": "reward",
+        "actor": null
+      }
+    ],
+    "awaitContinue": false,
+    "fights": [
+      {
+        "hp": [
+          0,
+          0,
+          0
+        ],
+        "cover": "left",
+        "shots": 9,
+        "misses": 0,
+        "outcomes": [
+          "wounded",
+          "wounded",
+          "wounded"
+        ]
+      },
+      {
+        "hp": [
+          0,
+          0
+        ],
+        "cover": "left",
+        "shots": 6,
+        "misses": 0,
+        "outcomes": [
+          "wounded",
+          "wounded"
+        ]
+      }
+    ],
+    "ammo": {
+      "weapon": "smg",
+      "mag": 3,
+      "reserve": 15,
+      "total": 33,
+      "initialTotal": 33,
+      "supplies": 0
+    },
+    "crossing": 3,
+    "health": 100,
+    "reward": "vanguard",
+    "rewarded": true,
+    "sound": true
+  },
+  "backupPower": {
+    "version": 2,
+    "kitVersion": 2,
+    "setbacks": {
+      "radio": 0,
+      "medicine": false,
+      "door": true
+    },
+    "started": true,
+    "loc": "depot",
+    "visited": [
+      "station",
+      "street",
+      "yard",
+      "depot"
+    ],
+    "inspected": [],
+    "searched": [
+      "bag",
+      "door"
+    ],
+    "note": true,
+    "label": false,
+    "unlocked": [],
+    "scouted": true,
+    "bypass": false,
+    "sideDoor": true,
+    "trap": "unknown",
+    "symbols": [],
+    "health": {
+      "leader": 93,
+      "engineer": 100,
+      "medic": 100,
+      "scout": 100
+    },
+    "items": [
+      {
+        "id": "base-leader-armour",
+        "item": "armour",
+        "owner": "leader"
+      },
+      {
+        "id": "base-leader-radio",
+        "item": "radio",
+        "owner": "leader"
+      },
+      {
+        "id": "base-leader-sidearm",
+        "item": "sidearm",
+        "owner": "leader"
+      },
+      {
+        "id": "base-leader-flashlight",
+        "item": "flashlight",
+        "owner": "leader"
+      },
+      {
+        "id": "base-leader-ammo",
+        "item": "ammo",
+        "owner": "leader"
+      },
+      {
+        "id": "base-leader-vanguard",
+        "item": "vanguard",
+        "owner": "leader"
+      },
+      {
+        "id": "base-engineer-armour",
+        "item": "armour",
+        "owner": "engineer"
+      },
+      {
+        "id": "base-engineer-radio",
+        "item": "radio",
+        "owner": "engineer"
+      },
+      {
+        "id": "base-engineer-sidearm",
+        "item": "sidearm",
+        "owner": "engineer"
+      },
+      {
+        "id": "base-engineer-toolkit",
+        "item": "toolkit",
+        "owner": "engineer"
+      },
+      {
+        "id": "base-engineer-rifle",
+        "item": "rifle",
+        "owner": "engineer"
+      },
+      {
+        "id": "base-engineer-ammo",
+        "item": "ammo",
+        "owner": "engineer"
+      },
+      {
+        "id": "base-engineer-flashlight",
+        "item": "flashlight",
+        "owner": "engineer"
+      },
+      {
+        "id": "base-medic-armour",
+        "item": "armour",
+        "owner": "medic"
+      },
+      {
+        "id": "base-medic-radio",
+        "item": "radio",
+        "owner": "medic"
+      },
+      {
+        "id": "base-medic-sidearm",
+        "item": "sidearm",
+        "owner": "medic"
+      },
+      {
+        "id": "base-medic-medkit",
+        "item": "medkit",
+        "owner": "medic"
+      },
+      {
+        "id": "base-medic-rifle",
+        "item": "rifle",
+        "owner": "medic"
+      },
+      {
+        "id": "base-medic-water",
+        "item": "water",
+        "owner": "medic"
+      },
+      {
+        "id": "base-medic-flashlight",
+        "item": "flashlight",
+        "owner": "medic"
+      },
+      {
+        "id": "base-scout-armour",
+        "item": "armour",
+        "owner": "scout"
+      },
+      {
+        "id": "base-scout-radio",
+        "item": "radio",
+        "owner": "scout"
+      },
+      {
+        "id": "base-scout-sidearm",
+        "item": "sidearm",
+        "owner": "scout"
+      },
+      {
+        "id": "base-scout-map",
+        "item": "map",
+        "owner": "scout"
+      },
+      {
+        "id": "base-scout-smg",
+        "item": "smg",
+        "owner": "scout"
+      },
+      {
+        "id": "base-scout-ammo",
+        "item": "ammo",
+        "owner": "scout"
+      },
+      {
+        "id": "base-scout-rope",
+        "item": "rope",
+        "owner": "scout"
+      }
+    ],
+    "ammo": {
+      "mag": 7,
+      "reserve": 30,
+      "spent": 1,
+      "received": 38
+    },
+    "battle": {
+      "status": "active",
+      "hp": 12,
+      "cover": "left",
+      "turns": 1,
+      "retries": 0,
+      "checkpoint": {
+        "health": {
+          "leader": 100,
+          "engineer": 100,
+          "medic": 100,
+          "scout": 100
+        },
+        "ammo": {
+          "mag": 8,
+          "reserve": 30,
+          "spent": 0,
+          "received": 38
+        }
+      }
+    },
+    "medicUsed": false,
+    "power": false,
+    "connected": false,
+    "finished": false,
+    "rewarded": false,
+    "writing": {
+      "found": "",
+      "for": "",
+      "medic": "",
+      "engineer": "",
+      "scout": "",
+      "paper": false
+    },
+    "orders": [
+      "scout",
+      "door"
+    ],
+    "cache": false
+  }
+}
