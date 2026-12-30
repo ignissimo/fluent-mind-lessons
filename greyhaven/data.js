@@ -22,7 +22,7 @@ items:[{id:'vanguard',name:'Vanguard R5',type:'reward',lines:['A new field carbi
 ],
 candidates:[
 {id:'vale',role:'medic',trait:'Patient',items:['medkit','water'],lines:['I am good at healing.','I listen to my team.']},
-{id:'rook',role:'scout',trait:'Careful',items:['map','flashlight'],lines:['I can check the road.','I watch and listen.']},
+{id:'rook',role:'scout',trait:'Careful',items:['map','flashlight'],lines:['I can find another way.','I watch and listen.']},
 {id:'bolt',role:'engineer',trait:'Friendly',items:['toolkit','flashlight'],lines:['I can fix radios.','I work fast.']},
 {id:'nova',role:'engineer',trait:'Friendly',items:['toolkit','flashlight'],lines:['I can fix radios.','I have a toolkit and a flashlight.','I like working with a team.']},
 {id:'patch',role:'engineer',trait:'Careful',items:['toolkit','rope'],lines:['I can fix radios and doors.','I have a toolkit and a rope.','I check my work twice.']},
@@ -35,7 +35,7 @@ training:[
 {role:'engineer',title:'The radio terminal',message:'The radio is not working. Who can help?',profiles:{
 nova:['I can fix radios.','I work with my team.'],patch:['I can fix radios and doors.','I check my work.'],bolt:['I can fix radios.','I work fast.'],
 sage:['I can help if someone is hurt.','I stay calm.'],pulse:['I know a lot about medicines.','I work fast.'],vale:['I am good at healing.','I listen to my team.'],
-echo:['I can check the road.','I move quietly.'],kite:['I can find a safe path.','I wait and watch.'],rook:['I can check the road.','I watch and listen.']
+echo:['I can check the road.','I move quietly.'],kite:['I can find a safe path.','I wait and watch.'],rook:['I can find another way.','I watch and listen.']
 },
 commands:['Fix the radio.' ,'Help our teammate.','Check the road.'],correct:'Fix the radio.',reply:'The radio is working. We can talk to the team.',before:'RADIO OFF',after:'RADIO ONLINE'},
 {role:'medic',title:'A training problem',message:'Our teammate has a hurt arm. Who can help?',commands:['Open the door.','Help our teammate.','Wait here.'],correct:'Help our teammate.',reply:'Our teammate is OK. We can train again.',before:'NEEDS HELP',after:'TEAMMATE READY'},
@@ -44,7 +44,7 @@ commands:['Fix the radio.' ,'Help our teammate.','Check the road.'],correct:'Fix
 profiles:{
 nova:['I can fix radios.','I work with my team.'],patch:['I can fix radios and doors.','I check my work.'],bolt:['I can fix radios.','I work fast.'],
 sage:['I can help if someone is hurt.','I stay calm.'],pulse:['I know a lot about medicines.','I work fast.'],vale:['I am good at healing.','I listen to my team.'],
-echo:['I can check the road.','I move quietly.'],kite:['I can find a safe path.','I wait and watch.'],rook:['I can check the road.','I watch and listen.']
+echo:['I can check the road.','I move quietly.'],kite:['I can find a safe path.','I wait and watch.'],rook:['I can find another way.','I watch and listen.']
 },
 commands:['Fix the radio.' ,'Open the door.','Help our teammate.','Check the road.','Follow me.','Wait here.'],
 text:['Choose a player.','Enter your name.','Start a new mission.',"I'm the leader.",'My name is Adam.','Call sign: Raven.', 'I have a light rifle.','I have a compact SMG.','I have a flashlight and some extra ammo.','Our team has four people.','Your squad is ready.','The gate is open.','Go to the North District. Find the relay station. Wait for a new order.','Mission complete.','Mission complete. Save your squad for the next chapter.','Choose a hero.','Choose a colour.','Write your name and call sign.','Choose two extra items.','Which weapon has a fast fire rate?','Who has a flashlight?','Who can fix a radio?','Who can help a hurt teammate?','Who can check the road?','Build the command.','Write one command.','Who checks the work twice?','Who has water?','Read your report.','Read the order.','Find the weapons locker.','Find the radio desk.','Find the gate.','Choose your engineer.','Choose your medic.','Choose your scout.','Read the next line.','Listen and read.','Write in your notebook.','Follow me.','Wait here.'],
