@@ -1,0 +1,1348 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Conditionals · Пойми разницу</title><meta name="description" content="Понятные объяснения на русском и 78 упражнений на Zero, First и Second Conditional."><style>:root{font-family:Arial,Verdana,sans-serif;color:#192c49;background:#f4f1e9}*{box-sizing:border-box}body{margin:0}header{background:#172d51;color:white;padding:18px 22px}header h1{font-size:25px;margin:0 0 6px}header p{margin:0;color:#e4ddc9}.wrap{max-width:980px;margin:auto;padding:18px}nav{display:flex;gap:8px;overflow:auto;padding:12px 0}nav button{white-space:nowrap}button{cursor:pointer;font-size:17px;border-radius:12px;border:2px solid #c9d1dd;padding:12px 16px;background:white;color:#172d51}button:hover{border-color:#466d9c}button.active{background:#23456d;color:white}button.correct{background:#e2f5e8;border-color:#4a9669}button.wrong{background:#fff0dc;border-color:#d59543}.panel{background:white;border-radius:18px;padding:22px;box-shadow:0 3px 14px #142b4512;margin:14px 0}.theory{background:#e9eff6;border-left:6px solid #416a9d;line-height:1.7;font-size:19px}.small{font-size:15px;color:#58667b}.question{font-size:24px;line-height:1.5;font-weight:650;margin:14px 0 20px}.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.options button{text-align:left;min-height:64px}.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.feedback{font-size:18px;line-height:1.55;padding:14px;border-radius:12px;background:#eef3f8;margin-top:14px}.hidden{display:none}.tag{font-size:15px;color:#506680}#progress{height:10px;background:#d9e0e8;border-radius:10px;overflow:hidden}#progress>div{height:100%;background:#477da0;transition:width .2s}footer{padding:24px;color:#536274;text-align:center}@media(max-width:600px){.options{grid-template-columns:1fr}.question{font-size:22px}.panel{padding:16px}}nav{flex-wrap:wrap;overflow:visible}nav button{white-space:normal}button:disabled{opacity:.55;cursor:default}button:focus-visible{outline:3px solid #416a9d;outline-offset:2px}.options{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:600px){.options{grid-template-columns:1fr}}[hidden]{display:none!important}.options button:disabled{opacity:1}.options{grid-template-columns:1fr}.meaning-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.meaning{border-left:5px solid #477da0;padding:15px;background:#eef3f8;border-radius:10px}.meaning h3{margin:0 0 8px}.meaning p{line-height:1.6}.type-0{border-color:#297957}.type-1{border-color:#27619b}.type-2{border-color:#82569c}.formula{padding:16px;border-radius:12px;background:#e9eff6;font-weight:bold;font-size:21px;margin:14px 0}.rule-text{font-size:19px;line-height:1.7}.rule-text h3{line-height:1.3;margin-top:24px}.context{font-size:19px;line-height:1.6;background:#f7f1dc;padding:16px;border-radius:12px;border-left:5px solid #a27920}.translation{font-size:19px;line-height:1.6}.explanation{font-size:19px;line-height:1.6}#feedback h3{margin:4px 0}summary{font-size:19px;cursor:pointer;padding:12px}nav{flex-wrap:wrap}.options button{line-height:1.5}button{overflow-wrap:anywhere}.panel p{line-height:1.6}#audio-status{font-size:17px}@media(max-width:700px){.meaning-grid{grid-template-columns:1fr}.rule-text{font-size:18px}.question{font-size:21px}}</style></head><body><header><h1>Conditionals: пойми разницу</h1><p>0 · обычно — 1 · реальная возможность — 2 · а если бы…</p></header><div class="wrap"><div class="panel"><p>Сначала реши, <b>что хочешь сказать</b>. Потом выбери форму. Здесь можно ошибаться, читать объяснение и пробовать снова. Все задания можно проходить частями.</p><div id="status" class="small" aria-live="polite"></div><div id="progress"><div></div></div><nav id="nav" aria-label="Разделы тренажёра"></nav><details id="comparison"><summary>Сравнить все три: одна тема — три смысла</summary><div class="meaning-grid">
+<div class="meaning type-0"><h3>0 · Обычно / каждый раз</h3><p>Привычка или общее правило.</p><b>If I have free time, I play games.</b><p>Если у меня бывает время, я играю.</p><small>Present Simple → Present Simple</small></div>
+<div class="meaning type-1"><h3>1 · Реальный будущий вариант</h3><p>Завтра время может появиться. Тогда поиграю.</p><b>If I have free time tomorrow, I will play games.</b><p>Если завтра будет время, я поиграю.</p><small>Present Simple → will + глагол</small></div>
+<div class="meaning type-2"><h3>2 · Воображаемый вариант</h3><p>Сейчас времени нет. Но если бы было…</p><b>If I had free time, I would play games.</b><p>Если бы у меня было время, я бы поиграл.</p><small>Past Simple → would + глагол</small></div></div><p>Одна ситуация может звучать по-разному, если меняется смысл. Tomorrow не всегда означает первый conditional; Past Simple во втором не означает прошлое.</p></details></div><main id="main"></main><p id="save-status" class="small" role="status"></p></div><footer>Учебный тренажёр · Счётчик показывает разобранные задания после исправлений, а не оценку первой попытки.</footer><script>
+const SECTIONS = [
+  {
+    "title": "0 · Так бывает обычно",
+    "rules": "<h3>0: «так бывает каждый раз»</h3><p>Zero Conditional описывает общее правило, закономерность или обычную привычку. Мы не рассказываем об одном будущем случае: мы объясняем, что обычно происходит при таком условии.</p><div class=\"formula\">If + Present Simple, Present Simple.</div><p><b>If</b> означает «если». Первая часть называет условие; вторая — обычный результат.</p><p><b>If I have free time, I play games.</b><br>Если у меня бывает свободное время, я играю. Это моя привычка, а не план на один конкретный день.</p><p><b>If she is tired, she goes to bed early.</b><br>Если она устаёт, она рано ложится. Так она обычно поступает.</p><h3>Как собрать предложение</h3><ol><li>Назови условие после if: <b>If I have free time…</b></li><li>Назови обычный результат в Present Simple: <b>…I play games.</b></li><li>С he/she/it не забудь -s: <b>she feels, he goes</b>. Для be: <b>I am, he is, they are</b>.</li></ol><p>Отрицание: <b>If I don’t understand a word, I ask my teacher.</b> После don’t/doesn’t нужен обычный глагол без -s: <b>doesn’t understand</b>.</p><h3>Чем отличается от первого?</h3><p><b>0 — «каждый раз / обычно».</b> <b>1 — «если это случится в конкретной будущей ситуации».</b> Мысли «это правда» недостаточно: важен смысл всего предложения.</p><p>Порядок частей можно менять: <b>I play games if I have free time.</b> Если if-часть стоит первой, после неё ставим запятую. Если она в конце, запятая обычно не нужна.</p>",
+    "items": [
+      {
+        "type": 0,
+        "set": 1,
+        "context": "Это привычка: каждый раз, когда у меня есть время, я играю.",
+        "q": "Какой смысл передаёт предложение «If I have free time, I play games.»?",
+        "opts": [
+          "обычное правило или привычка",
+          "реальная возможность в будущем",
+          "воображаемая ситуация сейчас или в будущем"
+        ],
+        "a": 0,
+        "sentence": "If I have free time, I play games.",
+        "translation": "Если у меня бывает свободное время, я играю.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. Контекст показывает: обычное правило или привычка. Формула: If + Present Simple, Present Simple."
+      },
+      {
+        "type": 0,
+        "set": 1,
+        "context": "Это наше обычное правило поведения в дождь, без конкретной даты.",
+        "q": "Какой смысл передаёт предложение «If it rains, we stay at home.»?",
+        "opts": [
+          "обычное правило или привычка",
+          "реальная возможность в будущем",
+          "воображаемая ситуация сейчас или в будущем"
+        ],
+        "a": 0,
+        "sentence": "If it rains, we stay at home.",
+        "translation": "Если идёт дождь, мы остаёмся дома.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. Контекст показывает: обычное правило или привычка. Формула: If + Present Simple, Present Simple."
+      },
+      {
+        "type": 0,
+        "set": 1,
+        "context": "Так она обычно поступает, когда устаёт.",
+        "q": "Какой смысл передаёт предложение «If she is tired, she goes to bed early.»?",
+        "opts": [
+          "обычное правило или привычка",
+          "реальная возможность в будущем",
+          "воображаемая ситуация сейчас или в будущем"
+        ],
+        "a": 0,
+        "sentence": "If she is tired, she goes to bed early.",
+        "translation": "Если она устаёт, она рано ложится.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. Контекст показывает: обычное правило или привычка. Формула: If + Present Simple, Present Simple."
+      },
+      {
+        "type": 0,
+        "set": 1,
+        "context": "Обычная привычка, не разовый план.",
+        "q": "If I am hungry, I ___ a sandwich.",
+        "opts": [
+          "eat",
+          "will eat",
+          "would eat"
+        ],
+        "a": 0,
+        "sentence": "If I am hungry, I eat a sandwich.",
+        "translation": "Если я голоден, я ем бутерброд.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. AM и EAT — Present Simple. Формула: If + Present Simple, Present Simple."
+      },
+      {
+        "type": 0,
+        "set": 1,
+        "context": "Обычная реакция Лены на усталость.",
+        "q": "If Lena feels tired, she ___ a break.",
+        "opts": [
+          "will take",
+          "takes",
+          "would take"
+        ],
+        "a": 1,
+        "sentence": "If Lena feels tired, she takes a break.",
+        "translation": "Если Лена устаёт, она делает перерыв.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. С SHE в Present Simple: TAKES. Формула: If + Present Simple, Present Simple."
+      },
+      {
+        "type": 0,
+        "set": 1,
+        "context": "Каждый раз мы просим помощи, когда не понимаем правило.",
+        "q": "If we ___ a rule, we ask for help.",
+        "opts": [
+          "won’t understand",
+          "wouldn’t understand",
+          "don’t understand"
+        ],
+        "a": 2,
+        "sentence": "If we don’t understand a rule, we ask for help.",
+        "translation": "Если мы не понимаем правило, мы просим помощи.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. Отрицание в Present Simple: DON’T + UNDERSTAND. Формула: If + Present Simple, Present Simple."
+      },
+      {
+        "type": 0,
+        "set": 1,
+        "context": "У этого робота есть постоянная программа: красная лампа означает остановку.",
+        "q": "If the light is red, the robot ___.",
+        "opts": [
+          "stops",
+          "will stop",
+          "would stop"
+        ],
+        "a": 0,
+        "sentence": "If the light is red, the robot stops.",
+        "translation": "Если горит красная лампа, робот останавливается.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. Описываем постоянную программу: IS / STOPS. Формула: If + Present Simple, Present Simple."
+      },
+      {
+        "type": 0,
+        "set": 1,
+        "context": "Это обычное правило в нашей семье.",
+        "q": "We eat inside if it ___.",
+        "opts": [
+          "will rain",
+          "rains",
+          "would rain"
+        ],
+        "a": 1,
+        "sentence": "We eat inside if it rains.",
+        "translation": "Если идёт дождь, мы едим в помещении.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. Порядок частей изменился, но тип остался нулевым. Формула: If + Present Simple, Present Simple."
+      },
+      {
+        "type": 0,
+        "set": 1,
+        "context": "Обычная привычка Тома: не брать автобус в хорошую погоду.",
+        "q": "If the weather is nice, Tom ___ the bus.",
+        "opts": [
+          "won’t take",
+          "wouldn’t take",
+          "doesn’t take"
+        ],
+        "a": 2,
+        "sentence": "If the weather is nice, Tom doesn’t take the bus.",
+        "translation": "Если погода хорошая, Том не ездит на автобусе.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. TOM = HE: DOESN’T + TAKE. Формула: If + Present Simple, Present Simple."
+      },
+      {
+        "type": 0,
+        "set": 2,
+        "context": "Обычная привычка.",
+        "q": "If I ___ hungry, I ___ a sandwich.",
+        "opts": [
+          "am / eat",
+          "am / will eat",
+          "were / would eat"
+        ],
+        "a": 0,
+        "sentence": "If I am hungry, I eat a sandwich.",
+        "translation": "Если я голоден, я ем бутерброд.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. Обе части в Present Simple. Формула: If + Present Simple, Present Simple."
+      },
+      {
+        "type": 0,
+        "set": 2,
+        "context": "Так она обычно поступает после уроков.",
+        "q": "If she ___ free time, she ___ books.",
+        "opts": [
+          "has / will read",
+          "has / reads",
+          "had / would read"
+        ],
+        "a": 1,
+        "sentence": "If she has free time, she reads books.",
+        "translation": "Если у неё бывает свободное время, она читает книги.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. SHE HAS и SHE READS. Формула: If + Present Simple, Present Simple."
+      },
+      {
+        "type": 0,
+        "set": 2,
+        "context": "Наше обычное семейное правило.",
+        "q": "If it ___, we ___ at home.",
+        "opts": [
+          "rains / will stay",
+          "rained / would stay",
+          "rains / stay"
+        ],
+        "a": 2,
+        "sentence": "If it rains, we stay at home.",
+        "translation": "Если идёт дождь, мы остаёмся дома.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. Повторяющаяся привычка: RAINS / STAY. Формула: If + Present Simple, Present Simple."
+      },
+      {
+        "type": 0,
+        "set": 2,
+        "context": "Каждый раз после этой игры он чувствует усталость.",
+        "q": "If he ___ this game, he ___ tired.",
+        "opts": [
+          "plays / feels",
+          "plays / will feel",
+          "played / would feel"
+        ],
+        "a": 0,
+        "sentence": "If he plays this game, he feels tired.",
+        "translation": "Если он играет в эту игру, он устаёт.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. В обеих частях HE: PLAYS / FEELS. Формула: If + Present Simple, Present Simple."
+      },
+      {
+        "type": 0,
+        "set": 2,
+        "context": "Это обычная реакция моей сестры.",
+        "q": "If she ___ a word, she ___ for help.",
+        "opts": [
+          "doesn’t understand / will ask",
+          "doesn’t understand / asks",
+          "didn’t understand / would ask"
+        ],
+        "a": 1,
+        "sentence": "If she doesn’t understand a word, she asks for help.",
+        "translation": "Если она не понимает слово, она просит помощи.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. DOESN’T UNDERSTAND, но утвердительная форма ASKS. Формула: If + Present Simple, Present Simple."
+      },
+      {
+        "type": 0,
+        "set": 2,
+        "context": "Это привычка, не завтрашний план.",
+        "q": "If we ___ to the park, we ___ a ball.",
+        "opts": [
+          "go / will take",
+          "went / would take",
+          "go / take"
+        ],
+        "a": 2,
+        "sentence": "If we go to the park, we take a ball.",
+        "translation": "Если мы идём в парк, мы берём мяч.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. Обычная связь: GO / TAKE. Формула: If + Present Simple, Present Simple."
+      },
+      {
+        "type": 0,
+        "set": 2,
+        "context": "Так работает эта программа робота.",
+        "q": "If the door ___ closed, the robot ___.",
+        "opts": [
+          "is / waits",
+          "is / will wait",
+          "were / would wait"
+        ],
+        "a": 0,
+        "sentence": "If the door is closed, the robot waits.",
+        "translation": "Если дверь закрыта, робот ждёт.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. Постоянное правило программы: IS / WAITS. Формула: If + Present Simple, Present Simple."
+      },
+      {
+        "type": 0,
+        "set": 2,
+        "context": "Обычно я спрашиваю, если не знаю ответ.",
+        "q": "If I ___ the answer, I ___ my teacher.",
+        "opts": [
+          "don’t know / will ask",
+          "don’t know / ask",
+          "didn’t know / would ask"
+        ],
+        "a": 1,
+        "sentence": "If I don’t know the answer, I ask my teacher.",
+        "translation": "Если я не знаю ответа, я спрашиваю учителя.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. Обычная привычка: DON’T KNOW / ASK. Формула: If + Present Simple, Present Simple."
+      },
+      {
+        "type": 0,
+        "set": 2,
+        "context": "Наш обычный порядок действий утром.",
+        "q": "If we ___ early, we ___ to school.",
+        "opts": [
+          "finish / will walk",
+          "finished / would walk",
+          "finish / walk"
+        ],
+        "a": 2,
+        "sentence": "If we finish early, we walk to school.",
+        "translation": "Если мы заканчиваем рано, мы идём в школу пешком.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. Обе формы описывают обычный порядок, не отдельное завтра. Формула: If + Present Simple, Present Simple."
+      }
+    ]
+  },
+  {
+    "title": "1 · Реальная возможность",
+    "rules": "<h3>1: «это реально может случиться»</h3><p>First Conditional — условие и его возможный результат в будущем. Мы рассматриваем ситуацию как реальную возможность и говорим, что сделаем или что произойдёт, если условие выполнится. Это не обещание, что условие обязательно выполнится.</p><div class=\"formula\">If + Present Simple, will + глагол.</div><p><b>If I have free time tomorrow, I will play games.</b><br>Если завтра у меня будет свободное время, я поиграю. Пока неизвестно, будет ли время; это мой возможный план.</p><h3>Главная ловушка для русскоязычного ученика</h3><p>По-русски: «если у меня <b>будет</b> время». По-английски в этой модели после if всё равно Present Simple: <b>if I have</b>, а не <b>if I will have</b>. Будущее выражается через <b>will</b> во второй части.</p><ol><li>Условие: <b>If it rains tomorrow…</b></li><li>Возможный результат: <b>…we will stay at home.</b></li><li>После will — обычный глагол: <b>will stay</b>, не <b>will stays</b> и не <b>will to stay</b>.</li></ol><p>Отрицание: <b>If she doesn’t hurry, she will miss the bus.</b><br>Если она не поторопится, она опоздает на автобус.</p><p><b>If it rains, we won’t go out.</b> <b>Won’t = will not</b>. После won’t тоже обычный глагол: <b>won’t go</b>.</p><h3>Чем отличается от других?</h3><p><b>0:</b> что обычно происходит. <b>1:</b> что может произойти в будущем. <b>2:</b> какую ситуацию мы воображаем. Одно слово tomorrow не выбирает conditional за нас: нужно понять отношение говорящего к ситуации.</p><p>Можно начать с результата: <b>We will stay at home if it rains tomorrow.</b> В таком порядке запятая обычно не нужна.</p>",
+    "items": [
+      {
+        "type": 1,
+        "set": 1,
+        "context": "Говорим о завтрашнем дне: время может появиться, и тогда я поиграю.",
+        "q": "Какой смысл передаёт предложение «If I have free time tomorrow, I will play games.»?",
+        "opts": [
+          "обычное правило или привычка",
+          "реальная возможность в будущем",
+          "воображаемая ситуация сейчас или в будущем"
+        ],
+        "a": 1,
+        "sentence": "If I have free time tomorrow, I will play games.",
+        "translation": "Если завтра будет свободное время, я поиграю.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. Контекст показывает: реальная возможность в будущем. Формула: If + Present Simple, will + глагол."
+      },
+      {
+        "type": 1,
+        "set": 1,
+        "context": "Обсуждаем реальный план на завтра: в случае дождя останемся дома.",
+        "q": "Какой смысл передаёт предложение «If it rains tomorrow, we will stay at home.»?",
+        "opts": [
+          "обычное правило или привычка",
+          "реальная возможность в будущем",
+          "воображаемая ситуация сейчас или в будущем"
+        ],
+        "a": 1,
+        "sentence": "If it rains tomorrow, we will stay at home.",
+        "translation": "Если завтра пойдёт дождь, мы останемся дома.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. Контекст показывает: реальная возможность в будущем. Формула: If + Present Simple, will + глагол."
+      },
+      {
+        "type": 1,
+        "set": 1,
+        "context": "Это реальное условие для предстоящей прогулки.",
+        "q": "Какой смысл передаёт предложение «If I finish my homework, I will go for a walk.»?",
+        "opts": [
+          "обычное правило или привычка",
+          "реальная возможность в будущем",
+          "воображаемая ситуация сейчас или в будущем"
+        ],
+        "a": 1,
+        "sentence": "If I finish my homework, I will go for a walk.",
+        "translation": "Если я закончу домашнее задание, я пойду гулять.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. Контекст показывает: реальная возможность в будущем. Формула: If + Present Simple, will + глагол."
+      },
+      {
+        "type": 1,
+        "set": 1,
+        "context": "Реальное условие для прогулки завтра.",
+        "q": "If it ___ tomorrow, we will stay inside.",
+        "opts": [
+          "rains",
+          "will rain",
+          "would rain"
+        ],
+        "a": 0,
+        "sentence": "If it rains tomorrow, we will stay inside.",
+        "translation": "Если завтра пойдёт дождь, мы останемся внутри.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. После IF в первом conditional — RAINS, хотя по-русски «пойдёт». Формула: If + Present Simple, will + глагол."
+      },
+      {
+        "type": 1,
+        "set": 1,
+        "context": "Возможно, завтра я закончу раньше. Тогда позвоню.",
+        "q": "If I finish early tomorrow, I ___ you.",
+        "opts": [
+          "call",
+          "will call",
+          "would call"
+        ],
+        "a": 1,
+        "sentence": "If I finish early tomorrow, I will call you.",
+        "translation": "Если завтра я закончу рано, я позвоню тебе.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. Один возможный будущий результат: WILL CALL. Формула: If + Present Simple, will + глагол."
+      },
+      {
+        "type": 1,
+        "set": 1,
+        "context": "Автобус скоро отправляется. Она может успеть, если поторопится.",
+        "q": "If she ___, she will catch the bus.",
+        "opts": [
+          "will hurry",
+          "would hurry",
+          "hurries"
+        ],
+        "a": 2,
+        "sentence": "If she hurries, she will catch the bus.",
+        "translation": "Если она поторопится, она успеет на автобус.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. После IF: HURRIES. WILL стоит в результате. Формула: If + Present Simple, will + глагол."
+      },
+      {
+        "type": 1,
+        "set": 1,
+        "context": "Договариваемся о реальном плане на завтра.",
+        "q": "We ___ at home if it rains tomorrow.",
+        "opts": [
+          "will stay",
+          "stay",
+          "would stay"
+        ],
+        "a": 0,
+        "sentence": "We will stay at home if it rains tomorrow.",
+        "translation": "Мы останемся дома, если завтра пойдёт дождь.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. Начать можно с результата: WILL STAY. Формула: If + Present Simple, will + глагол."
+      },
+      {
+        "type": 1,
+        "set": 1,
+        "context": "Билетов пока достаточно. Обсуждаем, что будет, если не купим их вовремя.",
+        "q": "If we ___ tickets in time, we will miss the show.",
+        "opts": [
+          "won’t buy",
+          "don’t buy",
+          "wouldn’t buy"
+        ],
+        "a": 1,
+        "sentence": "If we don’t buy tickets in time, we will miss the show.",
+        "translation": "Если мы не купим билеты вовремя, мы пропустим представление.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. Отрицание после IF: DON’T BUY. Формула: If + Present Simple, will + глагол."
+      },
+      {
+        "type": 1,
+        "set": 1,
+        "context": "Завтра мы решим по погоде. В случае дождя на улицу не пойдём.",
+        "q": "If it rains tomorrow, we ___ out.",
+        "opts": [
+          "don’t go",
+          "wouldn’t go",
+          "won’t go"
+        ],
+        "a": 2,
+        "sentence": "If it rains tomorrow, we won’t go out.",
+        "translation": "Если завтра пойдёт дождь, мы не пойдём на улицу.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. WON’T = WILL NOT. После него GO, без TO. Формула: If + Present Simple, will + глагол."
+      },
+      {
+        "type": 1,
+        "set": 2,
+        "context": "Реальная возможность завтра.",
+        "q": "If I ___ early tomorrow, I ___ you.",
+        "opts": [
+          "finish / will call",
+          "will finish / call",
+          "finished / would call"
+        ],
+        "a": 0,
+        "sentence": "If I finish early tomorrow, I will call you.",
+        "translation": "Если завтра я закончу рано, я позвоню тебе.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. Условие FINISH, результат WILL CALL. Формула: If + Present Simple, will + глагол."
+      },
+      {
+        "type": 1,
+        "set": 2,
+        "context": "Реальный план на случай завтрашнего дождя.",
+        "q": "If it ___ tomorrow, we ___ inside.",
+        "opts": [
+          "will rain / stay",
+          "rains / will stay",
+          "rained / would stay"
+        ],
+        "a": 1,
+        "sentence": "If it rains tomorrow, we will stay inside.",
+        "translation": "Если завтра пойдёт дождь, мы останемся внутри.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. После IF: RAINS. В результате: WILL STAY. Формула: If + Present Simple, will + глагол."
+      },
+      {
+        "type": 1,
+        "set": 2,
+        "context": "Она может получить время завтра. Тогда почитает.",
+        "q": "If she ___ time tomorrow, she ___ a book.",
+        "opts": [
+          "has / reads",
+          "had / would read",
+          "has / will read"
+        ],
+        "a": 2,
+        "sentence": "If she has time tomorrow, she will read a book.",
+        "translation": "Если завтра у неё будет время, она почитает книгу.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. SHE HAS в условии; после WILL — READ без -s. Формула: If + Present Simple, will + глагол."
+      },
+      {
+        "type": 1,
+        "set": 2,
+        "context": "Автобус скоро уходит. Это реальное условие, чтобы успеть.",
+        "q": "If we ___ now, we ___ the bus.",
+        "opts": [
+          "leave / will catch",
+          "will leave / catch",
+          "left / would catch"
+        ],
+        "a": 0,
+        "sentence": "If we leave now, we will catch the bus.",
+        "translation": "Если мы выйдем сейчас, мы успеем на автобус.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. LEAVE / WILL CATCH — реальная будущая возможность. Формула: If + Present Simple, will + глагол."
+      },
+      {
+        "type": 1,
+        "set": 2,
+        "context": "Если погода позволит, завтра выйдем на улицу.",
+        "q": "If it ___ tomorrow, we ___ out.",
+        "opts": [
+          "won’t rain / go",
+          "doesn’t rain / will go",
+          "didn’t rain / would go"
+        ],
+        "a": 1,
+        "sentence": "If it doesn’t rain tomorrow, we will go out.",
+        "translation": "Если завтра не будет дождя, мы выйдем на улицу.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. В if-части DOESN’T RAIN; в результате WILL GO. Формула: If + Present Simple, will + глагол."
+      },
+      {
+        "type": 1,
+        "set": 2,
+        "context": "У меня может появиться достаточно денег завтра. Тогда куплю билет.",
+        "q": "If I ___ enough money tomorrow, I ___ a ticket.",
+        "opts": [
+          "have / buy",
+          "had / would buy",
+          "have / will buy"
+        ],
+        "a": 2,
+        "sentence": "If I have enough money tomorrow, I will buy a ticket.",
+        "translation": "Если завтра у меня будет достаточно денег, я куплю билет.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. IF I HAVE, а не IF I WILL HAVE. Формула: If + Present Simple, will + глагол."
+      },
+      {
+        "type": 1,
+        "set": 2,
+        "context": "Сегодня ещё можно подготовиться к завтрашнему тесту.",
+        "q": "If he ___ today, he ___ ready tomorrow.",
+        "opts": [
+          "studies / will be",
+          "will study / is",
+          "studied / would be"
+        ],
+        "a": 0,
+        "sentence": "If he studies today, he will be ready tomorrow.",
+        "translation": "Если он позанимается сегодня, завтра он будет готов.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. HE STUDIES. После WILL — BE. Формула: If + Present Simple, will + глагол."
+      },
+      {
+        "type": 1,
+        "set": 2,
+        "context": "Она реально может забыть билет. Обсуждаем последствия.",
+        "q": "If she ___ her ticket, she ___ the show.",
+        "opts": [
+          "forgets / misses",
+          "forgets / will miss",
+          "forgot / would miss"
+        ],
+        "a": 1,
+        "sentence": "If she forgets her ticket, she will miss the show.",
+        "translation": "Если она забудет билет, она пропустит представление.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. FORGETS / WILL MISS — возможное будущее. Формула: If + Present Simple, will + глагол."
+      },
+      {
+        "type": 1,
+        "set": 2,
+        "context": "Возможный план на завтра: если будет дождь, гулять не пойдём.",
+        "q": "If it ___ tomorrow, we ___ for a walk.",
+        "opts": [
+          "rains / don’t go",
+          "rained / wouldn’t go",
+          "rains / won’t go"
+        ],
+        "a": 2,
+        "sentence": "If it rains tomorrow, we won’t go for a walk.",
+        "translation": "Если завтра пойдёт дождь, мы не пойдём гулять.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. RAINS / WON’T GO. WON’T означает WILL NOT. Формула: If + Present Simple, will + глагол."
+      }
+    ]
+  },
+  {
+    "title": "2 · А если бы…",
+    "rules": "<h3>2: «а если бы…»</h3><p>Second Conditional помогает представить другую ситуацию сейчас или в будущем: мечту, совет или вариант, который мы рассматриваем как воображаемый или маловероятный. Иногда условие сейчас явно не выполняется: «у меня нет велосипеда, но если бы он был…». Это не обязательно что-то невозможное навсегда.</p><div class=\"formula\">If + Past Simple, would + глагол.</div><p><b>I am busy now. If I had free time, I would play games.</b><br>Сейчас я занят. Если бы у меня было свободное время, я бы поиграл.</p><h3>Past Simple здесь не означает прошлое</h3><p>В этом conditional форма <b>had</b> не рассказывает о вчерашнем дне. Она показывает дистанцию от реальной ситуации: сейчас времени нет, мы представляем другой вариант. Смотри на смысл, а не только на название времени.</p><ol><li>Воображаемое условие: <b>If I had a bike…</b></li><li>Воображаемый результат: <b>…I would ride to school.</b></li><li><b>Would</b> помогает передать русское «бы». После него — обычный глагол: <b>would ride</b>, не <b>would rode</b>.</li></ol><p>Полезные формы: <b>have → had; know → knew; live → lived; see → saw</b>. Отрицание: <b>didn’t + обычный глагол</b>. Например: <b>If I didn’t live so far away, I would walk to school.</b></p><p>С <b>be</b> для учебной модели используем <b>were</b>, в том числе с I/he/she: <b>If I were you, I would ask for help.</b> — На твоём месте я бы попросил помощи. В разговорной речи встречается was; здесь отрабатываем стандартный учебный вариант were.</p><p><b>Wouldn’t = would not</b>: <b>If I had a bike, I wouldn’t take the bus.</b></p><h3>Чем отличается от первого?</h3><p><b>1:</b> «Если завтра будет время, я поиграю» — реальная возможность. <b>2:</b> «Если бы у меня было время, я бы поиграл» — воображаемый вариант. Это не точные проценты вероятности: выбор показывает взгляд говорящего.</p><p>В наших базовых моделях не ставим would в if-часть: <b>if I had</b>, а не <b>if I would have</b>.</p>",
+    "items": [
+      {
+        "type": 2,
+        "set": 1,
+        "context": "Сейчас я занят. Представляю, как использовал бы свободное время.",
+        "q": "Какой смысл передаёт предложение «If I had free time, I would play games.»?",
+        "opts": [
+          "обычное правило или привычка",
+          "реальная возможность в будущем",
+          "воображаемая ситуация сейчас или в будущем"
+        ],
+        "a": 2,
+        "sentence": "If I had free time, I would play games.",
+        "translation": "Если бы у меня было свободное время, я бы поиграл.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. Контекст показывает: воображаемая ситуация сейчас или в будущем. Формула: If + Past Simple, would + глагол."
+      },
+      {
+        "type": 2,
+        "set": 1,
+        "context": "У меня сейчас нет велосипеда. Представляю другой вариант.",
+        "q": "Какой смысл передаёт предложение «If I had a bike, I would ride to school.»?",
+        "opts": [
+          "обычное правило или привычка",
+          "реальная возможность в будущем",
+          "воображаемая ситуация сейчас или в будущем"
+        ],
+        "a": 2,
+        "sentence": "If I had a bike, I would ride to school.",
+        "translation": "Если бы у меня был велосипед, я бы ездил в школу на нём.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. Контекст показывает: воображаемая ситуация сейчас или в будущем. Формула: If + Past Simple, would + глагол."
+      },
+      {
+        "type": 2,
+        "set": 1,
+        "context": "Это совет: я представляю себя на твоём месте.",
+        "q": "Какой смысл передаёт предложение «If I were you, I would ask for help.»?",
+        "opts": [
+          "обычное правило или привычка",
+          "реальная возможность в будущем",
+          "воображаемая ситуация сейчас или в будущем"
+        ],
+        "a": 2,
+        "sentence": "If I were you, I would ask for help.",
+        "translation": "На твоём месте я бы попросил помощи.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. Контекст показывает: воображаемая ситуация сейчас или в будущем. Формула: If + Past Simple, would + глагол."
+      },
+      {
+        "type": 2,
+        "set": 1,
+        "context": "Сейчас велосипеда нет. Воображаю, что он у меня есть.",
+        "q": "If I ___ a bike, I would ride to school.",
+        "opts": [
+          "had",
+          "have",
+          "will have"
+        ],
+        "a": 0,
+        "sentence": "If I had a bike, I would ride to school.",
+        "translation": "Если бы у меня был велосипед, я бы ездил в школу на нём.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. HAD показывает воображаемое условие сейчас, а не прошлое. Формула: If + Past Simple, would + глагол."
+      },
+      {
+        "type": 2,
+        "set": 1,
+        "context": "Я не знаю ответа. Представляю, что было бы, если бы знал.",
+        "q": "If I knew the answer, I ___ you.",
+        "opts": [
+          "tell",
+          "would tell",
+          "will tell"
+        ],
+        "a": 1,
+        "sentence": "If I knew the answer, I would tell you.",
+        "translation": "Если бы я знал ответ, я бы тебе сказал.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. KNEW + WOULD TELL: сейчас я ответа не знаю. Формула: If + Past Simple, would + глагол."
+      },
+      {
+        "type": 2,
+        "set": 1,
+        "context": "Совет: мысленно ставлю себя на твоё место.",
+        "q": "If I ___ you, I would ask for help.",
+        "opts": [
+          "am",
+          "will be",
+          "were"
+        ],
+        "a": 2,
+        "sentence": "If I were you, I would ask for help.",
+        "translation": "На твоём месте я бы попросил помощи.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. Для учебной модели: IF I WERE YOU. Формула: If + Past Simple, would + глагол."
+      },
+      {
+        "type": 2,
+        "set": 1,
+        "context": "Сейчас мы живём далеко от моря. Представляем жизнь рядом с ним.",
+        "q": "If we lived near the sea, we ___ every day.",
+        "opts": [
+          "would swim",
+          "will swim",
+          "swim"
+        ],
+        "a": 0,
+        "sentence": "If we lived near the sea, we would swim every day.",
+        "translation": "Если бы мы жили у моря, мы бы плавали каждый день.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. LIVED — воображаемое условие, WOULD SWIM — его результат. Формула: If + Past Simple, would + глагол."
+      },
+      {
+        "type": 2,
+        "set": 1,
+        "context": "Сейчас я живу далеко от школы. Представляю, что расстояние было бы меньше.",
+        "q": "If I ___ so far away, I would walk to school.",
+        "opts": [
+          "don’t live",
+          "didn’t live",
+          "won’t live"
+        ],
+        "a": 1,
+        "sentence": "If I didn’t live so far away, I would walk to school.",
+        "translation": "Если бы я не жил так далеко, я бы ходил в школу пешком.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. Отрицание Past Simple: DIDN’T + LIVE, не LIVED. Формула: If + Past Simple, would + глагол."
+      },
+      {
+        "type": 2,
+        "set": 1,
+        "context": "Сейчас у меня нет велосипеда. Если бы он был, автобус был бы не нужен.",
+        "q": "If I had a bike, I ___ the bus.",
+        "opts": [
+          "don’t take",
+          "won’t take",
+          "wouldn’t take"
+        ],
+        "a": 2,
+        "sentence": "If I had a bike, I wouldn’t take the bus.",
+        "translation": "Если бы у меня был велосипед, я бы не ездил на автобусе.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. WOULDN’T = WOULD NOT. После него TAKE. Формула: If + Past Simple, would + глагол."
+      },
+      {
+        "type": 2,
+        "set": 2,
+        "context": "У меня нет велосипеда. Представляю, как ездил бы в школу.",
+        "q": "If I ___ a bike, I ___ to school.",
+        "opts": [
+          "had / would ride",
+          "have / will ride",
+          "would have / rode"
+        ],
+        "a": 0,
+        "sentence": "If I had a bike, I would ride to school.",
+        "translation": "Если бы у меня был велосипед, я бы ездил в школу на нём.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. HAD — условие; WOULD RIDE — воображаемый результат. Формула: If + Past Simple, would + глагол."
+      },
+      {
+        "type": 2,
+        "set": 2,
+        "context": "Сейчас ответа не знаю. Представляю другой вариант.",
+        "q": "If I ___ the answer, I ___ you.",
+        "opts": [
+          "know / will tell",
+          "knew / would tell",
+          "would know / told"
+        ],
+        "a": 1,
+        "sentence": "If I knew the answer, I would tell you.",
+        "translation": "Если бы я знал ответ, я бы тебе сказал.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. KNOW → KNEW. После WOULD — TELL. Формула: If + Past Simple, would + глагол."
+      },
+      {
+        "type": 2,
+        "set": 2,
+        "context": "Даём совет, представляя себя на месте друга.",
+        "q": "If I ___ you, I ___ for help.",
+        "opts": [
+          "am / will ask",
+          "would be / asked",
+          "were / would ask"
+        ],
+        "a": 2,
+        "sentence": "If I were you, I would ask for help.",
+        "translation": "На твоём месте я бы попросил помощи.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. Учебная модель совета: IF I WERE YOU, I WOULD ASK. Формула: If + Past Simple, would + глагол."
+      },
+      {
+        "type": 2,
+        "set": 2,
+        "context": "Сейчас они живут далеко от моря. Представляем жизнь у моря.",
+        "q": "If they ___ near the sea, they ___ every day.",
+        "opts": [
+          "lived / would swim",
+          "live / will swim",
+          "would live / swam"
+        ],
+        "a": 0,
+        "sentence": "If they lived near the sea, they would swim every day.",
+        "translation": "Если бы они жили у моря, они бы плавали каждый день.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. LIVED не означает «жили раньше»: здесь это воображаемая ситуация. Формула: If + Past Simple, would + глагол."
+      },
+      {
+        "type": 2,
+        "set": 2,
+        "context": "Сейчас времени нет. Мечтаю о свободном часе.",
+        "q": "If I ___ free time, I ___ games.",
+        "opts": [
+          "have / will play",
+          "had / would play",
+          "would have / played"
+        ],
+        "a": 1,
+        "sentence": "If I had free time, I would play games.",
+        "translation": "Если бы у меня было время, я бы поиграл.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. HAVE → HAD. WOULD PLAY означает «поиграл бы». Формула: If + Past Simple, would + глагол."
+      },
+      {
+        "type": 2,
+        "set": 2,
+        "context": "Я сейчас живу далеко. Представляю, что было бы иначе.",
+        "q": "If I ___ so far away, I ___ to school.",
+        "opts": [
+          "don’t live / will walk",
+          "didn’t lived / would walk",
+          "didn’t live / would walk"
+        ],
+        "a": 2,
+        "sentence": "If I didn’t live so far away, I would walk to school.",
+        "translation": "Если бы я не жил так далеко, я бы ходил в школу пешком.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. После DIDN’T — LIVE, не LIVED. После WOULD — WALK. Формула: If + Past Simple, would + глагол."
+      },
+      {
+        "type": 2,
+        "set": 2,
+        "context": "Моя комната маленькая. Представляю большую комнату.",
+        "q": "If my room ___ bigger, I ___ a large desk in it.",
+        "opts": [
+          "were / would put",
+          "is / will put",
+          "would be / put"
+        ],
+        "a": 0,
+        "sentence": "If my room were bigger, I would put a large desk in it.",
+        "translation": "Если бы моя комната была больше, я бы поставил в неё большой стол.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. WERE / WOULD PUT — воображаемый вариант сейчас. Формула: If + Past Simple, would + глагол."
+      },
+      {
+        "type": 2,
+        "set": 2,
+        "context": "У неё сейчас нет машины. Вообразим другой вариант.",
+        "q": "If she ___ a car, she ___ the bus.",
+        "opts": [
+          "has / won’t take",
+          "had / wouldn’t take",
+          "would have / didn’t take"
+        ],
+        "a": 1,
+        "sentence": "If she had a car, she wouldn’t take the bus.",
+        "translation": "Если бы у неё была машина, она бы не ездила на автобусе.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. HAD / WOULDN’T TAKE. После WOULDN’T — обычный глагол. Формула: If + Past Simple, would + глагол."
+      },
+      {
+        "type": 2,
+        "set": 2,
+        "context": "Это не реальный план: мы воображаем встречу с драконом.",
+        "q": "If I ___ a dragon, I ___ a photo.",
+        "opts": [
+          "see / will take",
+          "would see / took",
+          "saw / would take"
+        ],
+        "a": 2,
+        "sentence": "If I saw a dragon, I would take a photo.",
+        "translation": "Если бы я увидел дракона, я бы сделал фотографию.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. SEE → SAW в условии. WOULD TAKE в результате. Формула: If + Past Simple, would + глагол."
+      }
+    ]
+  },
+  {
+    "title": "Смешиваем 0, 1 и 2",
+    "rules": "<h3>Сначала смысл, потом формула</h3><ol><li>Речь об обычном правиле или привычке? Выбираем 0.</li><li>Речь о реальной будущей возможности? Выбираем 1.</li><li>Говорящий воображает другой вариант сейчас или в будущем? Выбираем 2.</li></ol><p>Похожее предложение можно построить разными способами, меняя смысл. Поэтому в каждом задании дан контекст на русском. Выбирай модель, которая передаёт именно этот смысл.</p>",
+    "items": [
+      {
+        "type": 1,
+        "set": 3,
+        "context": "Завтра я могу получить достаточно денег. Тогда куплю билет.",
+        "q": "If I have enough money tomorrow, I ___ a ticket.",
+        "opts": [
+          "buy",
+          "will buy",
+          "would buy"
+        ],
+        "a": 1,
+        "sentence": "If I have enough money tomorrow, I will buy a ticket.",
+        "translation": "Если завтра у меня будет достаточно денег, я куплю билет.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. Реальный будущий вариант: HAVE / WILL BUY. Формула: If + Present Simple, will + глагол."
+      },
+      {
+        "type": 1,
+        "set": 3,
+        "context": "Завтра время может появиться. Это реальная возможность, тогда я поиграю.",
+        "q": "If I have free time tomorrow, I ___ games.",
+        "opts": [
+          "play",
+          "will play",
+          "would play"
+        ],
+        "a": 1,
+        "sentence": "If I have free time tomorrow, I will play games.",
+        "translation": "Если завтра будет свободное время, я поиграю.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. Возможный будущий результат: WILL PLAY. Формула: If + Present Simple, will + глагол."
+      },
+      {
+        "type": 0,
+        "set": 3,
+        "context": "Условие описывает привычку, не конкретное будущее.",
+        "q": "Какой смысл передаёт предложение «If I am hungry, I eat a sandwich.»?",
+        "opts": [
+          "обычное правило или привычка",
+          "реальная возможность в будущем",
+          "воображаемая ситуация сейчас или в будущем"
+        ],
+        "a": 0,
+        "sentence": "If I am hungry, I eat a sandwich.",
+        "translation": "Если я голоден, я ем бутерброд.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. AM / EAT описывает обычную привычку. Формула: If + Present Simple, Present Simple."
+      },
+      {
+        "type": 0,
+        "set": 3,
+        "context": "Так он обычно поступает, когда устаёт.",
+        "q": "If he ___ tired, he ___ a break.",
+        "opts": [
+          "is / takes",
+          "is / will take",
+          "were / would take"
+        ],
+        "a": 0,
+        "sentence": "If he is tired, he takes a break.",
+        "translation": "Если он устаёт, он делает перерыв.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. Обычная привычка: HE IS / HE TAKES. Формула: If + Present Simple, Present Simple."
+      },
+      {
+        "type": 1,
+        "set": 3,
+        "context": "Реальное условие для завтрашнего пикника.",
+        "q": "If it ___ tomorrow, we ___ a picnic.",
+        "opts": [
+          "doesn’t rain / have",
+          "doesn’t rain / will have",
+          "didn’t rain / would have"
+        ],
+        "a": 1,
+        "sentence": "If it doesn’t rain tomorrow, we will have a picnic.",
+        "translation": "Если завтра не будет дождя, у нас будет пикник.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. После IF — DOESN’T RAIN, а не WON’T RAIN. Формула: If + Present Simple, will + глагол."
+      },
+      {
+        "type": 0,
+        "set": 3,
+        "context": "Это моё обычное правило: если денег достаточно, я покупаю билет.",
+        "q": "If I have enough money, I ___ a ticket.",
+        "opts": [
+          "buy",
+          "will buy",
+          "would buy"
+        ],
+        "a": 0,
+        "sentence": "If I have enough money, I buy a ticket.",
+        "translation": "Если у меня есть достаточно денег, я покупаю билет.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. Обычное правило поведения: HAVE / BUY. Формула: If + Present Simple, Present Simple."
+      },
+      {
+        "type": 1,
+        "set": 3,
+        "context": "Это возможный результат в будущем.",
+        "q": "Какой смысл передаёт предложение «If I have time tomorrow, I will help you.»?",
+        "opts": [
+          "обычное правило или привычка",
+          "реальная возможность в будущем",
+          "воображаемая ситуация сейчас или в будущем"
+        ],
+        "a": 1,
+        "sentence": "If I have time tomorrow, I will help you.",
+        "translation": "Если завтра у меня будет время, я помогу тебе.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. WILL HELP — возможный будущий результат. Формула: If + Present Simple, will + глагол."
+      },
+      {
+        "type": 0,
+        "set": 3,
+        "context": "Обычная привычка: я спрашиваю, если не понимаю.",
+        "q": "If I ___ a rule, I ___ for help.",
+        "opts": [
+          "don’t understand / ask",
+          "don’t understand / will ask",
+          "didn’t understand / would ask"
+        ],
+        "a": 0,
+        "sentence": "If I don’t understand a rule, I ask for help.",
+        "translation": "Если я не понимаю правило, я прошу помощи.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. Обе части в Present Simple. Формула: If + Present Simple, Present Simple."
+      },
+      {
+        "type": 2,
+        "set": 3,
+        "context": "Исправь модель воображаемого условия: If I would have a bike, I would ride to school.",
+        "q": "Выбери исправленный вариант.",
+        "opts": [
+          "If I have a bike, I would ride to school.",
+          "If I had a bike, I will ride to school.",
+          "If I had a bike, I would ride to school."
+        ],
+        "a": 2,
+        "sentence": "If I had a bike, I would ride to school.",
+        "translation": "Если бы у меня был велосипед, я бы ездил в школу на нём.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. В if-части нужен HAD, а не WOULD HAVE. Формула: If + Past Simple, would + глагол."
+      },
+      {
+        "type": 2,
+        "set": 3,
+        "context": "Я не знаю ответ сейчас. Представляю, что было бы иначе.",
+        "q": "If I ___ the answer, I ___ you.",
+        "opts": [
+          "know / tell",
+          "know / will tell",
+          "knew / would tell"
+        ],
+        "a": 2,
+        "sentence": "If I knew the answer, I would tell you.",
+        "translation": "Если бы я знал ответ, я бы тебе сказал.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. KNEW здесь выражает воображаемую ситуацию, не вчерашнее знание. Формула: If + Past Simple, would + глагол."
+      },
+      {
+        "type": 2,
+        "set": 3,
+        "context": "Сейчас денег на билет нет. Воображаю ситуацию, где их достаточно.",
+        "q": "If I had enough money, I ___ a ticket.",
+        "opts": [
+          "buy",
+          "will buy",
+          "would buy"
+        ],
+        "a": 2,
+        "sentence": "If I had enough money, I would buy a ticket.",
+        "translation": "Если бы у меня было достаточно денег, я бы купил билет.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. Речь не о прошлом: мы представляем другой вариант сейчас. Формула: If + Past Simple, would + глагол."
+      },
+      {
+        "type": 0,
+        "set": 3,
+        "context": "Наше постоянное правило поведения в дождь.",
+        "q": "If it rains, we ___ at home.",
+        "opts": [
+          "stay",
+          "will stay",
+          "would stay"
+        ],
+        "a": 0,
+        "sentence": "If it rains, we stay at home.",
+        "translation": "Если идёт дождь, мы остаёмся дома.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. Речь не о конкретном будущем дне, а о привычке. Формула: If + Present Simple, Present Simple."
+      },
+      {
+        "type": 2,
+        "set": 3,
+        "context": "Сейчас я живу далеко от школы. Воображаю другой вариант.",
+        "q": "Какой смысл передаёт предложение «If I lived near school, I would walk there.»?",
+        "opts": [
+          "обычное правило или привычка",
+          "реальная возможность в будущем",
+          "воображаемая ситуация сейчас или в будущем"
+        ],
+        "a": 2,
+        "sentence": "If I lived near school, I would walk there.",
+        "translation": "Если бы я жил рядом со школой, я бы ходил туда пешком.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. LIVED / WOULD WALK описывает воображаемую ситуацию сейчас. Формула: If + Past Simple, would + глагол."
+      },
+      {
+        "type": 2,
+        "set": 3,
+        "context": "Это воображаемый сценарий: говорящий рассматривает завтрашний дождь как маловероятный вариант, а не обычный реальный план.",
+        "q": "If it rained tomorrow, we ___ at home.",
+        "opts": [
+          "stay",
+          "will stay",
+          "would stay"
+        ],
+        "a": 2,
+        "sentence": "If it rained tomorrow, we would stay at home.",
+        "translation": "Если бы завтра пошёл дождь, мы бы остались дома.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. Даже с TOMORROW возможен второй conditional: здесь взгляд говорящего воображаемый. Формула: If + Past Simple, would + глагол."
+      },
+      {
+        "type": 0,
+        "set": 3,
+        "context": "Так работает программа этого робота.",
+        "q": "If the door ___ closed, the robot ___.",
+        "opts": [
+          "is / waits",
+          "is / will wait",
+          "were / would wait"
+        ],
+        "a": 0,
+        "sentence": "If the door is closed, the robot waits.",
+        "translation": "Если дверь закрыта, робот ждёт.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. Это постоянная связь в программе. Формула: If + Present Simple, Present Simple."
+      },
+      {
+        "type": 0,
+        "set": 3,
+        "context": "Обычно: всякий раз, когда появляется свободное время, я играю.",
+        "q": "If I have free time, I ___ games.",
+        "opts": [
+          "play",
+          "will play",
+          "would play"
+        ],
+        "a": 0,
+        "sentence": "If I have free time, I play games.",
+        "translation": "Если у меня бывает свободное время, я играю.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. Это привычка: PLAY, а не разовый будущий результат. Формула: If + Present Simple, Present Simple."
+      },
+      {
+        "type": 1,
+        "set": 3,
+        "context": "Это реальный план: позвоню, если завтра закончу раньше.",
+        "q": "If I ___ early tomorrow, I ___ you.",
+        "opts": [
+          "finish / call",
+          "finish / will call",
+          "finished / would call"
+        ],
+        "a": 1,
+        "sentence": "If I finish early tomorrow, I will call you.",
+        "translation": "Если завтра я закончу рано, я позвоню тебе.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. FINISH / WILL CALL. Формула: If + Present Simple, will + глагол."
+      },
+      {
+        "type": 0,
+        "set": 3,
+        "context": "Исправь предложение о привычке: If she is tired, she take a break.",
+        "q": "Выбери исправленный вариант.",
+        "opts": [
+          "If she is tired, she takes a break.",
+          "If she is tired, she will takes a break.",
+          "If she were tired, she takes a break."
+        ],
+        "a": 0,
+        "sentence": "If she is tired, she takes a break.",
+        "translation": "Если она устаёт, она делает перерыв.",
+        "hint": "Ищи смысл «обычно / каждый раз». В обеих частях нужна форма Present Simple.",
+        "why": "0 Conditional: обычное правило или привычка. В Present Simple с SHE нужна форма TAKES. Формула: If + Present Simple, Present Simple."
+      },
+      {
+        "type": 1,
+        "set": 3,
+        "context": "Урок скоро начнётся. Он может успеть, если выйдет сейчас.",
+        "q": "If he ___ now, he ___ on time.",
+        "opts": [
+          "leaves / is",
+          "leaves / will be",
+          "left / would be"
+        ],
+        "a": 1,
+        "sentence": "If he leaves now, he will be on time.",
+        "translation": "Если он выйдет сейчас, он будет вовремя.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. После IF — LEAVES; в результате — WILL BE. Формула: If + Present Simple, will + глагол."
+      },
+      {
+        "type": 2,
+        "set": 3,
+        "context": "Велосипеда нет. Воображаю, как изменился бы путь в школу.",
+        "q": "If I ___ a bike, I ___ to school.",
+        "opts": [
+          "have / ride",
+          "have / will ride",
+          "had / would ride"
+        ],
+        "a": 2,
+        "sentence": "If I had a bike, I would ride to school.",
+        "translation": "Если бы у меня был велосипед, я бы ездил в школу на нём.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. HAD / WOULD RIDE — воображаемый вариант. Формула: If + Past Simple, would + глагол."
+      },
+      {
+        "type": 2,
+        "set": 3,
+        "context": "Сейчас я занят, времени нет. Представляю, что делал бы иначе.",
+        "q": "If I had free time, I ___ games.",
+        "opts": [
+          "play",
+          "will play",
+          "would play"
+        ],
+        "a": 2,
+        "sentence": "If I had free time, I would play games.",
+        "translation": "Если бы у меня было время, я бы поиграл.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. Воображаемое условие сейчас: HAD / WOULD PLAY. Формула: If + Past Simple, would + глагол."
+      },
+      {
+        "type": 2,
+        "set": 3,
+        "context": "Совет: я мысленно ставлю себя на твоё место.",
+        "q": "If I ___ you, I ___ for help.",
+        "opts": [
+          "am / ask",
+          "am / will ask",
+          "were / would ask"
+        ],
+        "a": 2,
+        "sentence": "If I were you, I would ask for help.",
+        "translation": "На твоём месте я бы попросил помощи.",
+        "hint": "Мы представляем другой вариант. После if нужна форма Past Simple, в результате — would + обычный глагол.",
+        "why": "2 Conditional: воображаемая ситуация сейчас или в будущем. IF I WERE YOU, I WOULD ASK — учебная модель совета. Формула: If + Past Simple, would + глагол."
+      },
+      {
+        "type": 1,
+        "set": 3,
+        "context": "Исправь базовую модель реального плана: If I will have time tomorrow, I will help you.",
+        "q": "Выбери исправленный вариант.",
+        "opts": [
+          "If I have time tomorrow, I help you.",
+          "If I have time tomorrow, I will help you.",
+          "If I had time tomorrow, I will help you."
+        ],
+        "a": 1,
+        "sentence": "If I have time tomorrow, I will help you.",
+        "translation": "Если завтра у меня будет время, я помогу тебе.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. После IF убираем WILL: IF I HAVE. Формула: If + Present Simple, will + глагол."
+      },
+      {
+        "type": 1,
+        "set": 3,
+        "context": "Реально планируем завтрашний день: в случае дождя останемся дома.",
+        "q": "If it rains tomorrow, we ___ at home.",
+        "opts": [
+          "stay",
+          "will stay",
+          "would stay"
+        ],
+        "a": 1,
+        "sentence": "If it rains tomorrow, we will stay at home.",
+        "translation": "Если завтра пойдёт дождь, мы останемся дома.",
+        "hint": "Это реальная будущая возможность. После if нужен Present Simple, в результате — will + обычный глагол.",
+        "why": "1 Conditional: реальная возможность в будущем. Не привычка, а возможный план на конкретное завтра. Формула: If + Present Simple, will + глагол."
+      }
+    ]
+  }
+];
+const key='conditionals_lab_ru_v1';
+const ids=SECTIONS.flatMap((s,i)=>s.items.map((q,j)=>i+'-'+j));
+let sec=0,idx=0,view='theory',saved={},attempts={},storage=true,speech=null;
+const el=id=>document.getElementById(id),current=()=>SECTIONS[sec].items[idx],id=()=>sec+'-'+idx;
+const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+try{
+ const data=JSON.parse(localStorage.getItem(key)||'{}');
+ if(record(data)){
+  for(const k of ids)if(data[k]===true)saved[k]=true;
+  if(record(data.attempts))for(const k of ids){const n=data.attempts[k],[i,j]=k.split('-').map(Number);if(Number.isInteger(n)&&n>=0&&n<SECTIONS[i].items[j].opts.length&&!saved[k])attempts[k]=n;}
+  const p=data.position;
+  if(record(p)&&Number.isInteger(p.sec)&&SECTIONS[p.sec]&&Number.isInteger(p.idx)&&p.idx>=0&&p.idx<=SECTIONS[p.sec].items.length&&['theory','quiz','summary'].includes(p.view)){
+   ({sec,idx,view}=p);
+   if(view==='quiz'&&idx===SECTIONS[sec].items.length)view='summary';
+  }
+ }
+}catch{}
+function persist(){try{localStorage.setItem(key,JSON.stringify({...saved,attempts,position:{sec,idx,view}}));storage=true}catch{storage=false}el('save-status').textContent=storage?'Место и ответы сохраняются в этом браузере.':'Сохранение недоступно. Продолжай в открытой вкладке: ответы пока хранятся в памяти страницы.'}
+function stopSpeech(){speech=null;window.speechSynthesis?.cancel()}
+function speak(text){
+ const fail=()=>{el('audio-status').textContent='Озвучивание недоступно. Пример можно прочитать вслух вместе.'};
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){fail();return}
+ try{stopSpeech();el('audio-status').textContent='';const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.82;u.onerror=()=>{if(speech===u)fail()};speech=u;window.speechSynthesis.speak(u)}catch{fail()}
+}
+function button(action,label,disabled=false){return '<button type="button" data-action="'+action+'" '+(disabled?'disabled':'')+'>'+label+'</button>'}
+function sectionSolved(i){return SECTIONS[i].items.filter((q,j)=>saved[i+'-'+j]).length}
+function render(focus=false){
+ stopSpeech();const s=SECTIONS[sec],total=ids.length,done=ids.filter(k=>saved[k]).length;
+ el('status').textContent='Разобрано '+done+' из '+total+' · В этом разделе '+sectionSolved(sec)+' из '+s.items.length;
+ const progress=el('progress');progress.setAttribute('role','progressbar');progress.setAttribute('aria-label','Разобранные задания');progress.setAttribute('aria-valuemin','0');progress.setAttribute('aria-valuemax',total);progress.setAttribute('aria-valuenow',done);progress.firstElementChild.style.width=100*done/total+'%';
+ el('nav').innerHTML=SECTIONS.map((s,i)=>'<button type="button" data-section="'+i+'" '+(i===sec?'class="active" aria-current="step"':'')+'>'+s.title+'</button>').join('');
+ let panel;
+ if(view==='theory'){
+  panel='<h2 tabindex="-1">'+s.title+'</h2><div class="rule-text">'+s.rules+'</div><div class="panel"><b>Как будем тренироваться</b><p>'+(sec<3?'Упражнение 1: 9 заданий на смысл и одну форму. Упражнение 2: 9 заданий на обе части предложения.':'24 задания на все три типа вперемешку. Контекст на русском подсказывает, какой смысл нужно передать.')+'</p><p>После ответа прочитай объяснение и скажи: «Здесь тип …, потому что …».</p></div><div class="controls">'+button('listen-rule','🔊 Послушать три английских примера')+button('start',idx?'Продолжить задания →':'Начать задания →')+button('repeat-section','Пройти этот раздел заново')+'</div>';
+ }else if(view==='summary'){
+  panel='<h2 tabindex="-1">'+(done===total?'Все задания разобраны!':sec===3?'Ещё есть задания для разбора':'Раздел просмотрен')+'</h2><p>В этом разделе разобрано '+sectionSolved(sec)+' из '+s.items.length+'. Всего — '+done+' из '+total+'.</p><p>Проверь понимание без подсказки: объясни по-русски разницу между «обычно», «реально может случиться» и «а если бы».</p><div class="controls">'+(done<total?button('unfinished','К первому неразобранному заданию'):'')+(sec<3?button('next-section','Следующий раздел →'):'')+button('repeat-section','Повторить этот раздел')+button('rule','Вернуться к правилу')+'</div>';
+ }else{
+  const q=current(),k=id(),solved=!!saved[k],wrong=attempts[k],offset=(q.a-(sec+idx)%q.opts.length+q.opts.length)%q.opts.length;
+  panel='<p id="question-label" class="tag">Задание '+(idx+1)+' из '+s.items.length+' · '+(sec===3?'Смешанная практика':'Упражнение '+q.set+' из 2')+'</p><div class="context"><b>Какой смысл нужен?</b><br>'+q.context+'</div><h2 class="question" tabindex="-1">'+q.q+'</h2><div class="options">'+q.opts.map((_,n)=>{const i=(offset+n)%q.opts.length;return '<button type="button" data-choice="'+i+'" class="'+(solved&&i===q.a?'correct':wrong===i?'wrong':'')+'" '+(solved?'disabled':'')+'>'+q.opts[i]+'</button>'}).join('')+'</div><div id="feedback" role="status" class="'+(solved||wrong!==undefined?'feedback':'')+'">'+(solved?'<h3>✓ Верно. Разберём почему</h3><p class="explanation">'+q.why+'</p><p><b>'+q.sentence+'</b></p><p class="translation">'+q.translation+'</p><p>Скажи своими словами, почему здесь именно этот тип.</p>':wrong!==undefined?'<b>Пока не подходит к заданному смыслу.</b><p>Подсказка: '+q.hint+'</p>Сравни варианты и попробуй ещё раз.':'')+'</div><div class="controls">'+button('previous','← Назад',sec===0&&idx===0)+button('next',idx===s.items.length-1?'Итог раздела →':'Дальше →')+button('rule','Открыть правило')+button('question','🔊 Произнести верный пример',!solved)+(solved?button('retry','Решить это задание ещё раз'):'')+'</div><p class="small">«Дальше» позволяет пропустить вопрос. Он останется неразобранным, и к нему можно вернуться из итога.</p>';
+ }
+ el('main').innerHTML='<div class="panel">'+panel+'<p id="audio-status" role="status"></p></div>';
+ persist();if(focus)el('main').querySelector('h2').focus();
+}
+function nav(i){if(!Number.isInteger(i)||!SECTIONS[i])return;if(i!==sec){sec=i;idx=0}view='theory';render(true)}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.section!==undefined){nav(Number(b.dataset.section));return}
+ if(b.dataset.choice!==undefined){
+  if(view!=='quiz'||saved[id()])return;
+  const i=Number(b.dataset.choice);if(i===current().a){saved[id()]=true;delete attempts[id()];render();el('main').querySelector('[data-action=next]').focus()}
+  else{attempts[id()]=i;render();el('main').querySelector('[data-choice="'+i+'"]').focus()}
+  return;
+ }
+ switch(b.dataset.action){
+ case 'start':if(idx>=SECTIONS[sec].items.length)idx=0;view='quiz';break;
+ case 'rule':view='theory';break;
+ case 'repeat-section':for(let j=0;j<SECTIONS[sec].items.length;j++){delete saved[sec+'-'+j];delete attempts[sec+'-'+j]}idx=0;view='quiz';break;
+ case 'retry':delete saved[id()];delete attempts[id()];break;
+ case 'question':speak(current().sentence);return;
+ case 'listen-rule':speak('If I have free time, I play games. If I have free time tomorrow, I will play games. If I had free time, I would play games.');return;
+ case 'previous':if(idx>0)idx--;else if(sec>0){sec--;idx=SECTIONS[sec].items.length-1}view='quiz';break;
+ case 'next':if(idx+1<SECTIONS[sec].items.length)idx++;else{idx=SECTIONS[sec].items.length;view='summary'}break;
+ case 'next-section':sec++;idx=0;view='theory';break;
+ case 'unfinished':{const k=ids.find(k=>!saved[k]);if(k){[sec,idx]=k.split('-').map(Number);view='quiz'}break}
+ default:return;
+ }
+ render(true);
+});
+render();
+</script></body></html>
