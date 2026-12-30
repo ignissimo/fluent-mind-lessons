@@ -52,3 +52,6 @@ translations:{"connected":"на связи / подключённый","traps":"
 };
 
 Object.assign(window.GreyData.translations,{cable:'кабель',stuck:'заклинивший',silent:'молчит / тихий',device:'устройство',lock:'замок'});
+
+// Keep event speech in the source corpus for future offline-audio rebuilds.
+window.GreyData.squadEventText=["The radio is still silent. Check the cable. Try again.", "The radio is working. We can contact the gate.", "Check the cable.", "Wait! There is a device on the lock. Read the symbol order.", "Wait. I need to check the medicine. Ask me to help again.", "The radio is still silent. Check the cable. Connect it again.", "The lock is stuck. Check it. Ask me to open it again."];
