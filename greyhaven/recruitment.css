@@ -1,0 +1,19 @@
+/* Each recruitment role is a complete screen; selecting advances immediately. */
+main.preparation:has(.recruit-page){max-width:1150px}
+.preparation:has(.recruit-page) .console{padding:12px 20px}
+.preparation:has(.recruit-page) #stages{padding-bottom:10px;gap:5px}
+.preparation:has(.recruit-page) #stage{padding-top:12px}
+.recruit-page>h2{font-size:1.6rem;margin:5px 0}.recruit-page>.stage-tag{font-size:.65rem}.recruit-page>.task-audio{display:none}
+.recruit-page .role-tabs{margin:10px 0;gap:8px}.recruit-page .role-tabs button{min-height:44px;padding:8px;font-size:.85rem}
+.recruit-page .team-role{margin-top:4px}.recruit-page .team-role>h3{margin:0}.recruit-page .team-role>h3 .read-line{padding:3px 0;font-size:1rem}
+.recruit-page .team-role .cards.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 0}
+.recruit-page .team-role .card{display:flex;flex-direction:column}
+.recruit-page .team-role .card>img{height:clamp(145px,31svh,280px);width:100%;aspect-ratio:auto;object-fit:contain;object-position:center;background:#102321}
+.recruit-page .team-role .card-body{padding:8px 10px;display:flex;flex-direction:column;flex:1}
+.recruit-page .team-role .card h3{margin:0 0 3px;font-size:.95rem}
+.recruit-page .team-role .card .read-line{font-size:.83rem;line-height:1.5;padding:4px 0;gap:6px}
+.recruit-page .card .listen{width:30px;min-width:30px;min-height:30px;margin-top:0}
+.recruit-page .card button.choose{margin-top:auto;min-height:44px;font-size:.85rem;padding:8px}
+.preparation:has(.recruit-page) .stage-nav{margin-top:10px;padding-top:8px}
+.squad-briefing{max-width:850px;margin:0 auto}.squad-briefing .team-intro{margin-bottom:20px}
+@media(max-width:650px){.recruit-page .team-role .cards.three{grid-template-columns:1fr}.recruit-page .team-role .card{display:grid;grid-template-columns:100px minmax(0,1fr)}.recruit-page .team-role .card>img{height:100%;min-height:170px}.recruit-page .team-role .card-body{padding:8px}.recruit-page .card button.choose{font-size:.8rem}.recruit-page .team-role .card .read-line{font-size:.8rem}.preparation:has(.recruit-page) .console{padding:10px 12px}}
